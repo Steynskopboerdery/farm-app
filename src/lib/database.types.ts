@@ -1547,6 +1547,65 @@ export type Database = {
           },
         ]
       }
+      map_layers: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          farm_id: string
+          geojson: Json
+          id: string
+          key: string
+          name: string
+          name_af: string | null
+          note: string | null
+          sort: number
+          source: string | null
+          style: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          farm_id: string
+          geojson: Json
+          id?: string
+          key: string
+          name: string
+          name_af?: string | null
+          note?: string | null
+          sort?: number
+          source?: string | null
+          style?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          farm_id?: string
+          geojson?: Json
+          id?: string
+          key?: string
+          name?: string
+          name_af?: string | null
+          note?: string | null
+          sort?: number
+          source?: string | null
+          style?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "map_layers_farm_id_fkey"
+            columns: ["farm_id"]
+            isOneToOne: false
+            referencedRelation: "farms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       map_pins: {
         Row: {
           created_at: string

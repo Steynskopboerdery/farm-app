@@ -232,6 +232,18 @@ input[type='date'] { min-width: 0; -webkit-appearance: none; appearance: none; }
 .map { position: absolute; inset: 0; background: #2b2b2b; }
 .map-tools { position: absolute; top: 12px; right: 12px; z-index: 900; display: flex; flex-direction: column; gap: 8px; }
 .map-btn { background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.3); min-height: 46px; border: 0; }
+.map-btn.on { background: #e8f5e9; outline: 2px solid #2e7d32; }
+.layer-sheet label.layer-row { flex-direction: row; gap: 10px; align-items: flex-start; font-weight: normal; padding: 4px 0; }
+.layer-sheet .layer-row input { width: 24px; height: 24px; min-height: 0; padding: 0; flex: none; margin: 0; accent-color: var(--brand); }
+.layer-swatches { display: flex; gap: 2px; flex: none; margin-top: 6px; }
+.layer-swatches i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,.3); }
+.layer-swatches i.dash { height: 4px; margin-top: 4px; border-radius: 0; }
+.tiny.block { display: block; }
+.geo-target span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #1565c0; color: #fff; font-weight: 700; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+.geo-height { color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; text-shadow: 0 0 3px #000, 0 0 3px #000; text-align: center; }
+.geo-height.high { color: #ffcdd2; }
+.geo-height.low { color: #bbdefb; }
+.geo-field { color: #fff; font-size: 12px; font-weight: 700; text-align: center; background: rgba(0,0,0,.55); border-radius: 6px; }
 .map-sheet {
   position: absolute; left: 10px; right: 10px; bottom: calc(var(--tabbar) + 24px + env(safe-area-inset-bottom)); z-index: 900; max-height: 60%; overflow: auto;
   background: var(--card); border-radius: 24px; padding: 16px; box-shadow: 0 8px 28px rgba(0,0,0,.4);

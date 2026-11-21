@@ -19,6 +19,7 @@ import { loadOverlay, removeOverlay as forgetOverlay } from '../../lib/mapOverla
 import { affineImageLayer, toLatLng } from './affineOverlay'
 import { PIN_EMOJI, usePins } from '../../lib/farmRecords'
 import { PinDetails, PinForm } from './PinSheets'
+import { buildLayer, LEGEND, loadShownLayers, saveShownLayers, useMapLayers } from './mapLayers'
 
 type Kind = 'field' | 'camp'
 interface Area { kind: Kind; id: string; name: string; hectares: number | null; boundary: Boundary | null; isSample: boolean; crop: string | null; grazing?: boolean }
@@ -54,6 +55,12 @@ export function MapPage() {
   const groupRef = useRef<L.FeatureGroup | null>(null)
   const layersRef = useRef(new Map<string, L.Polygon>())
   const fittedRef = useRef(false)
+
+  // Extra layers (geology, water, contours ...) that can be switched on and off.
+  const mapLayers = useMapLayers()
+  const [shownLayers, setShownLayers] = useState<string[]>(() => loadShownLayers(farmId))
+  const [layersOpen, setLayersOpen] = useState(false)
+  const extraRef = useRef(new Map<string, L.Layer>())
 
   const [mode, setMode] = useState<Mode>('view')
   const modeRef = useRef<Mode>('view')
@@ -98,6 +105,8 @@ export function MapPage() {
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>')
     L.tileLayer(ESRI_IMAGERY, { maxNativeZoom: 18, maxZoom: 20, attribution: ESRI_ATTRIBUTION }).addTo(map)
     L.tileLayer(ESRI_LABELS, { maxNativeZoom: 18, maxZoom: 20, opacity: 0.8 }).addTo(map)
+    // Extra layers sit under the field outlines so fields stay easy to tap.
+    map.createPane('geo').style.zIndex = '350'
     groupRef.current = L.featureGroup().addTo(map)
     pinGroupRef.current = L.layerGroup().addTo(map)
     // Our own help text replaces Geoman's English-only hints.
@@ -125,6 +134,36 @@ export function MapPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [overlay, overlayShown])
   useEffect(() => { overlayLayer.current?.setOpacity(overlayOpacity) }, [overlayOpacity])
+
+  // Show the switched-on extra layers.
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map) return
+    const rows = mapLayers.data ?? []
+    for (const [key, layer] of extraRef.current) {
+      if (!shownLayers.includes(key)) { layer.remove(); extraRef.current.delete(key) }
+    }
+    for (const row of rows) {
+      if (!shownLayers.includes(row.key) || extraRef.current.has(row.key)) continue
+      const layer = buildLayer(row, lang === 'af')
+      layer.addTo(map)
+      extraRef.current.set(row.key, layer)
+    }
+  }, [mapLayers.data, shownLayers, lang])
+
+  function toggleLayer(key: string) {
+    const on = !shownLayers.includes(key)
+    const next = on ? [...shownLayers, key] : shownLayers.filter((k) => k !== key)
+    setShownLayers(next)
+    saveShownLayers(farmId, next)
+    // Without outlines the map may be far away: go to the layer the first time one is switched on.
+    const row = mapLayers.data?.find((r) => r.key === key)
+    if (on && row && !areas.some((a) => a.boundary)) {
+      const b = L.geoJSON(row.geojson as never).getBounds()
+      const map = mapRef.current
+      if (map && b.isValid() && (map.getZoom() < 13 || !map.getBounds().intersects(b))) map.fitBounds(b, { padding: [30, 30], maxZoom: 15 })
+    }
+  }
 
   // Draw outlines whenever the data changes (not while editing a shape).
   useEffect(() => {
@@ -343,7 +382,10 @@ export function MapPage() {
 
   function fitAll() {
     const g = groupRef.current
-    if (g && g.getLayers().length) mapRef.current?.fitBounds(g.getBounds(), { padding: [30, 30] })
+    if (g && g.getLayers().length) { mapRef.current?.fitBounds(g.getBounds(), { padding: [30, 30] }); return }
+    // No outlines yet: show the switched-on extra layers instead.
+    const extra = [...extraRef.current.values()].map((l) => (l as L.GeoJSON).getBounds?.()).filter((b) => b?.isValid())
+    if (extra.length) mapRef.current?.fitBounds(extra.reduce((a, b) => a.extend(b)), { padding: [30, 30], maxZoom: 15 })
   }
 
   const withoutOutline = areas.filter((a) => !a.boundary)
@@ -366,9 +408,32 @@ export function MapPage() {
       <div className="map-tools">
         <button className="btn map-btn" onClick={locate}>◎ {t('mapLocate')}</button>
         <button className="btn map-btn" onClick={fitAll}>⤢ {t('mapFitAll')}</button>
+        {(mapLayers.data ?? []).length > 0 && (
+          <button className={`btn map-btn ${shownLayers.length ? 'on' : ''}`} onClick={() => { setLayersOpen(!layersOpen); setSelected(null); setPinId(null) }}>
+            🗺 {t('mapLayers')}{shownLayers.length ? ` (${shownLayers.length})` : ''}
+          </button>
+        )}
       </div>
 
-      {mode === 'view' && !selectedArea && !selectedPin && (
+      {layersOpen && mode === 'view' && (
+        <div className="map-sheet layer-sheet">
+          <div className="card-head"><h2>🗺 {t('mapLayers')}</h2><button className="btn small" onClick={() => setLayersOpen(false)} aria-label={t('close')}>✕</button></div>
+          <p className="tiny muted">{t('mapLayersHelp')}</p>
+          {(mapLayers.data ?? []).map((row) => (
+            <label key={row.key} className="layer-row">
+              <input type="checkbox" checked={shownLayers.includes(row.key)} onChange={() => toggleLayer(row.key)} />
+              <span className="layer-swatches">{(LEGEND[row.style] ?? []).map((l, i) => <i key={i} style={{ background: l.colour }} className={l.dash ? 'dash' : ''} />)}</span>
+              <span>
+                <strong>{lang === 'af' && row.name_af ? row.name_af : row.name}</strong>
+                {row.note && <span className="tiny muted block">{row.note}</span>}
+              </span>
+            </label>
+          ))}
+          {mapLayers.data?.[0]?.source && <p className="tiny muted">{t('mapLayersSource')}: {mapLayers.data[0].source}</p>}
+        </div>
+      )}
+
+      {mode === 'view' && !selectedArea && !selectedPin && !layersOpen && (
         <div className="map-sheet compact">
           <div className="btn-row">
             {isOwner && <button className="btn primary" onClick={() => startDrawing(null)}>✎ {t('mapDraw')}</button>}
