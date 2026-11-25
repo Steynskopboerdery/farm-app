@@ -1,3 +1,4 @@
+import { reportCategoryOf } from '../receiptCategories'
 import { birthPercentage } from './livestock'
 import { cropMargin } from './yield'
 
@@ -25,7 +26,7 @@ interface HarvestLite { field_id: string; season_id: string | null; tons: number
 interface OpLite { field_id: string; season_id: string | null; type: string; product: string | null; total_amount: number | null; unit: string | null; cost: number | null }
 /** A sales line with the season of its sale. */
 interface SaleLite { field_id: string | null; season_id: string | null; quantity: number; unit_price: number }
-interface CostLite { field_id: string | null; season_id: string | null; category: string; amount: number }
+interface CostLite { field_id: string | null; season_id: string | null; category: string; division?: string | null; amount: number }
 
 /** Yield per field for each season: crop, tons and t/ha (whole-field area). */
 export function yieldTable(fields: FieldLite[], seasonIds: string[], plantings: PlantingLite[], harvests: HarvestLite[]) {
@@ -90,7 +91,11 @@ export function costsByCategory(seasonId: string, plantings: PlantingLite[], ops
   const out: Record<string, number> = { seed: 0, fertiliser: 0, spray: 0, fieldwork: 0, fuel: 0, labour: 0, machinery: 0, other: 0 }
   for (const p of plantings) if (p.season_id === seasonId) out.seed += Number(p.seed_cost ?? 0)
   for (const o of ops) if (o.season_id === seasonId) out[o.type === 'other' ? 'fieldwork' : o.type] += Number(o.cost ?? 0)
-  for (const c of costs) if (c.season_id === seasonId) out[c.category] = (out[c.category] ?? 0) + Number(c.amount)
+  for (const c of costs) {
+    if (c.season_id !== seasonId) continue
+    const k = reportCategoryOf(c.category, c.division)
+    out[k] = (out[k] ?? 0) + Number(c.amount)
+  }
   return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, r2(v)]))
 }
 

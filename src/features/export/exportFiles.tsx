@@ -6,6 +6,7 @@ import { totalsBy, vatSummary } from '../../lib/calc/exportData'
 import { formatDate, formatNumber as fmtNumber, formatZar as fmtZar } from '../../lib/format'
 import type { DictKey, Lang } from '../../lib/i18n'
 import type { ExportData } from './ExportPage'
+import { categoryLabel } from '../../lib/receiptCategories'
 
 type T = (k: DictKey, vars?: Record<string, string | number>) => string
 const fixSpaces = (x: string) => x.replace(/ /g, ' ')
@@ -35,10 +36,10 @@ export async function excelBlob(d: ExportData, t: T, w: (word: string) => string
       [t('exp_vatOutput'), money(vat.output)],
       [t('exp_vatInput'), money(vat.input)],
       [t('exp_vatNet'), money(vat.net)],
-      ...totalsBy(d.costs, d.from, d.to, (c) => t(`costCat_${c.category}` as DictKey), (c) => Number(c.amount)).map(([k, v]) => [`${t('costWord')}: ${k}`, money(v)]),
+      ...totalsBy(d.costs, d.from, d.to, (c) => categoryLabel(c.category, d.customCategories, (k) => t(k as DictKey)), (c) => Number(c.amount)).map(([k, v]) => [`${t('costWord')}: ${k}`, money(v)]),
     ]),
     sheet(t('costsTab'), [t('date'), t('category'), t('supplier'), t('description'), t('amount'), 'VAT', t('field'), t('groups'), t('viewReceipt')],
-      d.costs.map((c) => [date(c.date), t(`costCat_${c.category}` as DictKey), text(c.supplier), text(c.description), money(c.amount), money(c.vat_amount), field(c.field_id), group(c.group_id), c.receipt_path ? '✓' : ''])),
+      d.costs.map((c) => [date(c.date), categoryLabel(c.category, d.customCategories, (k) => t(k as DictKey)), text(c.supplier), text(c.description), money(c.amount), money(c.vat_amount), field(c.field_id), group(c.group_id), c.receipt_path ? '✓' : ''])),
     sheet(t('exp_invoices'), [t('invoiceNo'), t('issueDate'), t('dueDateLabel'), t('customer'), t('status'), t('subtotal'), 'VAT', t('totalDue'), t('paidSoFar'), t('balanceDue')],
       d.invoices.map((i) => [i.invoice_number, date(i.issue_date), date(i.due_date), text(d.customerName.get(i.customer_id ?? '')), t(`status_${i.status}` as DictKey), money(i.subtotal), money(i.vat_amount), money(i.total), money(i.paid), money(i.balance)])),
     sheet(t('exp_payments'), [t('date'), t('invoiceNo'), t('amount'), t('method'), t('reference')],
@@ -76,7 +77,7 @@ function Line({ label, value, strong }: { label: string; value: string; strong?:
 
 function SummaryPdf({ d, t, w, lang }: { d: ExportData; t: T; w: (word: string) => string; lang: Lang }) {
   const vat = vatSummary(d.invoices, d.costs, d.from, d.to)
-  const costCats = totalsBy(d.costs, d.from, d.to, (c) => t(`costCat_${c.category}` as DictKey), (c) => Number(c.amount))
+  const costCats = totalsBy(d.costs, d.from, d.to, (c) => categoryLabel(c.category, d.customCategories, (k) => t(k as DictKey)), (c) => Number(c.amount))
   const inputs = d.operations.reduce((x, o) => x + Number(o.cost ?? 0), 0) + d.plantings.reduce((x, p) => x + Number(p.seed_cost ?? 0), 0)
   const byCrop = new Map<string, { tons: number; ha: number }>()
   for (const h of d.harvests) {

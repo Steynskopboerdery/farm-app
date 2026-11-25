@@ -1,3 +1,4 @@
+import { budgetCategoryOf } from '../receiptCategories'
 // Yearly budget and monthly cash flow: planned money in and out per month, the running bank balance,
 // and what actually happened (costs paid, money received) to compare.
 
@@ -45,14 +46,15 @@ export function lowestPoint(rows: CashMonth[]) {
 }
 
 export interface ActualInputs {
-  costs: { date: string; category: string; amount: number }[]
+  costs: { date: string; category: string; division?: string | null; amount: number }[]
   ops: { date: string; cost: number | null }[]
   plantings: { planting_date: string | null; seed_cost: number | null }[]
   payments: { date: string; amount: number }[]
 }
 
 /** Which budget category a recorded cost belongs to. */
-export const costToBudget = (category: string) => ({ fuel: 'fuel', machinery: 'fuel', labour: 'labour', feed: 'feed' } as Record<string, string>)[category] ?? 'other'
+/** The budget line a cost counts under (from its division and category). */
+export const costToBudget = (category: string, division?: string | null) => budgetCategoryOf(category, division)
 
 /** What actually went out and came in each month of a year, and spending per budget category. */
 export function actuals(year: number, a: ActualInputs) {
@@ -65,7 +67,7 @@ export function actuals(year: number, a: ActualInputs) {
     expense[month(d)] += amount
     byCategory[cat] = (byCategory[cat] ?? 0) + amount
   }
-  for (const c of a.costs) if (inYear(c.date)) out(c.date, Number(c.amount), costToBudget(c.category))
+  for (const c of a.costs) if (inYear(c.date)) out(c.date, Number(c.amount), costToBudget(c.category, c.division))
   for (const o of a.ops) if (inYear(o.date) && o.cost) out(o.date, Number(o.cost), 'crop_inputs')
   for (const p of a.plantings) if (inYear(p.planting_date) && p.seed_cost) out(p.planting_date!, Number(p.seed_cost), 'crop_inputs')
   for (const p of a.payments) if (inYear(p.date)) income[month(p.date)] += Number(p.amount)

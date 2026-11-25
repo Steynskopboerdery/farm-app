@@ -20,6 +20,7 @@ import { LivestockFormPage } from './features/livestock/LivestockForms'
 import { LivestockPage } from './features/livestock/LivestockPage'
 import { MenuPage } from './features/menu/MenuPage'
 import { GrazingPage } from './features/grazing/GrazingPage'
+import { QuickReceiptPage } from './features/receipts/QuickReceiptPage'
 import { InventoryPage } from './features/inventory/InventoryPage'
 import { ItemPage } from './features/inventory/ItemPage'
 import { VehiclePage, VehiclesPage } from './features/vehicles/VehiclesPage'
@@ -97,6 +98,7 @@ export default function App() {
           <Route path="team/staff/:id" element={<StaffPage />} />
           <Route path="chat" element={<ChatList />} />
           <Route path="chat/:peer" element={<ChatThread />} />
+          <Route path="receipt" element={<QuickReceiptPage />} />
           <Route path="inventory" element={<InventoryPage />} />
           <Route path="inventory/item/:id" element={<ItemPage />} />
           <Route path="sales" element={<SalesPage />} />

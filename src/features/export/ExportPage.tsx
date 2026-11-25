@@ -13,6 +13,7 @@ export interface ExportData {
   to: string
   farmName: string
   costs: Tables<'costs'>[]
+  customCategories: Tables<'cost_categories'>[]
   invoices: (Tables<'invoices'> & { paid: number; balance: number })[]
   payments: Tables<'payments'>[]
   operations: Tables<'field_operations'>[]
@@ -39,7 +40,7 @@ async function all<T>(p: PromiseLike<{ data: T[] | null; error: { message: strin
 /** Everything recorded in a period, for the accountant, SARS or the bank. */
 async function loadExport(farmId: string, farmName: string, from: string, to: string): Promise<ExportData> {
   const sb = supabase
-  const [costs, invoices, payments, operations, plantings, harvests, events, rain, fuel, fields, groups, customers, vehicles] = await Promise.all([
+  const [costs, invoices, payments, operations, plantings, harvests, events, rain, fuel, fields, groups, customers, vehicles, customCategories] = await Promise.all([
     all(sb.from('costs').select('*').eq('farm_id', farmId).is('deleted_at', null).gte('date', from).lte('date', to).order('date')),
     all(sb.from('invoices').select('*').eq('farm_id', farmId).is('deleted_at', null).gte('issue_date', from).lte('issue_date', to).order('issue_date')),
     all(sb.from('payments').select('*').eq('farm_id', farmId).is('deleted_at', null).order('date')),
@@ -53,11 +54,12 @@ async function loadExport(farmId: string, farmName: string, from: string, to: st
     all(sb.from('livestock_groups').select('id, name, species, quantity').eq('farm_id', farmId).is('deleted_at', null)),
     all(sb.from('customers').select('id, name').eq('farm_id', farmId).is('deleted_at', null)),
     all(sb.from('vehicles').select('id, name').eq('farm_id', farmId).is('deleted_at', null)),
+    all(sb.from('cost_categories').select('*').eq('farm_id', farmId)),
   ])
   const paidBy = new Map<string, number>()
   for (const p of payments) paidBy.set(p.invoice_id, (paidBy.get(p.invoice_id) ?? 0) + Number(p.amount))
   return {
-    from, to, farmName, costs, payments: payments.filter((p) => p.date >= from && p.date <= to), operations, plantings, harvests, events, rain, fuel,
+    from, to, farmName, costs, customCategories, payments: payments.filter((p) => p.date >= from && p.date <= to), operations, plantings, harvests, events, rain, fuel,
     invoices: invoices.map((i) => ({ ...i, paid: paidBy.get(i.id) ?? 0, balance: Math.round((Number(i.total ?? 0) - (paidBy.get(i.id) ?? 0)) * 100) / 100 })),
     fieldName: new Map(fields.map((f) => [f.id, f.name])),
     groupName: new Map(groups.map((g) => [g.id, g.name])),

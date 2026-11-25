@@ -421,6 +421,50 @@ export type Database = {
           },
         ]
       }
+      category_rules: {
+        Row: {
+          category: string
+          created_at: string
+          division: string
+          farm_id: string
+          hits: number
+          id: string
+          item_key: string
+          supplier_key: string
+          updated_at: string
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          division: string
+          farm_id: string
+          hits?: number
+          id?: string
+          item_key?: string
+          supplier_key?: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          division?: string
+          farm_id?: string
+          hits?: number
+          id?: string
+          item_key?: string
+          supplier_key?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "category_rules_farm_id_fkey"
+            columns: ["farm_id"]
+            isOneToOne: false
+            referencedRelation: "farms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       camps: {
         Row: {
           boundary_geojson: Json | null
@@ -506,8 +550,52 @@ export type Database = {
           },
         ]
       }
+      cost_categories: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          division: string
+          farm_id: string
+          id: string
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          division: string
+          farm_id: string
+          id?: string
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          division?: string
+          farm_id?: string
+          id?: string
+          name?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cost_categories_farm_id_fkey"
+            columns: ["farm_id"]
+            isOneToOne: false
+            referencedRelation: "farms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       costs: {
         Row: {
+          crop: string | null
+          division: string
+          receipt_id: string | null
           amount: number
           category: string
           created_at: string
@@ -526,6 +614,9 @@ export type Database = {
           vat_amount: number | null
         }
         Insert: {
+          crop?: string | null
+          division?: string
+          receipt_id?: string | null
           amount: number
           category: string
           created_at?: string
@@ -544,6 +635,9 @@ export type Database = {
           vat_amount?: number | null
         }
         Update: {
+          crop?: string | null
+          division?: string
+          receipt_id?: string | null
           amount?: number
           category?: string
           created_at?: string
@@ -2203,6 +2297,68 @@ export type Database = {
           },
         ]
       }
+      receipts: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          date: string
+          deleted_at: string | null
+          farm_id: string
+          file_path: string | null
+          id: string
+          kind: string
+          payment_method: string | null
+          reader: string | null
+          reading: Json | null
+          supplier: string | null
+          total_amount: number | null
+          updated_at: string
+          vat_amount: number | null
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          date?: string
+          deleted_at?: string | null
+          farm_id: string
+          file_path?: string | null
+          id?: string
+          kind?: string
+          payment_method?: string | null
+          reader?: string | null
+          reading?: Json | null
+          supplier?: string | null
+          total_amount?: number | null
+          updated_at?: string
+          vat_amount?: number | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          date?: string
+          deleted_at?: string | null
+          farm_id?: string
+          file_path?: string | null
+          id?: string
+          kind?: string
+          payment_method?: string | null
+          reader?: string | null
+          reading?: Json | null
+          supplier?: string | null
+          total_amount?: number | null
+          updated_at?: string
+          vat_amount?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "receipts_farm_id_fkey"
+            columns: ["farm_id"]
+            isOneToOne: false
+            referencedRelation: "farms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sale_items: {
         Row: {
           created_at: string
@@ -2285,6 +2441,8 @@ export type Database = {
       }
       sales: {
         Row: {
+          category: string | null
+          receipt_id: string | null
           created_at: string
           created_by: string | null
           customer_id: string | null
@@ -2298,6 +2456,8 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          category?: string | null
+          receipt_id?: string | null
           created_at?: string
           created_by?: string | null
           customer_id?: string | null
@@ -2311,6 +2471,8 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          category?: string | null
+          receipt_id?: string | null
           created_at?: string
           created_by?: string | null
           customer_id?: string | null

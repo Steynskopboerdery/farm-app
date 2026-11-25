@@ -4,6 +4,7 @@ import { afFarm, enFarm } from './i18n-farm'
 import { afTeam, enTeam } from './i18n-team'
 import { afOutlook, enOutlook } from './i18n-outlook'
 import { afBudget, enBudget } from './i18n-budget'
+import { afReceipt, enReceipt } from './i18n-receipt'
 
 export type Lang = 'en' | 'af'
 
@@ -752,6 +753,7 @@ const en = {
   rotationDisclaimer: 'General advice for winter cropping. Check with your agronomist for your soils and conditions.',
   offlineWaiting: '{n} change(s) waiting to send. Keep the app open; they go as soon as there is signal.',
   ...enFarm,
+  ...enReceipt,
   ...enTeam,
   ...enOutlook,
   ...enBudget,
@@ -1495,6 +1497,7 @@ const af: Record<DictKey, string> = {
   rotationDisclaimer: 'Algemene raad vir wintergewasse. Kontroleer met jou landboukundige vir jou grond en toestande.',
   offlineWaiting: '{n} verandering(e) wag om gestuur te word. Hou die app oop; dit gaan sodra daar sein is.',
   ...afFarm,
+  ...afReceipt,
   ...afTeam,
   ...afOutlook,
   ...afBudget,

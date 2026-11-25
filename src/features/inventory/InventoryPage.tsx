@@ -7,12 +7,13 @@ import { todayIso } from '../../lib/calc/dates'
 import { stockOnHand } from '../../lib/calc/reports'
 import { formatDateShort, formatNumber, formatZar } from '../../lib/format'
 import { useI18n, type DictKey } from '../../lib/i18n'
-import { COST_CATEGORIES, STORE_CATEGORIES, useCosts, useInventory } from '../../lib/inventory'
+import { STORE_CATEGORIES, useCosts, useInventory } from '../../lib/inventory'
 import { useFields, useGroups, useSeasons } from '../../lib/queries'
 import { defaultSeasonId } from '../../lib/fieldRecords'
 import { supabase } from '../../lib/supabase'
 import { shrink } from '../dashboard/HeroPhoto'
-import { readPhoto, type ReceiptReading } from '../../lib/readPhoto'
+import { CategoryPicker, useCategoryName } from '../receipts/CategoryPicker'
+import type { Division } from '../../lib/receiptCategories'
 
 const CAT_EMOJI: Record<string, string> = { seed: '🌾', fertiliser: '🌱', chemical: '🧪', feed: '🌽', other: '📦' }
 
@@ -122,34 +123,17 @@ function Store() {
 }
 
 function Costs() {
-  const { t, lang } = useI18n()
+  const { t, w, lang } = useI18n()
   const farmId = useFarmId()
   const qc = useQueryClient()
   const costs = useCosts()
   const fields = useFields()
   const groups = useGroups()
   const seasons = useSeasons()
-  const [f, setF] = useState({ category: 'fuel', date: todayIso(), amount: '', description: '', supplier: '', field: '', group: '', season: '' })
+  const [f, setF] = useState({ division: 'vehicles' as Division, category: 'fuel', date: todayIso(), amount: '', description: '', supplier: '', field: '', group: '', season: '' })
   const [receipt, setReceipt] = useState<File | null>(null)
-  const [reading, setReading] = useState<{ busy: boolean; note: string | null; error: string | null }>({ busy: false, note: null, error: null })
+  const catName = useCategoryName()
 
-  async function readReceipt() {
-    if (!receipt) return
-    setReading({ busy: true, note: null, error: null })
-    try {
-      const r = await readPhoto<ReceiptReading>('receipt', farmId, receipt)
-      // Seed, fertiliser, chemicals and feed are bought inputs; costs keep them under "other" with a clear description.
-      const cat = (['fuel', 'labour', 'machinery'] as string[]).includes(r.category) ? r.category : 'other'
-      setF((old) => ({
-        ...old, category: cat, amount: r.total_amount != null ? String(r.total_amount) : old.amount,
-        date: r.date && /^\d{4}-\d{2}-\d{2}$/.test(r.date) ? r.date : old.date,
-        supplier: r.supplier ?? old.supplier, description: r.description || old.description,
-      }))
-      setReading({ busy: false, error: null, note: `${t('readDone')} (${t(`conf_${r.confidence}` as DictKey)})${r.vat_amount ? ` · VAT ${formatZar(r.vat_amount, lang)}` : ''}` })
-    } catch (e) {
-      setReading({ busy: false, note: null, error: e instanceof Error ? e.message : String(e) })
-    }
-  }
   const season = f.season || defaultSeasonId(seasons.data) || ''
   const fieldName = new Map((fields.data ?? []).map((x) => [x.id, x.name]))
   const groupName = new Map((groups.data ?? []).map((x) => [x.id, x.name]))
@@ -166,7 +150,7 @@ function Costs() {
       const amount = numOrNull(f.amount)
       if (!amount) throw new Error(t('amount'))
       const { data, error } = await supabase.from('costs').insert({
-        farm_id: farmId, category: f.category, date: f.date, amount, description: textOrNull(f.description),
+        farm_id: farmId, division: f.division, category: f.category, date: f.date, amount, description: textOrNull(f.description),
         supplier: textOrNull(f.supplier), field_id: f.field || null, group_id: f.group || null, season_id: season || null,
       }).select('id').single()
       if (error) throw error
@@ -196,11 +180,8 @@ function Costs() {
     <>
       <form className="card stack" onSubmit={(e) => { e.preventDefault(); add.mutate() }}>
         <h2>{t('addCost')}</h2>
-        <div className="chips">
-          {COST_CATEGORIES.map((c) => (
-            <button key={c} type="button" className={`chip ${f.category === c ? 'on' : ''}`} onClick={() => setF({ ...f, category: c })}>{t(`costCat_${c}` as DictKey)}</button>
-          ))}
-        </div>
+        <Link to="/receipt" className="pill-info small">📸 {t('rcQuickHint')}</Link>
+        <CategoryPicker kind="expense" division={f.division} category={f.category} onChange={(division, category) => setF({ ...f, division, category })} />
         <div className="grid2">
           <label>{t('date')}<input type="date" value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
           <label>{t('amount')}<input inputMode="decimal" required value={f.amount} onChange={(e) => setF({ ...f, amount: e.target.value })} /></label>
@@ -213,11 +194,6 @@ function Costs() {
           <input type="file" accept="image/*,application/pdf" onChange={(e) => setReceipt(e.target.files?.[0] ?? null)} />
           <span className="hint">{t('receiptHelp')}</span>
         </label>
-        {receipt && receipt.type.startsWith('image/') && (
-          <button type="button" className="btn lime" disabled={reading.busy} onClick={readReceipt}>{reading.busy ? t('reading') : `✨ ${t('readReceipt')}`}</button>
-        )}
-        {reading.note && <p className="pill-info small">✓ {reading.note}. {t('checkBeforeSave')}</p>}
-        {reading.error && <p className="error small">{reading.error}</p>}
         <div className="grid2">
           <label>{t('linkField')}
             <select value={f.field} onChange={(e) => setF({ ...f, field: e.target.value })}>
@@ -246,8 +222,8 @@ function Costs() {
             {list.slice(0, 60).map((c) => (
               <li key={c.id} className="row">
                 <div className="grow">
-                  <div><strong>{t(`costCat_${c.category}` as DictKey)}</strong>{c.supplier ? ` · ${c.supplier}` : ''}{c.description ? ` · ${c.description}` : ''}</div>
-                  <div className="small muted">{formatDateShort(c.date, lang)}{c.field_id ? ` · ${fieldName.get(c.field_id) ?? ''}` : ''}{c.group_id ? ` · ${groupName.get(c.group_id) ?? ''}` : ''}</div>
+                  <div><strong>{catName(c.category)}</strong>{c.supplier ? ` · ${c.supplier}` : ''}{c.description ? ` · ${c.description}` : ''}</div>
+                  <div className="small muted">{formatDateShort(c.date, lang)}{c.field_id ? ` · ${fieldName.get(c.field_id) ?? ''}` : ''}{c.group_id ? ` · ${groupName.get(c.group_id) ?? ''}` : ''}{c.crop ? ` · ${w(c.crop)}` : ''}</div>
                 </div>
                 {c.receipt_path && <button className="btn small ghost" aria-label={t('viewReceipt')} onClick={() => openReceipt(c.receipt_path!)}>🧾</button>}
                 <strong>{formatZar(c.amount, lang)}</strong>

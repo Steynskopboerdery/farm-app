@@ -8,6 +8,7 @@ import {
   actuals, budgetFromPlan, cashFlow, EXPENSE_CATEGORIES, INCOME_CATEGORIES, lowestPoint, monthlyPlan, planByCategory, tightMonths, type BudgetLineLite,
 } from '../../lib/calc/budget'
 import { todayIso } from '../../lib/calc/dates'
+import { useReceipts } from '../../lib/receipts'
 import { useBudgets, usePaymentsReceived, type BudgetLine } from '../../lib/budget'
 import { formatNumber, formatZar } from '../../lib/format'
 import { useI18n, type DictKey } from '../../lib/i18n'
@@ -40,6 +41,7 @@ export function BudgetPage() {
   const costs = useCosts(isOwner)
   const records = useAllCropRecords()
   const payments = usePaymentsReceived(isOwner)
+  const received = useReceipts('income')
   const estimates = usePlanningEstimates()
   const fields = useFields()
   const seasons = useSeasons()
@@ -82,10 +84,12 @@ export function BudgetPage() {
   const income = lines.filter((l) => l.kind === 'income').reduce((a, l) => a + Number(l.amount), 0)
   const expense = lines.filter((l) => l.kind === 'expense').reduce((a, l) => a + Number(l.amount), 0)
   const act = actuals(year, {
-    costs: (costs.data ?? []).map((c) => ({ date: c.date, category: c.category, amount: Number(c.amount) })),
+    costs: (costs.data ?? []).map((c) => ({ date: c.date, category: c.category, division: c.division, amount: Number(c.amount) })),
     ops: (records.data?.operations ?? []).map((o) => ({ date: o.date, cost: o.cost })),
     plantings: records.data?.plantings ?? [],
-    payments: (payments.data ?? []).map((p) => ({ date: p.date, amount: Number(p.amount) })),
+    // Money in: invoice payments, plus payouts recorded with Quick receipt (wool, animals, crops).
+    payments: [...(payments.data ?? []).map((p) => ({ date: p.date, amount: Number(p.amount) })),
+      ...(received.data ?? []).map((r) => ({ date: r.date, amount: Number(r.total_amount ?? 0) }))],
   })
   const actIn = act.income.reduce((a, b) => a + b, 0)
   const actOut = act.expense.reduce((a, b) => a + b, 0)

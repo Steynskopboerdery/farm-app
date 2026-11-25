@@ -1,5 +1,5 @@
 // Reads a photo with Claude (Anthropic) and returns structured data for the farm app to check:
-//   mode "receipt": supplier, date, amounts, kind of cost
+//   mode "receipt": supplier, date, amounts, how it was paid, and each line sorted into the farm's categories
 //   mode "fieldmap": fields and camps with names, sizes and crops from an old farm map
 // Only farm owners can call it (each call costs a few US cents). Needs the ANTHROPIC_API_KEY secret.
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts'
@@ -13,33 +13,40 @@ const CORS = {
 }
 const MODEL = 'claude-opus-5-5'
 
-const RECEIPT_SCHEMA = {
-  type: 'object',
-  properties: {
-    supplier: { type: ['string', 'null'], description: 'Business that issued the receipt' },
-    date: { type: ['string', 'null'], description: 'Receipt date as YYYY-MM-DD' },
-    total_amount: { type: ['number', 'null'], description: 'Total paid in Rand, including VAT' },
-    vat_amount: { type: ['number', 'null'], description: 'VAT in Rand, if shown' },
-    category: { type: 'string', enum: ['fuel', 'labour', 'machinery', 'seed', 'fertiliser', 'chemical', 'feed', 'other'] },
-    description: { type: 'string', description: 'Short description of what was bought, e.g. "Diesel 200 L"' },
-    items: {
-      type: 'array',
+type Cat = { key: string; division: string; name?: string }
+function receiptSchema(keys: string[]) {
+  return {
+    type: 'object',
+    properties: {
+      supplier: { type: ['string', 'null'], description: 'Business that issued the slip (for money received: the buyer or agent)' },
+      date: { type: ['string', 'null'], description: 'Slip date as YYYY-MM-DD' },
+      total_amount: { type: ['number', 'null'], description: 'Total in Rand, including VAT' },
+      vat_amount: { type: ['number', 'null'], description: 'VAT in Rand, if shown' },
+      payment_method: { type: ['string', 'null'], enum: ['cash', 'card', 'eft', 'account', 'other', null] },
+      kind: { type: 'string', enum: ['expense', 'income'], description: 'income if this pays the farm (wool, animal or crop sale), else expense' },
+      category: { type: 'string', description: 'Main category key of the whole slip' },
+      description: { type: 'string', description: 'Short description, e.g. "Diesel 200 L"' },
       items: {
-        type: 'object',
-        properties: {
-          description: { type: 'string' },
-          quantity: { type: ['number', 'null'] },
-          unit: { type: ['string', 'null'] },
-          amount: { type: ['number', 'null'] },
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            description: { type: 'string' },
+            quantity: { type: ['number', 'null'] },
+            unit: { type: ['string', 'null'] },
+            amount: { type: ['number', 'null'], description: 'Line total in Rand as printed' },
+            category: keys.length ? { type: 'string', enum: keys } : { type: 'string' },
+            confidence: { type: 'string', enum: ['high', 'medium', 'low'] },
+          },
+          required: ['description', 'quantity', 'unit', 'amount', 'category', 'confidence'],
+          additionalProperties: false,
         },
-        required: ['description', 'quantity', 'unit', 'amount'],
-        additionalProperties: false,
       },
+      confidence: { type: 'string', enum: ['high', 'medium', 'low'] },
     },
-    confidence: { type: 'string', enum: ['high', 'medium', 'low'] },
-  },
-  required: ['supplier', 'date', 'total_amount', 'vat_amount', 'category', 'description', 'items', 'confidence'],
-  additionalProperties: false,
+    required: ['supplier', 'date', 'total_amount', 'vat_amount', 'payment_method', 'kind', 'category', 'description', 'items', 'confidence'],
+    additionalProperties: false,
+  }
 }
 
 const AREA = {
@@ -67,9 +74,11 @@ const FIELDMAP_SCHEMA = {
 
 const PROMPTS = {
   receipt:
-    'This is a photo of a receipt or invoice from a South African farm supplier. Read it and fill in the fields. ' +
-    'Amounts are in Rand; use the final total paid (including VAT). Use null for anything you cannot read. ' +
-    'Pick the category that best fits what was bought (diesel/petrol = fuel; repairs, parts, tyres = machinery; wages = labour).',
+    'This is a photo of a receipt, invoice or payout slip for a South African farm. Read it and fill in the fields. ' +
+    'Amounts are in Rand; the total is the final amount including VAT. Use null for anything you cannot read. ' +
+    'List every line separately and give each line its own category from the list below (one slip can cover several). ' +
+    'If the slip pays the farm (wool, livestock or crop sale, account sale, remittance), kind is income and lines use income categories. ' +
+    'Set a line\'s confidence to low when you are guessing.',
   fieldmap:
     'This is a photo of an old farm map or field chart (it may be hand-drawn). List every crop field ("land") and every grazing camp ("kamp") shown, ' +
     'with its name or number as written, its size in hectares if written (convert morgen to hectares: 1 morgen = 0.8565 ha), ' +
@@ -79,7 +88,8 @@ const PROMPTS = {
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS })
   try {
-    const { mode, farmId, image, mediaType } = await req.json()
+    const { mode, farmId, image, mediaType, categories } = await req.json()
+    const cats: Cat[] = Array.isArray(categories) ? (categories as Cat[]).filter((c) => typeof c?.key === 'string').slice(0, 200) : []
     if (mode !== 'receipt' && mode !== 'fieldmap') return json({ error: 'Unknown mode' }, 400)
     if (typeof image !== 'string' || image.length > 8_000_000) return json({ error: 'Photo missing or too large' }, 400)
 
@@ -102,13 +112,15 @@ Deno.serve(async (req) => {
       fallbacks: 'default',
       output_config: {
         effort: mode === 'receipt' ? 'low' : 'medium',
-        format: { type: 'json_schema', schema: mode === 'receipt' ? RECEIPT_SCHEMA : FIELDMAP_SCHEMA },
+        format: { type: 'json_schema', schema: mode === 'receipt' ? receiptSchema(cats.map((c) => c.key)) : FIELDMAP_SCHEMA },
       },
       messages: [{
         role: 'user',
         content: [
           { type: 'image', source: { type: 'base64', media_type: mediaType ?? 'image/jpeg', data: image } },
-          { type: 'text', text: PROMPTS[mode as 'receipt' | 'fieldmap'] },
+          { type: 'text', text: PROMPTS[mode as 'receipt' | 'fieldmap'] + (mode === 'receipt' && cats.length
+            ? `\n\nCategories (key: division / name):\n${cats.map((c) => `${c.key}: ${c.division} / ${String(c.name ?? c.key).slice(0, 60)}`).join('\n')}`
+            : '') },
         ],
       }],
     } as never) as Anthropic.Beta.BetaMessage

@@ -61,7 +61,8 @@ export function ReportsPage() {
   const catKeys: { key: string; label: string }[] = [
     { key: 'seed', label: t('seedWord') }, { key: 'fertiliser', label: t('fertiliser') }, { key: 'spray', label: t('sprayWord') },
     { key: 'fieldwork', label: t('fieldwork') }, { key: 'fuel', label: t('costCat_fuel') }, { key: 'labour', label: t('costCat_labour') },
-    { key: 'machinery', label: t('costCat_machinery') }, { key: 'other', label: t('costCat_other') },
+    { key: 'machinery', label: t('costCat_machinery') }, { key: 'livestock', label: t('rcRep_livestock') },
+    { key: 'infrastructure', label: t('rcRep_infrastructure') }, { key: 'other', label: t('costCat_other') },
   ]
   const catTotal = Object.values(cats).reduce((a, b) => a + b, 0)
   const costsBySeason = seasonList.map((s) => ({ name: String(s.year), ...costsByCategory(s.id, plantings, operations, costList) }))

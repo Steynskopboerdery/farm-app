@@ -9,6 +9,7 @@ import { AREAS, PERMISSIONS, seesIn, useFarm, useFarmId } from '../../farm/FarmP
 import { useI18n, type DictKey } from '../../lib/i18n'
 import { PasswordSection } from './PasswordSection'
 import { NotificationsSection } from './NotificationsSection'
+import { OwnCategoriesSection } from './OwnCategoriesSection'
 import { centreOf } from '../../lib/geo'
 import { useFarmLocation } from '../../lib/useWeather'
 import type { Boundary } from '../../lib/calc/area'
@@ -45,6 +46,7 @@ export function SettingsPage() {
           <FarmSection />
           <WeatherLocationSection />
           <BusinessSection />
+          <OwnCategoriesSection />
           <SeasonsSection />
           <SpeciesSection />
           <TeamSection />

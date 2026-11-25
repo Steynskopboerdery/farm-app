@@ -5,8 +5,9 @@ import { debtorsByCustomer } from '../../lib/calc/debtors'
 import { formatDateShort, formatZar } from '../../lib/format'
 import { useI18n, type DictKey } from '../../lib/i18n'
 import { daysOverdue, useCustomers, useInvoices } from '../../lib/sales'
+import { openStoredReceipt, useReceipts } from '../../lib/receipts'
 
-type Tab = 'invoices' | 'debtors' | 'customers'
+type Tab = 'invoices' | 'received' | 'debtors' | 'customers'
 
 export function SalesPage() {
   const { t, lang } = useI18n()
@@ -14,6 +15,7 @@ export function SalesPage() {
   const tab = (params.get('tab') as Tab) || 'invoices'
   const invoices = useInvoices()
   const customers = useCustomers()
+  const received = useReceipts('income')
   const today = todayIso()
   const customerName = new Map((customers.data ?? []).map((c) => [c.id, c.name]))
 
@@ -41,7 +43,7 @@ export function SalesPage() {
       </div>
 
       <div className="segmented">
-        {(['invoices', 'debtors', 'customers'] as Tab[]).map((k) => (
+        {(['invoices', 'received', 'debtors', 'customers'] as Tab[]).map((k) => (
           <button key={k} className={tab === k ? 'on' : ''} onClick={() => setParams({ tab: k })}>{t(`${k}Tab` as DictKey)}</button>
         ))}
       </div>
@@ -67,6 +69,21 @@ export function SalesPage() {
               </li>
             )
           })}
+        </ul>
+      ))}
+
+      {tab === 'received' && ((received.data ?? []).length === 0 ? <p className="muted">{t('rcNoIncome')}</p> : (
+        <ul className="list card">
+          {received.data!.map((r) => (
+            <li key={r.id} className="row">
+              <div className="grow">
+                <div><strong>{r.supplier || '–'}</strong></div>
+                <div className="small muted">{formatDateShort(r.date, lang)}{r.payment_method ? ` · ${t(`rcPay_${r.payment_method}` as DictKey)}` : ''}</div>
+              </div>
+              {r.file_path && <button className="btn small ghost" aria-label={t('rcViewSlip')} onClick={() => openStoredReceipt(r.file_path!)}>🧾</button>}
+              <strong>{formatZar(r.total_amount, lang)}</strong>
+            </li>
+          ))}
         </ul>
       ))}
 

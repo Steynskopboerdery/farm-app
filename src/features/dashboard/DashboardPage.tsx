@@ -21,6 +21,7 @@ import { debtorsByCustomer } from '../../lib/calc/debtors'
 import { useInvoices } from '../../lib/sales'
 import { formatZar } from '../../lib/format'
 import { CropIcon } from '../../components/CropIcon'
+import { HomeReceiptButton } from '../receipts/ReceiptButton'
 
 function greeting(hour: number) {
   return hour < 12 ? 'greetMorning' : hour < 18 ? 'greetAfternoon' : 'greetEvening'
@@ -95,6 +96,7 @@ export function DashboardPage() {
 
   return (
     <div className="page stack home">
+      {isOwner && <HomeReceiptButton />}
       <HeroPhoto>
         <div className="hero-top">
           <div>

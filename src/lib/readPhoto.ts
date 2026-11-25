@@ -7,9 +7,12 @@ export interface ReceiptReading {
   date: string | null
   total_amount: number | null
   vat_amount: number | null
-  category: 'fuel' | 'labour' | 'machinery' | 'seed' | 'fertiliser' | 'chemical' | 'feed' | 'other'
+  category: string
   description: string
-  items: { description: string; quantity: number | null; unit: string | null; amount: number | null }[]
+  /** Newer reader only: how it was paid, and whether money went out or came in. */
+  payment_method?: 'cash' | 'card' | 'eft' | 'account' | 'other' | null
+  kind?: 'expense' | 'income'
+  items: { description: string; quantity: number | null; unit: string | null; amount: number | null; category?: string | null; confidence?: 'high' | 'medium' | 'low' }[]
   confidence: 'high' | 'medium' | 'low'
 }
 export interface MapArea { name: string; hectares: number | null; crop: string | null; notes: string | null }
@@ -23,10 +26,10 @@ async function toBase64(blob: Blob): Promise<string> {
 }
 
 /** Sends a (shrunk) photo to the farm's photo reader and returns what it read, for the farmer to check. */
-export async function readPhoto<T = ReceiptReading | FieldMapReading>(mode: 'receipt' | 'fieldmap', farmId: string, file: File): Promise<T> {
+export async function readPhoto<T = ReceiptReading | FieldMapReading>(mode: 'receipt' | 'fieldmap', farmId: string, file: File, extra: Record<string, unknown> = {}): Promise<T> {
   const blob = await shrink(file)
   const { data, error } = await supabase.functions.invoke<{ result: T; error?: string }>('read-photo', {
-    body: { mode, farmId, image: await toBase64(blob), mediaType: 'image/jpeg' },
+    body: { ...extra, mode, farmId, image: await toBase64(blob), mediaType: 'image/jpeg' },
   })
   if (error) {
     // The reader sends a readable reason in its reply.
