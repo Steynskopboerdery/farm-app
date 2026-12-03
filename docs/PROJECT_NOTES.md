@@ -60,6 +60,8 @@ Keep it short and up to date: add a line when something is built, fixed or decid
   Nicholas's banks: Capitec, FNB, ABSA, Nedbank; 1 to 20 people on the payroll.
 - **Desk study maps (22 Nov):** `maps/` folder: regional geology and Spitskop farm map (PNG + offline HTML).
 
+- **Skills (3 Dec):** `.claude/skills/` holds six saved routines for Claude (publish, database change, new feature, browser test, loading farm data, handover notes). They work in cloud chats and on a laptop after cloning the repo.
+
 ## What did not work, and what was done instead
 - **Claude photo reader (receipts, old maps):** needs a paid API key, which Nicholas declined. So receipts and maps
   are read **free on the phone** (tesseract.js, files served from `/tesseract`). The edge function `read-photo` is
