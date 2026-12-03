@@ -6,3 +6,4 @@
 - Live app: https://farm-app.nbsteyn.workers.dev (Cloudflare Workers, builds on every push to `main`).
 - Supabase project `eozzivvksyhuhwidoobj`. Migrations in `supabase/migrations/` are already applied to it; apply new ones with the Supabase tools.
 - Secrets (Web Push keys, notify secret) live in Supabase Vault, never in the repo.
+- **Project status, history and what is still open: read `docs/PROJECT_NOTES.md`** before new work, and add a line to it when something is built, fixed or decided.

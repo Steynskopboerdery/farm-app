@@ -1,0 +1,86 @@
+# FarmPlans: project notes (status as of 3 December 2026)
+
+Read this when starting new work, to know what exists, what was tried and what is still open.
+Keep it short and up to date: add a line when something is built, fixed or decided.
+
+## The basics
+- **What:** FarmPlans, a mobile web app (PWA) for running a farm. Built for Spitskop (Nicholas Steyn's farm near
+  Swellendam / Malgas), but any farm can sign up and set itself up.
+- **Live:** https://farm-app.nbsteyn.workers.dev (Cloudflare Workers; every push to `main` rebuilds it, about 2 minutes).
+- **Code:** GitHub `Steynskopboerdery/farm-app`. React + TypeScript + Vite, TanStack Query, Leaflet maps,
+  @react-pdf for PDFs, tesseract.js for reading photos on the phone, pdfjs-dist for PDFs. English and Afrikaans
+  everywhere (`src/lib/i18n*.ts`: every new word needs both languages).
+- **Database:** Supabase project `eozzivvksyhuhwidoobj` (Postgres + auth + storage + edge functions).
+  Migrations in `supabase/migrations/` are all applied. Row level security everywhere: helper functions
+  `private.is_member(farm_id)` / `private.is_owner(farm_id)`; money tables are owners only.
+- **Spitskop farm id:** `b4671dee-d3d0-4f49-8724-7fd2d912beb6`.
+- **Handover Notes:** separate Supabase project `xbkylewfgyrcheurhaxs`, table `handover_notes` (project, from_side
+  must be `chat` or `claude_code`, note_type, title, body, status, reply). Used to pass tasks between chats.
+- **Checks before publishing:** `npx tsc -b`, `npx vitest run` (188 tests), `npm run build`. Browser tests are
+  done with Playwright against `npx vite preview --port 4192`, with Supabase calls mocked (the build machine
+  cannot reach supabase.co directly; the database can be reached through the Supabase tools).
+
+## Nicholas's rules
+- He is not a developer: plain language, short steps.
+- **Nothing that costs money** without asking. He chose not to pay for the Claude (Anthropic) API.
+- **Workers must never see money or bank details.** Money screens are owner-only (UI and database).
+- Do what he asks without asking again; publish when finished and tested.
+- Never send his email or personal details to outside services; never put passwords or keys in the repo.
+
+## People and logins (passwords are not kept here: ask Nicholas)
+- Nicholas: owner of Spitskop.
+- Wessel (his dad): **owner** on Spitskop (changed from worker on 25 Nov 2026; new password given to Nicholas).
+- Pieter and Hermi: test owners sharing a farm called "Môreson" (set up through the first-time wizard).
+- Demo logins: an owner and a worker on a separate "Demo farm" with sample data.
+
+## What is built (all live)
+- **Farm setup:** first-time wizard (name, map location, crops/animals), one-time welcome tour, farm switcher,
+  log out / switch user, owner "worker preview", per-worker "can see" areas.
+- **Land:** fields and camps with outlines drawn on the satellite map; each field set as crop or grazing
+  (pasture type, animals on it, also stubble grazing on crop fields); records can move to another field;
+  sorted by number. Old paper map: photo lined up on the map by 3 points, names and sizes read off it on the phone.
+  Spitskop has 39 fields loaded from the paper farm map (491.9 ha). **Only "OUD – Ou Skool" has a drawn outline**;
+  the rest have no outline yet.
+- **Map layers (Map → Layers):** geology, drainage, wet valley floors, ridges, 10 m contours, high/low points,
+  field numbers and 5 groundwater targets for Spitskop (table `map_layers`, per farm).
+- **Crops, livestock, grazing, rain, vehicles/diesel, map pins, inventory, team (staff, shifts, leave, documents,
+  work diary, chat), tasks, push reminders, offline queue.**
+- **Money (owners):** costs, invoices and sales, debtors, yearly budget and cash flow, reports, what-if crop mix,
+  livestock outlook, season scorecard, price and weather alerts, exports for the accountant.
+- **Quick receipt (25 Nov):** button under the farm banner on Home. Photo or PDF → each line read and sorted into
+  a division and category (crops, livestock, vehicles, infrastructure, labour, general, income) → review screen
+  (unsure lines in orange) → save. Expenses become cost lines (VAT shared per line); wool/animal/crop payouts
+  become sales (Sales → Money received). Own categories (+ Add new category; rename/delete in Settings).
+  Learns corrections per supplier and item (table `category_rules`). Original slip saved in storage.
+- **Payroll (3 Dec):** Menu → Payroll. Pay per day/hour/month, rate, UIF and bank account per person (`staff_pay`).
+  Pay runs take days/hours from the work diary; UIF 1% + 1% to the ceiling; **PAYE typed in by hand** (warning
+  when yearly pay is above the tax threshold). Payslips PDF. Finalising books wages + farm UIF under Costs → Labour.
+- **Bank (3 Dec):** Menu → Bank. Payment files (CSV) for wages and suppliers, uploaded in the bank's own business
+  banking and approved there with the PIN. Bank statement CSV import, matched to receipts, costs and wages.
+  Nicholas's banks: Capitec, FNB, ABSA, Nedbank; 1 to 20 people on the payroll.
+- **Desk study maps (22 Nov):** `maps/` folder: regional geology and Spitskop farm map (PNG + offline HTML).
+
+## What did not work, and what was done instead
+- **Claude photo reader (receipts, old maps):** needs a paid API key, which Nicholas declined. So receipts and maps
+  are read **free on the phone** (tesseract.js, files served from `/tesseract`). The edge function `read-photo` is
+  still there and is used automatically if a key (`ANTHROPIC_API_KEY`) is ever added. Phone reading is good on
+  clear printed slips, weaker on crumpled or handwritten ones.
+- **Linking the app straight to a bank:** not possible for free (the big SA banks only do this for corporates by
+  contract; services like Stitch cost money). Instead: payment files + statement import.
+- **Bank payment file layouts:** banks don't publish them and the pages describing them could not be opened from
+  the build machine. ABSA's layout is from a published payroll vendor guide; FNB, Nedbank and Capitec start with a
+  plain layout, editable under Bank → File layout. **Open: test each bank with one small payment first.**
+- **Fault lines for the geology study:** not in the free data. Check Council for Geoscience 1:250 000 sheets
+  3420 Riversdale and 3419 Caledon.
+- **Field positions for the map study:** only about ±200 m, because the fields have no drawn outlines.
+- Bugs found and fixed while testing: a "new category" box nested inside another form (fixed); "Dohne ewe lick"
+  sorted as buying sheep (breed names now count less); "Nett proceeds" on wool slips read as a line instead of the
+  total (fixed); pay run defaulted to the current month early in a month (now last month until the 10th).
+
+## Open / next
+- Test the payment file at each bank with one small payment; adjust Bank → File layout if rejected
+  (a screenshot of the bank's import screen is enough to set it).
+- PAYE: if anyone earns above the threshold, use a payroll service for the tax figure (e.g. SimplePay).
+- Draw the remaining Spitskop field outlines (makes maps and reports exact).
+- Add the two boreholes, springs and dams as water pins (for the groundwater study).
+- Nicholas said he has more recommendations to send.
