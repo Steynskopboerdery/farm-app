@@ -96,7 +96,6 @@ export function DashboardPage() {
 
   return (
     <div className="page stack home">
-      {isOwner && <HomeReceiptButton />}
       <HeroPhoto>
         <div className="hero-top">
           <div>
@@ -109,6 +108,7 @@ export function DashboardPage() {
           <WeatherNow />
         </div>
       </HeroPhoto>
+      {isOwner && <HomeReceiptButton />}
 
       {hasSample && <p className="notice">{t('sampleBanner')}</p>}
       <GettingStarted />
