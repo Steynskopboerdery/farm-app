@@ -39,8 +39,11 @@ Keep it short and up to date: add a line when something is built, fixed or decid
 - **Land:** fields and camps with outlines drawn on the satellite map; each field set as crop or grazing
   (pasture type, animals on it, also stubble grazing on crop fields); records can move to another field;
   sorted by number. Old paper map: photo lined up on the map by 3 points, names and sizes read off it on the phone.
-  Spitskop has 39 fields loaded from the paper farm map (491.9 ha). **Only "OUD – Ou Skool" has a drawn outline**;
-  the rest have no outline yet.
+  Spitskop has 39 fields loaded from the paper farm map (491.9 ha). **All 39 have outlines (3 Dec 2026)**, traced from a
+  photo of the paper map lined up on the Esri satellite photo (Nicholas placed it, then fitted to satellite edges;
+  `boundary_source = 'import'`). Accurate to roughly 5–15 m; Nicholas is fine-tuning them on the app. Sizes in the app
+  are still the paper-map numbers. Traced 25–29 come out 10–30% smaller than the paper; 15 and 16 are drawn as thin
+  strips (≈2 ha and 1 ha) though the list says 6.4 ha each.
 - **Map layers (Map → Layers):** geology, drainage, wet valley floors, ridges, 10 m contours, high/low points,
   field numbers and 5 groundwater targets for Spitskop (table `map_layers`, per farm).
 - **Crops, livestock, grazing, rain, vehicles/diesel, map pins, inventory, team (staff, shifts, leave, documents,
@@ -61,6 +64,8 @@ Keep it short and up to date: add a line when something is built, fixed or decid
 - **Desk study maps (22 Nov):** `maps/` folder: regional geology and Spitskop farm map (PNG + offline HTML).
 
 - **Skills (3 Dec):** `.claude/skills/` holds six saved routines for Claude (publish, database change, new feature, browser test, loading farm data, handover notes). They work in cloud chats and on a laptop after cloning the repo.
+
+- **Cloud environment (3 Dec):** personal environment "farm-app" allows server.arcgisonline.com (satellite tiles) for map work.
 
 ## What did not work, and what was done instead
 - **Claude photo reader (receipts, old maps):** needs a paid API key, which Nicholas declined. So receipts and maps
@@ -83,6 +88,6 @@ Keep it short and up to date: add a line when something is built, fixed or decid
 - Test the payment file at each bank with one small payment; adjust Bank → File layout if rejected
   (a screenshot of the bank's import screen is enough to set it).
 - PAYE: if anyone earns above the threshold, use a payroll service for the tax figure (e.g. SimplePay).
-- Draw the remaining Spitskop field outlines (makes maps and reports exact).
+- Nicholas to fine-tune the traced field outlines on the app (esp. 25–29, 15, 16, 2) and check 15/16 sizes on the paper list.
 - Add the two boreholes, springs and dams as water pins (for the groundwater study).
 - Nicholas said he has more recommendations to send.
