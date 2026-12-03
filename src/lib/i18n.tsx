@@ -5,6 +5,7 @@ import { afTeam, enTeam } from './i18n-team'
 import { afOutlook, enOutlook } from './i18n-outlook'
 import { afBudget, enBudget } from './i18n-budget'
 import { afReceipt, enReceipt } from './i18n-receipt'
+import { afPay, enPay } from './i18n-pay'
 
 export type Lang = 'en' | 'af'
 
@@ -754,6 +755,7 @@ const en = {
   offlineWaiting: '{n} change(s) waiting to send. Keep the app open; they go as soon as there is signal.',
   ...enFarm,
   ...enReceipt,
+  ...enPay,
   ...enTeam,
   ...enOutlook,
   ...enBudget,
@@ -1498,6 +1500,7 @@ const af: Record<DictKey, string> = {
   offlineWaiting: '{n} verandering(e) wag om gestuur te word. Hou die app oop; dit gaan sodra daar sein is.',
   ...afFarm,
   ...afReceipt,
+  ...afPay,
   ...afTeam,
   ...afOutlook,
   ...afBudget,

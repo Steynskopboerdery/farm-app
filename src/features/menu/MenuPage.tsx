@@ -12,6 +12,8 @@ const TILES: { to: string | null; label: DictKey; emoji: string; ownerOnly?: boo
   { to: '/chat', label: 'chatTitle', emoji: '💬', area: 'chat' },
   { to: '/weather', label: 'weather', emoji: '⛅', area: 'weather' },
   { to: '/outlook', label: 'ol_title', emoji: '🔮', area: 'outlook' },
+  { to: '/payroll', label: 'pay_title', emoji: '💵', ownerOnly: true },
+  { to: '/bank', label: 'bank_title', emoji: '🏦', ownerOnly: true },
   { to: '/budget', label: 'bud_title', emoji: '📒', ownerOnly: true },
   { to: '/reports', label: 'menuReports', emoji: '📊', ownerOnly: true },
   { to: '/inventory', label: 'menuInventory', emoji: '📦', area: 'inventory' },

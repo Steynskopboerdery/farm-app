@@ -421,6 +421,57 @@ export type Database = {
           },
         ]
       }
+      bank_lines: {
+        Row: {
+          account_label: string
+          amount: number
+          balance: number | null
+          cost_id: string | null
+          created_at: string
+          date: string
+          description: string
+          farm_id: string
+          id: string
+          line_key: string
+          pay_line_id: string | null
+          receipt_id: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          account_label?: string
+          amount: number
+          balance?: number | null
+          cost_id?: string | null
+          created_at?: string
+          date: string
+          description?: string
+          farm_id: string
+          id?: string
+          line_key: string
+          pay_line_id?: string | null
+          receipt_id?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          account_label?: string
+          amount?: number
+          balance?: number | null
+          cost_id?: string | null
+          created_at?: string
+          date?: string
+          description?: string
+          farm_id?: string
+          id?: string
+          line_key?: string
+          pay_line_id?: string | null
+          receipt_id?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       category_rules: {
         Row: {
           category: string
@@ -593,6 +644,7 @@ export type Database = {
       }
       costs: {
         Row: {
+          pay_run_id: string | null
           crop: string | null
           division: string
           receipt_id: string | null
@@ -614,6 +666,7 @@ export type Database = {
           vat_amount: number | null
         }
         Insert: {
+          pay_run_id?: string | null
           crop?: string | null
           division?: string
           receipt_id?: string | null
@@ -635,6 +688,7 @@ export type Database = {
           vat_amount?: number | null
         }
         Update: {
+          pay_run_id?: string | null
           crop?: string | null
           division?: string
           receipt_id?: string | null
@@ -838,6 +892,8 @@ export type Database = {
       }
       farm_settings: {
         Row: {
+          payment_bank: string | null
+          payment_layout: Json | null
           address: string | null
           bank_account_name: string | null
           bank_account_number: string | null
@@ -863,6 +919,8 @@ export type Database = {
           vat_registered: boolean
         }
         Insert: {
+          payment_bank?: string | null
+          payment_layout?: Json | null
           address?: string | null
           bank_account_name?: string | null
           bank_account_number?: string | null
@@ -888,6 +946,8 @@ export type Database = {
           vat_registered?: boolean
         }
         Update: {
+          payment_bank?: string | null
+          payment_layout?: Json | null
           address?: string | null
           bank_account_name?: string | null
           bank_account_number?: string | null
@@ -2056,6 +2116,159 @@ export type Database = {
           },
         ]
       }
+      pay_lines: {
+        Row: {
+          bonus: number
+          created_at: string
+          deduction_note: string | null
+          deductions: number
+          farm_id: string
+          gross: number
+          id: string
+          net: number
+          notes: string | null
+          overtime: number
+          pay_basis: string
+          pay_run_id: string
+          paye: number
+          rate: number
+          staff_id: string
+          basic: number
+          uif_employee: number
+          uif_employer: number
+          units: number
+          updated_at: string
+        }
+        Insert: {
+          bonus?: number
+          created_at?: string
+          deduction_note?: string | null
+          deductions?: number
+          farm_id: string
+          gross?: number
+          id?: string
+          net?: number
+          notes?: string | null
+          overtime?: number
+          pay_basis: string
+          pay_run_id: string
+          paye?: number
+          rate?: number
+          staff_id: string
+          basic?: number
+          uif_employee?: number
+          uif_employer?: number
+          units?: number
+          updated_at?: string
+        }
+        Update: {
+          bonus?: number
+          created_at?: string
+          deduction_note?: string | null
+          deductions?: number
+          farm_id?: string
+          gross?: number
+          id?: string
+          net?: number
+          notes?: string | null
+          overtime?: number
+          pay_basis?: string
+          pay_run_id?: string
+          paye?: number
+          rate?: number
+          staff_id?: string
+          basic?: number
+          uif_employee?: number
+          uif_employer?: number
+          units?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      pay_runs: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          farm_id: string
+          id: string
+          notes: string | null
+          pay_date: string
+          period_end: string
+          period_start: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          farm_id: string
+          id?: string
+          notes?: string | null
+          pay_date: string
+          period_end: string
+          period_start: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          farm_id?: string
+          id?: string
+          notes?: string | null
+          pay_date?: string
+          period_end?: string
+          period_start?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      payees: {
+        Row: {
+          account_number: string
+          account_type: string | null
+          bank_name: string | null
+          branch_code: string
+          created_at: string
+          deleted_at: string | null
+          farm_id: string
+          id: string
+          name: string
+          reference: string | null
+          updated_at: string
+        }
+        Insert: {
+          account_number: string
+          account_type?: string | null
+          bank_name?: string | null
+          branch_code: string
+          created_at?: string
+          deleted_at?: string | null
+          farm_id: string
+          id?: string
+          name: string
+          reference?: string | null
+          updated_at?: string
+        }
+        Update: {
+          account_number?: string
+          account_type?: string | null
+          bank_name?: string | null
+          branch_code?: string
+          created_at?: string
+          deleted_at?: string | null
+          farm_id?: string
+          id?: string
+          name?: string
+          reference?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       plantings: {
         Row: {
           created_at: string
@@ -2810,6 +3023,54 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      staff_pay: {
+        Row: {
+          account_holder: string | null
+          account_number: string | null
+          account_type: string | null
+          bank_name: string | null
+          branch_code: string | null
+          created_at: string
+          farm_id: string
+          pay_basis: string
+          paye: number
+          rate: number
+          staff_id: string
+          uif: boolean
+          updated_at: string
+        }
+        Insert: {
+          account_holder?: string | null
+          account_number?: string | null
+          account_type?: string | null
+          bank_name?: string | null
+          branch_code?: string | null
+          created_at?: string
+          farm_id: string
+          pay_basis?: string
+          paye?: number
+          rate?: number
+          staff_id: string
+          uif?: boolean
+          updated_at?: string
+        }
+        Update: {
+          account_holder?: string | null
+          account_number?: string | null
+          account_type?: string | null
+          bank_name?: string | null
+          branch_code?: string | null
+          created_at?: string
+          farm_id?: string
+          pay_basis?: string
+          paye?: number
+          rate?: number
+          staff_id?: string
+          uif?: boolean
+          updated_at?: string
+        }
+        Relationships: []
       }
       staff_documents: {
         Row: {

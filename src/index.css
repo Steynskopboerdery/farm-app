@@ -658,3 +658,14 @@ details summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .rc-save { position: sticky; bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + 10px); z-index: 5; }
 .btn.big { width: 100%; min-height: 60px; font-size: 1.1rem; }
 .rc-done h1 { color: var(--brand); }
+
+/* Payroll and bank */
+.plain-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.pay-sum { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.file-btn { position: relative; justify-content: center; }
+.bank-line { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.small-seg button { min-height: 36px; font-size: .85rem; padding: 0 10px; }
+.csv-preview { background: var(--soft); border-radius: var(--radius-sm); padding: 10px; font-size: .8rem; overflow-x: auto; white-space: pre; margin: 0; }
+.good-text { color: var(--brand-2); }
+.danger-text { color: var(--danger); }
+.badge.st-ok { background: var(--soft); color: var(--brand); }
