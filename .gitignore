@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Agent Office live event log (local only)
+.claude/agent-office/events.jsonl

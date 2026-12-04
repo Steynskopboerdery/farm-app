@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FarmPlans Agent Office</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4ecdc;--ink:#151515;--orange:#ff6a2b;--dark:#1b1b1d;--card:#fffaf0;--line:#1514131f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif}
+body{background-image:radial-gradient(#0000000a 1px,transparent 1px);background-size:14px 14px}
+.wrap{max-width:1440px;margin:0 auto;padding:18px}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
+h1{font-family:"Archivo Black",Impact,sans-serif;font-size:clamp(30px,5.4vw,64px);line-height:.92;margin:0;letter-spacing:-.02em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--orange)}
+.sub{font-weight:600;margin-top:6px;opacity:.75}
+.mode{font-family:"Archivo Black",sans-serif;font-size:13px;padding:6px 10px;border:2px solid var(--ink);border-radius:4px;background:#fff;white-space:nowrap}
+.mode.demo{background:#ffd24a}.mode.live{background:#9be564}
+.stats{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;background:var(--dark);color:#f3f3f3;border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.stat b{font-family:"Archivo Black",sans-serif;font-size:20px;margin-right:6px}.stat{display:flex;align-items:baseline;font-size:13px;opacity:.95}
+.stat i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px;align-self:center}
+.stats .sp{flex:1}
+.btn{font:700 13px Inter,sans-serif;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
+.stats .btn{border-color:#555;background:#2a2a2d;color:#fff}.stats .btn.on{background:var(--orange);border-color:var(--orange)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}
+@media (max-width:980px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:2px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink);padding:12px}
+.panel h2{font-family:"Archivo Black",sans-serif;font-size:15px;text-transform:uppercase;margin:0 0 8px;letter-spacing:.02em}
+.office{padding:8px;position:relative}
+canvas#c{width:100%;height:auto;display:block;border-radius:6px;background:#fff;touch-action:none}
+.officebar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px;font-size:13px}
+.officebar label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.sticky{background:#ffe680;border:0;box-shadow:3px 4px 0 #0002;transform:rotate(-1deg);padding:14px 14px 10px;border-radius:3px}
+.sticky h2{font-family:Caveat,cursive;font-size:26px;text-transform:none;margin:0 0 4px}
+.sticky ul{list-style:none;margin:0;padding:0;font-family:Caveat,cursive;font-size:21px;line-height:1.15;max-height:220px;overflow:auto}
+.sticky li{display:flex;gap:8px;align-items:flex-start}.sticky li.done span{text-decoration:line-through;opacity:.55}
+.sticky li .box{flex:none;width:16px;height:16px;border:2px solid #333;border-radius:3px;margin-top:5px;position:relative}
+.sticky li.done .box::after{content:"";position:absolute;left:3px;top:-2px;width:5px;height:10px;border:solid #e2421a;border-width:0 3px 3px 0;transform:rotate(40deg)}
+.chat{display:flex;flex-direction:column;height:360px}
+.msgs{flex:1;overflow:auto;padding-right:4px}
+.msg{display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.av{flex:none;width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font-weight:700;color:#111;font-size:13px}
+.msg .who{font-weight:700;font-size:13px}.msg .who small{font-weight:400;opacity:.55;margin-left:4px}.msg .txt{font-size:13.5px}
+.order{display:flex;gap:6px;margin-top:8px}.order input{flex:1;min-width:0;font:14px Inter,sans-serif;border:2px solid var(--ink);border-radius:6px;padding:7px 9px;background:#fff}
+.hint{font-size:12px;opacity:.6;margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;box-shadow:3px 3px 0 var(--ink);border-top-width:8px}
+.card .n{font-family:"Archivo Black",sans-serif;font-size:16px}.card .j{font-size:12.5px;opacity:.7;margin-bottom:6px}
+.card .row{display:flex;justify-content:space-between;font-size:13px}.card .st{font-weight:700}
+.bar{height:8px;background:#0001;border-radius:5px;overflow:hidden;margin-top:6px}.bar>div{height:100%;width:0;border-radius:5px;transition:width .4s}
+.card .task{font-size:12.5px;margin-top:5px;min-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.boardp svg{width:100%;height:auto;display:block}
+.edit{display:none;margin-top:8px;padding:10px;border:2px dashed var(--orange);border-radius:8px;background:#fff7f0;font-size:13px}
+.edit.on{display:block}.edit .r{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.edit select{font:13px Inter,sans-serif;padding:5px;border:2px solid var(--ink);border-radius:6px}
+.edit textarea{width:100%;height:90px;font:11px monospace;margin-top:6px;display:none}
+footer{font-size:12px;opacity:.6;margin:18px 0 6px;text-align:center}
+@media (max-width:560px){.wrap{padding:10px}.chat{height:300px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>The FarmPlans <em>Agent</em> Office</h1>
+      <div class="sub">See what Claude Code and its helpers are busy with, live.</div>
+    </div>
+    <div id="mode" class="mode demo">DEMO MODE</div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><i style="background:#9be564"></i><b id="sDone">0</b>done</div>
+    <div class="stat"><i style="background:#ff7a59"></i><b id="sWork">0</b>working</div>
+    <div class="stat"><i style="background:#4ad0ff"></i><b id="sBreak">0</b>on break</div>
+    <div class="stat"><i style="background:#bbb"></i><b id="sWait">0</b>waiting</div>
+    <div class="sp"></div>
+    <button class="btn" id="pause">Pause</button>
+    <button class="btn on" data-speed="1">1x</button><button class="btn" data-speed="2">2x</button><button class="btn" data-speed="4">4x</button>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="panel office">
+        <canvas id="c" width="1536" height="1024" aria-label="The office with the agents at work"></canvas>
+        <div class="officebar">
+          <label><input type="checkbox" id="tTags" checked> Name tags</label>
+          <label><input type="checkbox" id="tBubbles" checked> Speech bubbles</label>
+          <span style="flex:1"></span>
+          <button class="btn" id="editBtn">Edit spots</button>
+        </div>
+        <div class="edit" id="edit">
+          <b>Edit spots.</b> Pick what to place, then click the picture. Drag any pin to move it.
+          "New walkway point" adds a point joined to the selected one (blue ring).
+          <div class="r">
+            <select id="editWhat"></select>
+            <button class="btn" id="resetSpots">Reset to spots.json</button>
+            <button class="btn" id="copySpots">Copy spots.json</button>
+          </div>
+          <textarea id="spotsOut" readonly></textarea>
+        </div>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+
+    <div class="side">
+      <div class="sticky">
+        <h2>Today's tasks</h2>
+        <ul id="todo"></ul>
+      </div>
+      <div class="panel boardp">
+        <h2>Pinned to the board</h2>
+        <svg id="mind" viewBox="0 0 320 220" role="img" aria-label="Mind map of finished work"></svg>
+      </div>
+      <div class="panel chat">
+        <h2># office-chat</h2>
+        <div class="msgs" id="msgs"></div>
+        <form class="order" id="orderForm">
+          <input id="orderIn" placeholder="Give an order, e.g. Koos, fix the labels" autocomplete="off">
+          <button class="btn" type="submit">Send</button>
+        </form>
+        <div class="hint">Orders are acted out on this page only. They don't reach Claude Code.</div>
+      </div>
+    </div>
+  </div>
+  <footer>Reads <code>events.jsonl</code> every second. Start with <code>sh .claude/agent-office/serve.sh</code></footer>
+</div>
+
+<script>
+"use strict";
+/* ---------- setup ---------- */
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const IMG_W = 1536, IMG_H = 1024;
+const img = new Image(); let imgOk = false;
+img.onload = () => { imgOk = true; }; img.src = "office.png";
+
+const TEAM = [
+  { key: "Piet",   name: "Piet",          title: "Director & Chief Coffee Taster", color: "#ff7a59", work: "direction and reviews", words: ["review","plan","check","direct","decide","publish","test"] },
+  { key: "Gerrit", name: "Gerrit Grid",   title: "Pixel Pusher-in-Chief",         color: "#4ad0ff", work: "layout",                words: ["layout","grid","spacing","align","map","screen","page","move","size"] },
+  { key: "Koos",   name: "Koos Kerning",  title: "Head of Fancy Letters",         color: "#ffd24a", work: "fonts and text",        words: ["font","text","word","label","copy","title","afrikaans","translate","spell"] },
+  { key: "Sannie", name: "Sannie Swatch", title: "Minister of Colour & Vibes",    color: "#9be564", work: "colour",                words: ["colour","color","theme","dark","bright","paint","vibe","green","orange"] },
+];
+const EXTRA = [
+  ["Dirk Debug", "Bug Whisperer", "#c08bff"], ["Marietjie Merge", "Keeper of Branches", "#ff8fc8"],
+  ["Fanie Fetch", "Senior Internet Reader", "#7ee0c3"], ["Lettie Lint", "Tidy-Up Tannie", "#f6a04d"],
+  ["Bennie Build", "Compiler Cowboy", "#8fb3ff"], ["Ouma Query", "Database Diviner", "#e6e06b"],
+  ["Hennie Hook", "Head of Plumbing", "#ff6f6f"], ["Tant Toets", "Chief Button Presser", "#b9e5ff"],
+];
+// extra desks: free chairs in the open workspace and the CAD studio
+const EXTRA_DESKS = [
+  { x: 0.205, y: 0.447 }, { x: 0.315, y: 0.452 }, { x: 0.235, y: 0.653 }, { x: 0.265, y: 0.40 },
+  { x: 0.33, y: 0.405 }, { x: 0.29, y: 0.66 }, { x: 0.20, y: 0.40 }, { x: 0.36, y: 0.455 },
+];
+
+/* ---------- spots ---------- */
+let S = null;               // current spots data
+let base = null;            // spots.json as loaded
+const LS = "agentOffice.spots.v1";
+async function loadSpots() {
+  try { base = await (await fetch("spots.json", { cache: "no-store" })).json(); }
+  catch { base = FALLBACK_SPOTS; }
+  S = JSON.parse(JSON.stringify(base));
+  try {
+    const saved = JSON.parse(localStorage.getItem(LS) || "null");
+    if (saved && saved.image === base.image && String(saved.imageSize) === String(base.imageSize) && saved.spots) S = saved;
+  } catch {}
+}
+const FALLBACK_SPOTS = {"image":"office.png","imageSize":[1536,1024],"spots":{"Piet":{"x":0.2331,"y":0.207,"walkway":7},"Gerrit":{"x":0.2572,"y":0.4707,"walkway":10},"Koos":{"x":0.1953,"y":0.6758,"walkway":18},"Sannie":{"x":0.6979,"y":0.4609,"walkway":14},"board":{"x":0.5651,"y":0.627,"walkway":20},"coffee":{"x":0.4688,"y":0.1836,"walkway":5},"lounge":{"x":0.6589,"y":0.1914,"walkway":8},"outside":{"x":0.8398,"y":0.6396,"walkway":16}},"walkways":[{"id":0,"x":0.4622,"y":0.7715},{"id":1,"x":0.4622,"y":0.6152},{"id":2,"x":0.4622,"y":0.4814},{"id":3,"x":0.4603,"y":0.3906},{"id":4,"x":0.4603,"y":0.2266},{"id":5,"x":0.4655,"y":0.2021},{"id":6,"x":0.3385,"y":0.2168},{"id":7,"x":0.2865,"y":0.2129},{"id":8,"x":0.5859,"y":0.2168},{"id":9,"x":0.3841,"y":0.4609},{"id":10,"x":0.293,"y":0.4932},{"id":11,"x":0.5534,"y":0.4814},{"id":12,"x":0.5534,"y":0.4004},{"id":13,"x":0.6087,"y":0.4609},{"id":14,"x":0.651,"y":0.4648},{"id":15,"x":0.7682,"y":0.5098},{"id":16,"x":0.8073,"y":0.5908},{"id":17,"x":0.4036,"y":0.6152},{"id":18,"x":0.2995,"y":0.6855},{"id":19,"x":0.5208,"y":0.6348},{"id":20,"x":0.5534,"y":0.6758}],"connections":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[5,8],[2,9],[9,10],[2,11],[11,12],[11,13],[13,14],[11,15],[15,16],[1,17],[17,18],[1,19],[19,20]],"peopleSize":1.3};
+
+const wp = id => S.walkways.find(w => w.id === id);
+function nearestWalkway(p) {
+  let best = S.walkways[0], bd = 1e9;
+  for (const w of S.walkways) { const d = (w.x - p.x) ** 2 + ((w.y - p.y) * 0.67) ** 2; if (d < bd) { bd = d; best = w; } }
+  return best.id;
+}
+function spotOf(key, a) {           // a spot object {x,y,walkway}
+  if (key === "desk") return a.desk;
+  return S.spots[key];
+}
+function shortest(from, to) {       // Dijkstra over walkway ids
+  if (from === to) return [from];
+  const dist = new Map(), prev = new Map(), q = new Set(S.walkways.map(w => w.id));
+  S.walkways.forEach(w => dist.set(w.id, Infinity)); dist.set(from, 0);
+  const nb = id => S.connections.filter(c => c[0] === id || c[1] === id).map(c => c[0] === id ? c[1] : c[0]);
+  while (q.size) {
+    let u = null; for (const id of q) if (u === null || dist.get(id) < dist.get(u)) u = id;
+    if (dist.get(u) === Infinity) break;
+    q.delete(u); if (u === to) break;
+    for (const v of nb(u)) {
+      const a = wp(u), b = wp(v); if (!a || !b) continue;
+      const alt = dist.get(u) + Math.hypot(a.x - b.x, (a.y - b.y) * 0.67);
+      if (alt < dist.get(v)) { dist.set(v, alt); prev.set(v, u); }
+    }
+  }
+  if (!prev.has(to)) return [from, to];
+  const path = [to]; let c = to; while (prev.has(c)) { c = prev.get(c); path.unshift(c); }
+  return path;
+}
+
+/* ---------- agents ---------- */
+const agents = [];
+function makeAgent(t, desk) {
+  const a = {
+    key: t.key, name: t.name, short: t.name.split(" ")[0], title: t.title, color: t.color, words: t.words || [],
+    desk, x: desk.x, y: desk.y, at: "desk", path: [], pose: "sit", face: 1, phase: Math.random() * 6,
+    state: "idle",       // idle | working | toBoard | pinning | returning | break
+    task: "", progress: 0, tools: 0, done: 0, idleFor: Math.random() * 15, workLeft: 0,
+    after: null, breakLeft: 0, breakSpot: null, pinLeft: 0,
+  };
+  agents.push(a); return a;
+}
+function initAgents() {
+  agents.length = 0;
+  for (const t of TEAM) makeAgent(t, { ...S.spots[t.key] });
+}
+let extraN = 0;
+function agentFor(name) {
+  const n = String(name || "main").trim();
+  if (/^main$/i.test(n) || /^piet$/i.test(n)) return agents[0];
+  const hit = agents.find(a => a.key.toLowerCase() === n.toLowerCase() || a.name.toLowerCase() === n.toLowerCase() || a.short.toLowerCase() === n.toLowerCase() || a.real === n);
+  if (hit) return hit;
+  const [nm, title, color] = EXTRA[extraN % EXTRA.length];
+  const d = EXTRA_DESKS[extraN % EXTRA_DESKS.length]; extraN++;
+  const desk = { x: d.x, y: d.y, walkway: nearestWalkway(d) };
+  const a = makeAgent({ key: nm, name: nm, title: `${title} (${n})`, color }, desk); a.real = n;
+  say(a, `Hi all, I'm the new ${title.toLowerCase()}. They call me ${nm}. Sitting at the spare desk.`);
+  renderCards();
+  return a;
+}
+
+/* walking */
+const SPEED = 0.085; // picture-widths per second
+function walkTo(a, key, then) {
+  const target = key === "desk" ? a.desk : S.spots[key];
+  const fromSpot = a.at === "desk" ? a.desk : (S.spots[a.at] || a.desk);
+  const startW = fromSpot.walkway ?? nearestWalkway(a), endW = target.walkway ?? nearestWalkway(target);
+  const ids = shortest(startW, endW);
+  a.path = [...ids.map(id => ({ x: wp(id).x, y: wp(id).y })), { x: target.x, y: target.y }];
+  a.at = null; a.goal = key; a.after = then; a.pose = "walk";
+  if (REDUCED) { a.x = target.x; a.y = target.y; a.path = []; arrive(a); }
+}
+function arrive(a) {
+  a.at = a.goal; a.pose = a.goal === "desk" ? "sit" : a.goal === "board" ? "pin" : a.goal === "coffee" ? "coffee" : a.goal === "lounge" ? "relax" : "coffee";
+  const f = a.after; a.after = null; if (f) f();
+}
+function stepWalk(a, dt) {
+  let left = SPEED * dt;
+  while (left > 0 && a.path.length) {
+    const p = a.path[0]; const dx = p.x - a.x, dy = (p.y - a.y) * 1.5, d = Math.hypot(dx, dy);
+    if (Math.abs(dx) > 0.002) a.face = dx > 0 ? 1 : -1;
+    if (d <= left) { a.x = p.x; a.y = p.y; a.path.shift(); left -= d; }
+    else { a.x += dx / d * left; a.y += dy / d * left / 1.5; left = 0; }
+  }
+  if (!a.path.length) arrive(a);
+}
+
+/* ---------- work flow ---------- */
+function startWork(a, text, opts = {}) {
+  const fresh = a.state !== "working";
+  a.task = text; a.state = "working"; a.idleFor = 0;
+  if (fresh) { a.progress = 0; a.tools = 0; }
+  if (opts.sim) a.workLeft = opts.sim;
+  if (a.at !== "desk") { // come back first (from break / board)
+    if (a.breakSpot) { occupied.delete(a.breakSpot); a.breakSpot = null; }
+    if (!a.path.length || a.goal !== "desk") walkTo(a, "desk", () => { a.pose = "sit"; });
+  }
+  if (fresh) { say(a, opts.quiet ? text : startLine(a, text)); addTodo(text, a); }
+}
+function finishWork(a, text) {
+  if (a.state !== "working") { if (!text) return; a.task = text; }
+  const what = a.task || text || "a job";
+  a.state = "toBoard"; a.progress = 1;
+  if (a.breakSpot) { occupied.delete(a.breakSpot); a.breakSpot = null; }
+  walkTo(a, "board", () => {
+    a.state = "pinning"; a.pinLeft = 2.2;
+    pin(a, what); tickTodo(what, a);
+  });
+}
+function idleNow(a) { if (a.state === "working") { a.state = "idle"; a.task = ""; a.progress = 0; } }
+const START_LINES = ["On it: {t}", "Starting: {t}", "Picking up {t}", "{t}, coming right up", "Leave it with me: {t}"];
+function startLine(a, t) { return START_LINES[(a.tools + t.length) % START_LINES.length].replace("{t}", t.charAt(0).toLowerCase() + t.slice(1)); }
+
+/* breaks */
+const occupied = new Map(); // spot -> agent
+const BREAK_LINES = { coffee: "Going for a coffee. Anyone want one?", lounge: "Five minutes on the couch, back soon.", outside: "Getting some fresh air on the patio." };
+function maybeBreak(a, dt) {
+  if (a.state !== "idle" || a.at !== "desk") return;
+  a.idleFor += dt;
+  if (a.idleFor < 22 + (a.short.length % 5) * 6) return;
+  const free = ["coffee", "lounge", "outside"].filter(k => !occupied.has(k));
+  if (!free.length) { a.idleFor = 10; return; }
+  const k = free[Math.floor(Math.random() * free.length)];
+  occupied.set(k, a); a.breakSpot = k; a.state = "break"; a.breakLeft = 12 + Math.random() * 10;
+  say(a, BREAK_LINES[k]);
+  walkTo(a, k);
+}
+function tickAgent(a, dt) {
+  a.phase += dt * (a.pose === "walk" ? 9 : 4);
+  if (a.path.length) stepWalk(a, dt);
+  if (a.state === "working") {
+    if (a.workLeft > 0) { a.workLeft -= dt; a.progress = Math.min(0.97, a.progress + dt / (a.workTotal || 12)); if (a.workLeft <= 0) finishWork(a); }
+  } else if (a.state === "pinning") {
+    a.pinLeft -= dt;
+    if (a.pinLeft <= 0) { a.state = "returning"; walkTo(a, "desk", () => { if (a.state === "returning") { a.state = "idle"; a.task = ""; a.progress = 0; a.idleFor = 0; } }); }
+  } else if (a.state === "break" && a.at === a.breakSpot) {
+    a.breakLeft -= dt;
+    if (a.breakLeft <= 0) { const k = a.breakSpot; a.state = "returning"; walkTo(a, "desk", () => { occupied.delete(k); a.breakSpot = null; if (a.state === "returning") { a.state = "idle"; a.idleFor = 0; } }); }
+  } else if (a.state === "idle") maybeBreak(a, dt);
+}
+
+/* ---------- board, todo, chat ---------- */
+const pinned = [];
+function pin(a, text) {
+  a.done++; pinned.push({ text, color: a.color, who: a.short });
+  if (pinned.length > 14) pinned.shift();
+  const next = agents.find(b => b !== a && b.state === "idle");
+  say(a, next ? `Pinned "${trim(text, 40)}" to the board. ${next.short}, over to you if anything follows.` : `Pinned "${trim(text, 40)}" to the board.`);
+  renderMind(); renderCards();
+}
+const todos = [];
+function addTodo(text, a) { todos.push({ text, color: a.color, done: false, who: a }); if (todos.length > 18) todos.shift(); renderTodo(); }
+function tickTodo(text, a) {
+  const t = [...todos].reverse().find(t => !t.done && t.who === a) || [...todos].reverse().find(t => t.text === text && !t.done);
+  if (t) t.done = true; else todos.push({ text, color: a.color, done: true, who: a });
+  renderTodo();
+}
+function renderTodo() {
+  const ul = document.getElementById("todo");
+  ul.innerHTML = todos.length ? "" : '<li><span>Nothing yet. Give Claude Code a task!</span></li>';
+  for (const t of todos.slice(-12)) {
+    const li = document.createElement("li"); if (t.done) li.className = "done";
+    li.innerHTML = `<div class="box"></div><span></span>`; li.lastChild.textContent = `${t.text} (${t.who.short})`;
+    ul.appendChild(li);
+  }
+  ul.scrollTop = ul.scrollHeight;
+}
+function say(a, text) {
+  const box = document.getElementById("msgs");
+  const el = document.createElement("div"); el.className = "msg";
+  const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  el.innerHTML = `<div class="av"></div><div><div class="who"></div><div class="txt"></div></div>`;
+  el.querySelector(".av").style.background = a.color; el.querySelector(".av").textContent = a.short[0];
+  el.querySelector(".who").textContent = a.name; const s = document.createElement("small"); s.textContent = time; el.querySelector(".who").appendChild(s);
+  el.querySelector(".txt").textContent = text;
+  box.appendChild(el); while (box.children.length > 80) box.firstChild.remove();
+  box.scrollTop = box.scrollHeight;
+}
+function trim(s, n) { s = String(s); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+function renderMind() {
+  const svg = document.getElementById("mind"); const W = 320, H = 220, cx = 160, cy = 110;
+  let h = `<rect x="2" y="2" width="316" height="216" rx="10" fill="#26292b"/>`;
+  const n = pinned.length;
+  pinned.forEach((p, i) => {
+    const ang = -Math.PI / 2 + i / Math.max(n, 1) * Math.PI * 2, r = n > 7 && i % 2 ? 62 : 92;
+    const x = cx + Math.cos(ang) * r * 1.35, y = cy + Math.sin(ang) * r * 0.82;
+    h += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#ffffff55" stroke-width="1.5"/>`;
+  });
+  pinned.forEach((p, i) => {
+    const ang = -Math.PI / 2 + i / Math.max(n, 1) * Math.PI * 2, r = n > 7 && i % 2 ? 62 : 92;
+    const x = cx + Math.cos(ang) * r * 1.35, y = cy + Math.sin(ang) * r * 0.82;
+    const rot = ((i * 37) % 9) - 4;
+    h += `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-38" y="-15" width="76" height="30" rx="2" fill="${p.color}"/>` +
+      `<text x="0" y="-3" font-size="8" text-anchor="middle" font-family="Inter" font-weight="700" fill="#111">${esc(trim(p.text, 18))}</text>` +
+      `<text x="0" y="9" font-size="7" text-anchor="middle" font-family="Inter" fill="#111">${esc(p.who)}</text></g>`;
+  });
+  h += `<circle cx="${cx}" cy="${cy}" r="30" fill="#ff6a2b"/><text x="${cx}" y="${cy - 2}" text-anchor="middle" font-family="Archivo Black" font-size="10" fill="#fff">DONE</text><text x="${cx}" y="${cy + 11}" text-anchor="middle" font-family="Archivo Black" font-size="10" fill="#fff">TODAY</text>`;
+  if (!n) h += `<text x="${cx}" y="${cy + 52}" text-anchor="middle" font-family="Inter" font-size="10" fill="#ffffffaa">Finished work gets pinned here</text>`;
+  svg.innerHTML = h;
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+/* cards */
+const STATE_TXT = { idle: "Waiting at desk", working: "Working", toBoard: "Off to the board", pinning: "Pinning to the board", returning: "Walking back", break: "On a break" };
+function renderCards() {
+  const box = document.getElementById("cards");
+  if (box.children.length !== agents.length) {
+    box.innerHTML = "";
+    for (const a of agents) {
+      const c = document.createElement("div"); c.className = "card"; c.style.borderTopColor = a.color;
+      c.innerHTML = `<div class="n"></div><div class="j"></div><div class="row"><span class="st"></span><span class="dn"></span></div><div class="task"></div><div class="bar"><div></div></div>`;
+      c.querySelector(".n").textContent = a.name; c.querySelector(".j").textContent = a.title; c.querySelector(".bar>div").style.background = a.color;
+      box.appendChild(c);
+    }
+  }
+  agents.forEach((a, i) => {
+    const c = box.children[i];
+    c.querySelector(".st").textContent = STATE_TXT[a.state] || a.state;
+    c.querySelector(".dn").textContent = `${a.done} done`;
+    c.querySelector(".task").textContent = a.task ? "“" + a.task + "”" : " ";
+    c.querySelector(".bar>div").style.width = Math.round(a.progress * 100) + "%";
+  });
+}
+function renderStats() {
+  document.getElementById("sDone").textContent = agents.reduce((s, a) => s + a.done, 0);
+  document.getElementById("sWork").textContent = agents.filter(a => a.state === "working" || a.state === "toBoard" || a.state === "pinning").length;
+  document.getElementById("sBreak").textContent = agents.filter(a => a.state === "break").length;
+  document.getElementById("sWait").textContent = agents.filter(a => a.state === "idle" || a.state === "returning").length;
+}
+
+/* ---------- drawing ---------- */
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+function shade(hex, f) {
+  const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  r = Math.round(f < 0 ? r * (1 + f) : r + (255 - r) * f); g = Math.round(f < 0 ? g * (1 + f) : g + (255 - g) * f); b = Math.round(f < 0 ? b * (1 + f) : b + (255 - b) * f);
+  return `rgb(${r},${g},${b})`;
+}
+const SKIN = ["#f1c7a4", "#d9a27c", "#a86d4b", "#f3d2b8", "#8d5a3b", "#e9b48f"], HAIR = ["#2b1d14", "#6b4426", "#c9a063", "#1c1c1c", "#8a5a33", "#d8d0c4"];
+function drawPerson(a) {
+  const X = a.x * IMG_W, Y = a.y * IMG_H, k = (S.peopleSize || 1.3) * (0.78 + 0.42 * a.y), u = 11 * k; // u ~ head size
+  const idx = agents.indexOf(a), skin = SKIN[idx % SKIN.length], hair = HAIR[(idx * 5 + 1) % HAIR.length];
+  const body = a.color, dark = shade(a.color, -0.45), pants = "#2d3440", t = REDUCED ? 0 : a.phase;
+  ctx.save(); ctx.translate(X, Y);
+  // shadow
+  ctx.fillStyle = "rgba(0,0,0,.28)"; ctx.beginPath(); ctx.ellipse(0, 0, u * 1.15, u * 0.38, 0, 0, Math.PI * 2); ctx.fill();
+  const limb = (x1, y1, x2, y2, w, col) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+  const head = (hx, hy, back) => {
+    ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(hx, hy, u * 0.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = hair; ctx.beginPath();
+    if (back) ctx.arc(hx, hy - u * 0.02, u * 0.52, 0, Math.PI * 2);
+    else { ctx.arc(hx, hy - u * 0.08, u * 0.52, Math.PI * 1.02, Math.PI * 1.98); ctx.lineTo(hx + u * 0.5 * a.face, hy + u * 0.1); }
+    ctx.fill();
+  };
+  if (a.pose === "sit" || a.pose === "relax") {
+    // seen from behind at the desk: chair back, torso, typing elbows
+    ctx.fillStyle = "#222"; rr(-u * 0.75, -u * 1.55, u * 1.5, u * 1.25, u * 0.3); ctx.fill();
+    ctx.fillStyle = "#111"; ctx.fillRect(-u * 0.08, -u * 0.35, u * 0.16, u * 0.35);
+    ctx.fillStyle = body; rr(-u * 0.62, -u * 2.25, u * 1.24, u * 1.2, u * 0.35); ctx.fill();
+    ctx.fillStyle = dark; ctx.fillRect(-u * 0.07, -u * 2.2, u * 0.14, u * 1.05);
+    const tp = a.state === "working" && a.pose === "sit" ? Math.sin(t * 3) * u * 0.12 : 0;
+    limb(-u * 0.55, -u * 2.0, -u * 0.95, -u * 1.55 + tp, u * 0.32, body);
+    limb(u * 0.55, -u * 2.0, u * 0.95, -u * 1.55 - tp, u * 0.32, body);
+    ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(-u * 0.95, -u * 1.5 + tp, u * 0.14, 0, 7); ctx.arc(u * 0.95, -u * 1.5 - tp, u * 0.14, 0, 7); ctx.fill();
+    head(0, -u * 2.62, true);
+  } else {
+    const walking = a.pose === "walk", sw = walking ? Math.sin(t) : 0, f = a.face;
+    const hip = -u * 1.55, sh = -u * 2.55;
+    // legs + shoes
+    const lx = (s) => s * u * 0.55 * sw;
+    for (const s of [1, -1]) {
+      limb(s * u * 0.18, hip, s * u * 0.18 + lx(s), -u * 0.12, u * 0.36, pants);
+      ctx.fillStyle = "#151515"; ctx.beginPath(); ctx.ellipse(s * u * 0.18 + lx(s) + f * u * 0.08, -u * 0.06, u * 0.24, u * 0.12, 0, 0, 7); ctx.fill();
+    }
+    // back arm first
+    const arm = (s, ex, ey) => { limb(s * u * 0.5, sh + u * 0.2, ex, ey, u * 0.28, shade(body, s === f ? 0 : -0.15)); ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(ex, ey, u * 0.14, 0, 7); ctx.fill(); };
+    if (a.pose === "pin") { arm(-f, -f * u * 0.6, hip + u * 0.05); }
+    else if (walking) { arm(-f, -f * u * 0.5 - u * 0.5 * sw, hip + u * 0.1); }
+    else arm(-f, -f * u * 0.62, hip + u * 0.05);
+    // torso (jacket) with collar
+    ctx.fillStyle = body; rr(-u * 0.55, sh, u * 1.1, u * 1.15, u * 0.3); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(-u * 0.18, sh); ctx.lineTo(0, sh + u * 0.32); ctx.lineTo(u * 0.18, sh); ctx.fill();
+    ctx.fillStyle = dark; ctx.fillRect(-u * 0.55, hip - u * 0.12, u * 1.1, u * 0.14);
+    // front arm
+    if (a.pose === "pin") { const lift = Math.sin(t * 2) * u * 0.08; arm(f, f * u * 0.85, sh - u * 1.0 + lift); ctx.fillStyle = "#fff6a8"; ctx.fillRect(f * u * 0.85 - u * 0.25, sh - u * 1.45 + lift, u * 0.5, u * 0.42); }
+    else if (a.pose === "coffee") {
+      arm(f, f * u * 0.55, sh + u * 0.55);
+      ctx.fillStyle = "#fff"; rr(f * u * 0.55 - u * 0.17, sh + u * 0.25, u * 0.34, u * 0.36, u * 0.06); ctx.fill();
+      ctx.fillStyle = "#6b3f22"; ctx.fillRect(f * u * 0.55 - u * 0.17, sh + u * 0.25, u * 0.34, u * 0.08);
+      if (!REDUCED) { ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = 1.2; ctx.beginPath(); const sx = f * u * 0.55; ctx.moveTo(sx, sh + u * 0.2); ctx.quadraticCurveTo(sx + Math.sin(t) * u * 0.2, sh - u * 0.05, sx, sh - u * 0.3); ctx.stroke(); }
+    }
+    else if (walking) arm(f, f * u * 0.5 + u * 0.5 * sw, hip + u * 0.1);
+    else arm(f, f * u * 0.62, hip + u * 0.05);
+    head(f * u * 0.04, sh - u * 0.48, a.pose === "pin");
+    if (a.pose !== "pin") { ctx.fillStyle = "#222"; ctx.beginPath(); ctx.arc(f * u * 0.26, sh - u * 0.5, u * 0.06, 0, 7); ctx.fill(); }
+  }
+  ctx.restore();
+}
+function drawOverlay(a, tags, bubbles) {
+  const X = a.x * IMG_W, Y = a.y * IMG_H, k = (S.peopleSize || 1.3) * (0.78 + 0.42 * a.y), top = Y - 11 * k * 3.3;
+  ctx.font = "700 14px Inter, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  let y = top;
+  if (a.state === "working") {
+    const w = 64; ctx.fillStyle = "rgba(0,0,0,.55)"; rr(X - w / 2, y - 4, w, 8, 4); ctx.fill();
+    ctx.fillStyle = a.color; rr(X - w / 2 + 1, y - 3, (w - 2) * a.progress, 6, 3); ctx.fill(); y -= 14;
+  }
+  if (tags) {
+    const t = a.short, w = ctx.measureText(t).width + 16;
+    ctx.fillStyle = "#151515"; rr(X - w / 2, y - 11, w, 22, 11); ctx.fill();
+    ctx.fillStyle = a.color; ctx.beginPath(); ctx.arc(X - w / 2 + 9, y, 4, 0, 7); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.fillText(t, X + 3, y + 1); y -= 22;
+  }
+  if (bubbles && a.task && (a.state === "working" || a.state === "pinning")) {
+    ctx.font = "600 14px Inter, sans-serif";
+    const t = trim(a.state === "pinning" ? "Pinned: " + a.task : a.task, 34), w = ctx.measureText(t).width + 20, h = 28, bx = Math.min(Math.max(X - w / 2, 6), IMG_W - w - 6);
+    ctx.fillStyle = "#fff"; ctx.strokeStyle = "#151515"; ctx.lineWidth = 2;
+    rr(bx, y - h - 4, w, h, 10); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X - 7, y - 5); ctx.lineTo(X, y + 4); ctx.lineTo(X + 7, y - 5); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(X - 7, y - 4); ctx.lineTo(X, y + 4); ctx.lineTo(X + 7, y - 4); ctx.stroke();
+    ctx.fillStyle = "#151515"; ctx.fillText(t, bx + w / 2, y - h / 2 - 3);
+  }
+}
+function drawSign() { // project name over the "[PROJECT NAME]" sign
+  ctx.fillStyle = "#1f2122"; ctx.fillRect(0.447 * IMG_W, 0.047 * IMG_H, 0.112 * IMG_W, 0.046 * IMG_H);
+  ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.font = "26px 'Archivo Black', sans-serif";
+  ctx.fillText("FARMPLANS", 0.451 * IMG_W, 0.064 * IMG_H);
+  ctx.font = "600 11px Inter, sans-serif"; ctx.fillStyle = "#cfcfcf"; ctx.fillText("Spitskop · Agent Office", 0.452 * IMG_W, 0.085 * IMG_H);
+}
+function drawBoardNotes() { // little notes on the meeting room screen
+  const x0 = 0.578 * IMG_W, y0 = 0.565 * IMG_H;
+  pinned.slice(-8).forEach((p, i) => { ctx.fillStyle = p.color; ctx.fillRect(x0 + (i % 4) * 12, y0 + Math.floor(i / 4) * 11, 9, 8); });
+}
+function draw() {
+  ctx.clearRect(0, 0, IMG_W, IMG_H);
+  if (imgOk) ctx.drawImage(img, 0, 0, IMG_W, IMG_H);
+  else { ctx.fillStyle = "#e9e2d2"; ctx.fillRect(0, 0, IMG_W, IMG_H); ctx.fillStyle = "#555"; ctx.font = "24px Inter"; ctx.textAlign = "center"; ctx.fillText("office.png not found next to index.html", IMG_W / 2, IMG_H / 2); }
+  drawSign(); drawBoardNotes();
+  const order = [...agents].sort((p, q) => p.y - q.y);
+  for (const a of order) drawPerson(a);
+  const tags = document.getElementById("tTags").checked, bub = document.getElementById("tBubbles").checked;
+  for (const a of order) drawOverlay(a, tags, bub);
+  if (demo) {
+    ctx.save(); ctx.translate(IMG_W - 30, 36); ctx.textAlign = "right"; ctx.font = "22px 'Archivo Black', sans-serif";
+    const w = ctx.measureText("DEMO MODE").width + 26; ctx.fillStyle = "#ffd24a"; ctx.strokeStyle = "#151515"; ctx.lineWidth = 3;
+    rr(-w, -20, w, 40, 6); ctx.fill(); ctx.stroke(); ctx.fillStyle = "#151515"; ctx.textBaseline = "middle"; ctx.fillText("DEMO MODE", -13, 1); ctx.restore();
+  }
+  if (editing) drawEdit();
+}
+
+/* ---------- edit spots ---------- */
+let editing = false, sel = null, drag = null, selWalk = null;
+function drawEdit() {
+  ctx.save(); ctx.lineWidth = 3;
+  for (const [a, b] of S.connections) { const p = wp(a), q = wp(b); if (!p || !q) continue; ctx.strokeStyle = "rgba(30,110,255,.85)"; ctx.setLineDash([10, 7]); ctx.beginPath(); ctx.moveTo(p.x * IMG_W, p.y * IMG_H); ctx.lineTo(q.x * IMG_W, q.y * IMG_H); ctx.stroke(); }
+  ctx.setLineDash([]);
+  for (const [k, s] of Object.entries(S.spots)) { const w = wp(s.walkway); if (w) { ctx.strokeStyle = "rgba(20,170,60,.9)"; ctx.beginPath(); ctx.moveTo(s.x * IMG_W, s.y * IMG_H); ctx.lineTo(w.x * IMG_W, w.y * IMG_H); ctx.stroke(); } }
+  ctx.font = "700 13px Inter"; ctx.textAlign = "center";
+  for (const w of S.walkways) { ctx.fillStyle = "#1e6eff"; ctx.beginPath(); ctx.arc(w.x * IMG_W, w.y * IMG_H, 9, 0, 7); ctx.fill(); ctx.fillStyle = "#fff"; ctx.fillText(w.id, w.x * IMG_W, w.y * IMG_H + 1);
+    if (w.id === selWalk) { ctx.strokeStyle = "#1e6eff"; ctx.beginPath(); ctx.arc(w.x * IMG_W, w.y * IMG_H, 15, 0, 7); ctx.stroke(); } }
+  for (const [k, s] of Object.entries(S.spots)) {
+    const X = s.x * IMG_W, Y = s.y * IMG_H; ctx.fillStyle = "#ff6a2b"; ctx.beginPath(); ctx.arc(X, Y - 18, 11, Math.PI * 0.85, Math.PI * 2.15); ctx.lineTo(X, Y); ctx.fill();
+    ctx.fillStyle = "#151515"; const t = k; const w = ctx.measureText(t).width + 10; ctx.fillRect(X - w / 2, Y - 50, w, 20); ctx.fillStyle = "#fff"; ctx.fillText(t, X, Y - 40);
+  }
+  ctx.restore();
+}
+function canvasPt(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; }
+function hit(p) {
+  for (const [k, s] of Object.entries(S.spots)) if (Math.hypot((s.x - p.x) * IMG_W, (s.y - p.y) * IMG_H - 12) < 22) return { kind: "spot", k };
+  for (const w of S.walkways) if (Math.hypot((w.x - p.x) * IMG_W, (w.y - p.y) * IMG_H) < 14) return { kind: "walk", id: w.id };
+  return null;
+}
+function saveSpots() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} agents.forEach(a => { if (S.spots[a.key]) Object.assign(a.desk, S.spots[a.key]); }); }
+function fillEditWhat() {
+  const s = document.getElementById("editWhat"); s.innerHTML = "";
+  for (const k of Object.keys(S.spots)) s.add(new Option("Place: " + k, k));
+  s.add(new Option("New walkway point", "__walk"));
+}
+cv.addEventListener("pointerdown", e => {
+  if (!editing) return; const p = canvasPt(e), h = hit(p);
+  if (h) { drag = h; if (h.kind === "walk") selWalk = h.id; cv.setPointerCapture(e.pointerId); return; }
+  const what = document.getElementById("editWhat").value;
+  if (what === "__walk") {
+    const id = Math.max(-1, ...S.walkways.map(w => w.id)) + 1; S.walkways.push({ id, x: +p.x.toFixed(4), y: +p.y.toFixed(4) });
+    if (selWalk !== null && wp(selWalk)) S.connections.push([selWalk, id]); selWalk = id;
+  } else { const s = S.spots[what]; s.x = +p.x.toFixed(4); s.y = +p.y.toFixed(4); s.walkway = nearestWalkway(s); }
+  saveSpots();
+});
+cv.addEventListener("pointermove", e => {
+  if (!editing || !drag) return; const p = canvasPt(e);
+  const o = drag.kind === "spot" ? S.spots[drag.k] : wp(drag.id); o.x = +p.x.toFixed(4); o.y = +p.y.toFixed(4);
+  if (drag.kind === "spot") o.walkway = nearestWalkway(o);
+});
+cv.addEventListener("pointerup", () => { if (drag) { drag = null; saveSpots(); } });
+document.getElementById("editBtn").onclick = () => {
+  editing = !editing; document.getElementById("edit").classList.toggle("on", editing);
+  document.getElementById("editBtn").classList.toggle("on", editing); if (editing) fillEditWhat();
+};
+document.getElementById("resetSpots").onclick = () => { S = JSON.parse(JSON.stringify(base)); try { localStorage.removeItem(LS); } catch {} saveSpots(); fillEditWhat(); };
+document.getElementById("copySpots").onclick = async () => {
+  const txt = JSON.stringify(S, null, 2), ta = document.getElementById("spotsOut");
+  try { await navigator.clipboard.writeText(txt); document.getElementById("copySpots").textContent = "Copied!"; setTimeout(() => document.getElementById("copySpots").textContent = "Copy spots.json", 1500); }
+  catch { ta.style.display = "block"; ta.value = txt; ta.select(); }
+};
+
+/* ---------- controls ---------- */
+let paused = false, speed = 1;
+document.getElementById("pause").onclick = e => { paused = !paused; e.target.textContent = paused ? "Play" : "Pause"; e.target.classList.toggle("on", paused); };
+document.querySelectorAll("[data-speed]").forEach(b => b.onclick = () => { speed = +b.dataset.speed; document.querySelectorAll("[data-speed]").forEach(x => x.classList.toggle("on", x === b)); });
+document.getElementById("orderForm").onsubmit = e => {
+  e.preventDefault(); const inp = document.getElementById("orderIn"); const text = inp.value.trim(); if (!text) return; inp.value = "";
+  const low = text.toLowerCase();
+  let a = agents.find(x => low.includes(x.short.toLowerCase()));
+  if (!a) {
+    let best = null, bs = 0;
+    for (const x of agents) { const sc = x.words.filter(w => low.includes(w)).length; if (sc > bs) { bs = sc; best = x; } }
+    a = best || [...agents].sort((p, q) => (p.state === "idle" ? 0 : 1) - (q.state === "idle" ? 0 : 1))[0];
+  }
+  const you = { short: "You", name: "You", color: "#ddd" }; say(you, text);
+  const task = text.replace(new RegExp("^\\s*" + a.short + "[,:]?\\s*", "i"), "");
+  const sim = 8 + Math.random() * 8;
+  startWork(a, task.charAt(0).toUpperCase() + task.slice(1), { sim }); a.workTotal = sim;
+};
+
+/* ---------- live events + demo ---------- */
+let demo = true, seen = -1, liveSince = 0;
+async function poll() {
+  try {
+    const r = await fetch("events.jsonl?" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw 0;
+    const lines = (await r.text()).split("\n").filter(Boolean);
+    if (seen < 0 || lines.length < seen) { seen = lines.length; goLive(); return; } // only new lines from now on
+    const fresh = lines.slice(seen); seen = lines.length;
+    if (fresh.length) goLive();
+    for (const l of fresh) { try { handle(JSON.parse(l)); } catch {} }
+  } catch { if (!demo) { /* file gone: keep showing the last state */ } }
+}
+function goLive() {
+  if (!demo) return; demo = false; liveSince = Date.now();
+  const m = document.getElementById("mode"); m.textContent = "LIVE"; m.className = "mode live";
+  for (const a of agents) { if (a.state === "working") { a.workLeft = 0; a.state = "idle"; a.task = ""; a.progress = 0; } a.done = 0; a.tools = 0; }
+  todos.length = 0; pinned.length = 0; renderTodo(); renderMind(); // clear the pretend demo tasks
+  say(agents[0], "We're live. I'll show what Claude Code is really doing from here on.");
+}
+function handle(ev) {
+  const a = agentFor(ev.agent);
+  const text = String(ev.text || "Working").slice(0, 80);
+  if (ev.status === "working") {
+    const wasWorking = a.state === "working";
+    if (/\(done\)$/.test(text)) { a.tools++; a.progress = 1 - Math.pow(0.85, a.tools); return; }
+    if (!wasWorking) startWork(a, text, { quiet: false });
+    else { a.task = text; }
+    a.workLeft = 0; a.tools++; a.progress = 1 - Math.pow(0.85, a.tools);
+  } else if (ev.status === "done") {
+    finishWork(a, a.state === "working" ? a.task : text);
+  } else idleNow(a);
+  renderCards();
+}
+const DEMO_TASKS = [
+  ["Piet", "Review the payroll screen"], ["Gerrit", "Line up the field map"], ["Koos", "Fix the Afrikaans labels"],
+  ["Sannie", "Pick colours for crop types"], ["Gerrit", "Tidy the quick receipt layout"], ["Koos", "Shorten the tour text"],
+  ["Sannie", "Make the rain chart readable"], ["Piet", "Check the bank file before publishing"], ["Gerrit", "Space out the Home cards"],
+  ["Koos", "Write the payslip headings"], ["Sannie", "Dark mode for the map"], ["Piet", "Plan tomorrow's work"],
+];
+let demoT = 2, demoI = 0;
+function demoTick(dt) {
+  demoT -= dt; if (demoT > 0) return; demoT = 5 + Math.random() * 6;
+  const [k, t] = DEMO_TASKS[demoI++ % DEMO_TASKS.length]; const a = agents.find(x => x.key === k);
+  if (a && (a.state === "idle" || a.state === "break")) { const sim = 9 + Math.random() * 9; a.workTotal = sim; startWork(a, t, { sim }); }
+}
+
+/* ---------- loop ---------- */
+let last = performance.now(), cardT = 0;
+function frame(now) {
+  const real = Math.min(0.1, (now - last) / 1000); last = now;
+  const dt = paused ? 0 : real * speed;
+  if (dt) { if (demo) demoTick(dt); for (const a of agents) tickAgent(a, dt); }
+  draw();
+  cardT += real; if (cardT > 0.3) { cardT = 0; renderCards(); renderStats(); }
+  requestAnimationFrame(frame);
+}
+(async function start() {
+  await loadSpots(); initAgents(); renderCards(); renderTodo(); renderMind(); renderStats();
+  say(agents[0], "Morning team! Coffee's on. Waiting for Claude Code to give us something to do.");
+  // demo opening: get everyone busy so a still screenshot shows the office at work
+  const open = [["Gerrit", "Line up the field map"], ["Koos", "Fix the Afrikaans labels"], ["Sannie", "Pick colours for crop types"]];
+  for (const [k, t] of open) { const a = agents.find(x => x.key === k); a.workTotal = 14; startWork(a, t, { sim: 10 + Math.random() * 8 }); a.progress = 0.3 + Math.random() * 0.4; }
+  pin(agents[0], "Morning plan"); todos.push({ text: "Morning plan", color: agents[0].color, done: true, who: agents[0] }); renderTodo();
+  await poll(); setInterval(poll, 1000);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
