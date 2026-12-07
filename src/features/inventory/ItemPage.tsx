@@ -9,6 +9,7 @@ import { formatDateShort, formatNumber, formatZar } from '../../lib/format'
 import { useI18n, type DictKey } from '../../lib/i18n'
 import { STORE_CATEGORIES, useInventory } from '../../lib/inventory'
 import { supabase } from '../../lib/supabase'
+import { DateInput } from '../../components/DateInput'
 
 export function ItemPage() {
   const { id } = useParams<{ id: string }>()
@@ -84,7 +85,7 @@ export function ItemPage() {
         <form className="card stack" onSubmit={(e) => { e.preventDefault(); addMove.mutate() }}>
           <h2>{move.dir > 0 ? t('addReceived') : t('addUsed')}</h2>
           <div className="grid2">
-            <label>{t('date')}<input type="date" value={move.date} onChange={(e) => setMove({ ...move, date: e.target.value })} /></label>
+            <label>{t('date')}<DateInput value={move.date} onChange={(e) => setMove({ ...move, date: e.target.value })} /></label>
             <label>{t('qty')} ({item.unit})<input inputMode="decimal" autoFocus value={move.qty} onChange={(e) => setMove({ ...move, qty: e.target.value })} /></label>
           </div>
           {move.dir > 0 && <label>{t('pricePer', { unit: item.unit })}<input inputMode="decimal" value={move.price} onChange={(e) => setMove({ ...move, price: e.target.value })} /></label>}

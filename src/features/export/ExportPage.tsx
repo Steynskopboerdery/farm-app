@@ -7,6 +7,7 @@ import { previousTaxYear, taxYear, vatSummary } from '../../lib/calc/exportData'
 import { formatZar } from '../../lib/format'
 import { useI18n, type DictKey } from '../../lib/i18n'
 import { supabase, type Tables } from '../../lib/supabase'
+import { DateInput } from '../../components/DateInput'
 
 export interface ExportData {
   from: string
@@ -137,8 +138,8 @@ export function ExportPage() {
         </div>
         {preset === 'custom' && (
           <div className="grid2">
-            <label>{t('exp_from')}<input type="date" value={custom.from} onChange={(e) => setCustom({ ...custom, from: e.target.value })} /></label>
-            <label>{t('exp_to')}<input type="date" value={custom.to} onChange={(e) => setCustom({ ...custom, to: e.target.value })} /></label>
+            <label>{t('exp_from')}<DateInput value={custom.from} onChange={(e) => setCustom({ ...custom, from: e.target.value })} /></label>
+            <label>{t('exp_to')}<DateInput value={custom.to} onChange={(e) => setCustom({ ...custom, to: e.target.value })} /></label>
           </div>
         )}
         <p className="small muted">{range.from} – {range.to}</p>

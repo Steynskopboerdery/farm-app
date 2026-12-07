@@ -12,6 +12,7 @@ import { supabase } from '../../lib/supabase'
 import { shrink } from '../dashboard/HeroPhoto'
 import { saveRow } from '../../lib/outbox'
 import { VoiceTextarea } from '../../components/VoiceTextarea'
+import { DateInput } from '../../components/DateInput'
 
 /** New pin: what it is, a note and a photo. */
 export function PinForm({ at, onDone, onCancel }: { at: { lat: number; lng: number }; onDone: (id: string) => void; onCancel: () => void }) {
@@ -119,7 +120,7 @@ export function PinDetails({ pin, onClose }: { pin: MapPin; onClose: () => void 
       {tasking && (
         <div className="subcard stack">
           <div className="grid2">
-            <label>{t('dueDate')}<input type="date" value={task.due} onChange={(e) => setTask({ ...task, due: e.target.value })} /></label>
+            <label>{t('dueDate')}<DateInput value={task.due} onChange={(e) => setTask({ ...task, due: e.target.value })} /></label>
             <label>{t('assignTo')}
               <select value={task.assignee} onChange={(e) => setTask({ ...task, assignee: e.target.value })}>
                 <option value="">{t('anyone')}</option>

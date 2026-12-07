@@ -10,6 +10,7 @@ import { useI18n } from '../../lib/i18n'
 import type { Tables } from '../../lib/supabase'
 import { saveRow } from '../../lib/outbox'
 import { QueuedNote } from '../../components/OutboxBar'
+import { DateInput } from '../../components/DateInput'
 
 /** Count the animals in the camp and compare with the records. */
 export function HeadCountSection({ group }: { group: Tables<'livestock_groups'> }) {
@@ -40,7 +41,7 @@ export function HeadCountSection({ group }: { group: Tables<'livestock_groups'> 
       {open && (
         <form className="stack" onSubmit={(e) => { e.preventDefault(); add.mutate() }}>
           <div className="grid2">
-            <label>{t('date')}<input type="date" value={f.date} max={todayIso()} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
+            <label>{t('date')}<DateInput value={f.date} max={todayIso()} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
             <label>{t('hcCounted')}<input inputMode="numeric" required autoFocus value={f.counted} onChange={(e) => setF({ ...f, counted: e.target.value })} /></label>
           </div>
           <p className="small muted">{t('hcExpected', { n: formatNumber(group.quantity, 0, lang) })}</p>

@@ -13,6 +13,7 @@ import { dueDateFor, useCustomers, useInvoiceItems, useInvoices, type InvoiceWit
 import { supabase } from '../../lib/supabase'
 import { CustomerFields, customerRow } from './CustomerFormPage'
 import { useQuery } from '@tanstack/react-query'
+import { DateInput } from '../../components/DateInput'
 
 /** The season an existing sale was booked under. */
 function useSaleSeason(saleId: string | null | undefined) {
@@ -141,8 +142,8 @@ function InvoiceForm({ existing, existingItems }: { existing?: InvoiceWithPaymen
           </label>
           {customerId === 'new' && <div className="subcard stack"><CustomerFields value={newCustomer} onChange={setNewCustomer} /></div>}
           <div className="grid2">
-            <label>{t('issueDate')}<input type="date" required value={issue} onChange={(e) => setIssue(e.target.value)} /></label>
-            <label>{t('dueDateLabel')}<input type="date" value={dueDate} onChange={(e) => { setDueTouched(true); setDue(e.target.value) }} /></label>
+            <label>{t('issueDate')}<DateInput required value={issue} onChange={(e) => setIssue(e.target.value)} /></label>
+            <label>{t('dueDateLabel')}<DateInput value={dueDate} onChange={(e) => { setDueTouched(true); setDue(e.target.value) }} /></label>
           </div>
           <label>{t('season')}
             <select value={season} onChange={(e) => setSeasonPick(e.target.value)}>

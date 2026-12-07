@@ -13,6 +13,7 @@ import { supabase } from '../../lib/supabase'
 import { saveRow } from '../../lib/outbox'
 import { QueuedNote } from '../../components/OutboxBar'
 import { BarsChart, ReportCard } from '../reports/Chart'
+import { DateInput } from '../../components/DateInput'
 
 const mm = (n: number | null | undefined, lang: 'en' | 'af') => (n == null ? '–' : `${formatNumber(n, 1, lang)} mm`)
 
@@ -75,7 +76,7 @@ export function RainPage() {
       <form className="card stack" onSubmit={(e) => { e.preventDefault(); add.mutate() }}>
         <h2>{t('rainAdd')}</h2>
         <div className="grid2">
-          <label>{t('date')}<input type="date" value={f.date} max={today} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
+          <label>{t('date')}<DateInput value={f.date} max={today} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
           <label>{t('rainMm')}<input inputMode="decimal" required autoFocus value={f.mm} onChange={(e) => setF({ ...f, mm: e.target.value })} /></label>
         </div>
         <label>{t('rainGauge')}<input list="gauges" value={f.gauge} placeholder={t('rainGaugeHint')} onChange={(e) => setF({ ...f, gauge: e.target.value })} /></label>

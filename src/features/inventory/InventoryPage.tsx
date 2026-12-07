@@ -14,6 +14,7 @@ import { supabase } from '../../lib/supabase'
 import { shrink } from '../dashboard/HeroPhoto'
 import { CategoryPicker, useCategoryName } from '../receipts/CategoryPicker'
 import type { Division } from '../../lib/receiptCategories'
+import { DateInput } from '../../components/DateInput'
 
 const CAT_EMOJI: Record<string, string> = { seed: '🌾', fertiliser: '🌱', chemical: '🧪', feed: '🌽', other: '📦' }
 
@@ -183,7 +184,7 @@ function Costs() {
         <Link to="/receipt" className="pill-info small">📸 {t('rcQuickHint')}</Link>
         <CategoryPicker kind="expense" division={f.division} category={f.category} onChange={(division, category) => setF({ ...f, division, category })} />
         <div className="grid2">
-          <label>{t('date')}<input type="date" value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
+          <label>{t('date')}<DateInput value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
           <label>{t('amount')}<input inputMode="decimal" required value={f.amount} onChange={(e) => setF({ ...f, amount: e.target.value })} /></label>
         </div>
         <label>{t('description')}<input value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></label>

@@ -12,6 +12,7 @@ import { useGroups } from '../../lib/queries'
 import { pastureLabel, placeKey, usePlaces } from '../../lib/places'
 import { supabase, type Tables } from '../../lib/supabase'
 import { VoiceTextarea } from '../../components/VoiceTextarea'
+import { DateInput } from '../../components/DateInput'
 
 const NUTRIENTS: Nutrient[] = ['protein_pct', 'phosphorus_pct', 'calcium_pct', 'magnesium_pct']
 
@@ -141,7 +142,7 @@ function TestForm({ campId, onDone }: { campId: string; onDone: () => void }) {
   })
   return (
     <form className="subcard stack" onSubmit={(e) => { e.preventDefault(); save.mutate() }}>
-      <label>{t('date')}<input type="date" value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
+      <label>{t('date')}<DateInput value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
       <div className="grid2">
         {NUTRIENTS.map((n) => (
           <label key={n}>{t(`nut_${n}` as DictKey)} (%)<input inputMode="decimal" value={f[n] ?? ''} onChange={(e) => setF({ ...f, [n]: e.target.value })} /></label>

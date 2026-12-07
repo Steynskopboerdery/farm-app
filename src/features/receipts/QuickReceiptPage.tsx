@@ -14,6 +14,7 @@ import { draftLines, readReceipt, saveReceipt, takePendingReceipt, useCategoryRu
 import { categoriesIn, type Division } from '../../lib/receiptCategories'
 import { CategoryPicker } from './CategoryPicker'
 import { ReceiptPicker } from './ReceiptButton'
+import { DateInput } from '../../components/DateInput'
 
 const PAYMENTS: PaymentMethod[] = ['cash', 'card', 'eft', 'account', 'other']
 const money = (s: string) => numOrNull(s.replace(/\s/g, '').replace(/^R/i, ''))
@@ -156,7 +157,7 @@ function Review({ file, onAnother }: { file: File; onAnother: (f: File) => void 
           <section className="card stack">
             <label>{head.kind === 'income' ? t('rcBuyer') : t('rcSupplier')}<input value={head.supplier} onChange={(e) => setHead({ ...head, supplier: e.target.value })} /></label>
             <div className="grid2">
-              <label>{t('date')}<input type="date" required value={head.date} onChange={(e) => setHead({ ...head, date: e.target.value })} /></label>
+              <label>{t('date')}<DateInput required value={head.date} onChange={(e) => setHead({ ...head, date: e.target.value })} /></label>
               <label>{t('rcPayment')}
                 <select value={head.payment} onChange={(e) => setHead({ ...head, payment: e.target.value as PaymentMethod | '' })}>
                   <option value="">–</option>{PAYMENTS.map((p) => <option key={p} value={p}>{t(`rcPay_${p}` as DictKey)}</option>)}

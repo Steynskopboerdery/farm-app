@@ -19,6 +19,7 @@ import { supabase } from '../../lib/supabase'
 import { useWeather } from '../../lib/useWeather'
 import { compass, conditionsAt, sprayWarnings } from '../../lib/weather'
 import { VoiceTextarea } from '../../components/VoiceTextarea'
+import { DateInput } from '../../components/DateInput'
 
 export type RecordType = 'planting' | 'fertiliser' | 'spray' | 'other' | 'harvest'
 
@@ -246,8 +247,10 @@ function RecordForm({ type, field, seasonId: initialSeason, existing }: {
 
   const input = (k: string, label: string, opts: { mode?: 'decimal' | 'numeric'; type?: string; help?: string; onInput?: () => void } = {}) => (
     <label>{label}
-      <input type={opts.type ?? 'text'} inputMode={opts.mode} value={f[k] ?? ''} disabled={!canEdit}
-        onChange={(e) => { opts.onInput?.(); set(k, e.target.value) }} />
+      {opts.type === 'date'
+        ? <DateInput value={f[k] ?? ''} disabled={!canEdit} onChange={(e) => { opts.onInput?.(); set(k, e.target.value) }} />
+        : <input type={opts.type ?? 'text'} inputMode={opts.mode} value={f[k] ?? ''} disabled={!canEdit}
+          onChange={(e) => { opts.onInput?.(); set(k, e.target.value) }} />}
       {opts.help && <span className="hint">{opts.help}</span>}
     </label>
   )

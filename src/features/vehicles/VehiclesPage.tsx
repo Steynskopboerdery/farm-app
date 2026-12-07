@@ -14,6 +14,7 @@ import { useInventory } from '../../lib/inventory'
 import { supabase } from '../../lib/supabase'
 import { saveRow } from '../../lib/outbox'
 import { QueuedNote } from '../../components/OutboxBar'
+import { DateInput } from '../../components/DateInput'
 
 export function vehicleSummary(v: Vehicle, logs: VehicleLog[]) {
   const own = logs.filter((l) => l.vehicle_id === v.id)
@@ -178,7 +179,7 @@ export function VehiclePage() {
           ))}
         </div>
         <div className="grid2">
-          <label>{t('date')}<input type="date" value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
+          <label>{t('date')}<DateInput value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
           {f.kind === 'fuel' && <label>{t('litres')}<input inputMode="decimal" required value={f.litres} onChange={(e) => setF({ ...f, litres: e.target.value })} /></label>}
         </div>
         <label>{vehicle.meter === 'km' ? t('odometer') : t('hourMeter')} ({unit})<input inputMode="decimal" value={f.reading} onChange={(e) => setF({ ...f, reading: e.target.value })} />

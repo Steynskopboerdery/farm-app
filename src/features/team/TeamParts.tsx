@@ -12,6 +12,7 @@ import { saveRow } from '../../lib/outbox'
 import { QueuedNote } from '../../components/OutboxBar'
 import { DOC_KINDS, LEAVE_EMOJI, LEAVE_TYPES, uploadStaffDoc, useDiary, useLeave, useStaffDocs, type Leave, type Staff } from '../../lib/team'
 import { VoiceTextarea } from '../../components/VoiceTextarea'
+import { DateInput } from '../../components/DateInput'
 
 export function Balances({ staff, leave }: { staff: Staff; leave: Leave[] }) {
   const { t, lang } = useI18n()
@@ -64,8 +65,8 @@ export function LeaveForm({ staff, onDone }: { staff: Staff; onDone: () => void 
         {LEAVE_TYPES.map((k) => <button type="button" key={k} className={`chip ${f.type === k ? 'on' : ''}`} onClick={() => setF({ ...f, type: k })}>{LEAVE_EMOJI[k]} {t(`lv_${k}` as DictKey)}</button>)}
       </div>
       <div className="grid2">
-        <label>{t('exp_from')}<input type="date" required value={f.start} onChange={(e) => setF({ ...f, start: e.target.value, end: e.target.value > f.end ? e.target.value : f.end })} /></label>
-        <label>{t('exp_to')}<input type="date" required value={f.end} min={f.start} onChange={(e) => setF({ ...f, end: e.target.value })} /></label>
+        <label>{t('exp_from')}<DateInput required value={f.start} onChange={(e) => setF({ ...f, start: e.target.value, end: e.target.value > f.end ? e.target.value : f.end })} /></label>
+        <label>{t('exp_to')}<DateInput required value={f.end} min={f.start} onChange={(e) => setF({ ...f, end: e.target.value })} /></label>
       </div>
       <label>{t('leaveDays')}<input inputMode="decimal" value={f.days} placeholder={String(counted)} onChange={(e) => setF({ ...f, days: e.target.value })} />
         <span className="hint">{t('leaveDaysHint', { n: counted })}</span>
@@ -204,7 +205,7 @@ export function DiarySection({ staff, canWrite }: { staff: Staff; canWrite: bool
         <form className="stack" onSubmit={(e) => { e.preventDefault(); if (f.notes.trim()) add.mutate() }}>
           <label>{t('diaryWhat')}<VoiceTextarea rows={2} required value={f.notes} placeholder={t('diaryHint')} onChange={(e) => setF({ ...f, notes: e.target.value })} /></label>
           <div className="grid2">
-            <label>{t('date')}<input type="date" value={f.date} max={todayIso()} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
+            <label>{t('date')}<DateInput value={f.date} max={todayIso()} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
             <label>{t('diaryHours')}<input inputMode="decimal" value={f.hours} onChange={(e) => setF({ ...f, hours: e.target.value })} /></label>
           </div>
           <button className="btn primary" disabled={add.isPending}>{t('save')}</button>

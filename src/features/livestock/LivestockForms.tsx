@@ -14,6 +14,7 @@ import { CLASSES, EVENT_TYPES, SPECIES, useGroupRecords, type Group } from '../.
 import { useGroups, useSpecies } from '../../lib/queries'
 import { supabase } from '../../lib/supabase'
 import { VoiceTextarea } from '../../components/VoiceTextarea'
+import { DateInput } from '../../components/DateInput'
 
 const EVENT_EMOJI: Record<EventType, string> = {
   birth: '🐣', vaccination: '💉', dosing: '💊', weighing: '⚖️', moved: '🚚', sale: '💰', death: '✝', other: '📝',
@@ -209,7 +210,7 @@ function EventForm({ group, recordId }: { group: Group; recordId?: string }) {
             </button>
           ))}
         </fieldset>
-        <label>{t('date')}<input type="date" value={f.date} disabled={!canEdit} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
+        <label>{t('date')}<DateInput value={f.date} disabled={!canEdit} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
         {animals.length > 0 && (
           <label>{t('tag')}
             <select value={f.animal} disabled={!canEdit} onChange={(e) => setF({ ...f, animal: e.target.value })}>
@@ -243,7 +244,7 @@ function EventForm({ group, recordId }: { group: Group; recordId?: string }) {
           <label className="check"><input type="checkbox" checked={adjust} onChange={(e) => setAdjust(e.target.checked)} /> {t('adjustCount', { from: group.quantity, to: newCount })}</label>
         )}
         {!existing && (type === 'vaccination' || type === 'dosing') && (
-          <label>{t('nextDue')}<input type="date" value={f.nextDue} onChange={(e) => setF({ ...f, nextDue: e.target.value })} /></label>
+          <label>{t('nextDue')}<DateInput value={f.nextDue} onChange={(e) => setF({ ...f, nextDue: e.target.value })} /></label>
         )}
         {(type === 'vaccination' || type === 'dosing') && <p className="advice">{t('vetAdvice')}</p>}
         <label>{t('grp_description')}<VoiceTextarea rows={2} value={f.notes} disabled={!canEdit} onChange={(e) => setF({ ...f, notes: e.target.value })} /></label>
@@ -316,17 +317,17 @@ function BreedingForm({ group, recordId }: { group: Group; recordId?: string }) 
     <FormShell back={back} subtitle={group.name} title={existing ? `${t('editPlan')}: ${t('cal_joining')}` : t('addBreeding')}>
       <form className="card stack" onSubmit={(e) => { e.preventDefault(); save.mutate() }}>
         <div className="grid2">
-          <label>{t('joiningStart')}<input type="date" required value={f.start} disabled={!canEdit} onChange={(e) => setF({ ...f, start: e.target.value })} /></label>
-          <label>{t('joiningEnd')}<input type="date" value={f.end} disabled={!canEdit} onChange={(e) => setF({ ...f, end: e.target.value })} /></label>
+          <label>{t('joiningStart')}<DateInput required value={f.start} disabled={!canEdit} onChange={(e) => setF({ ...f, start: e.target.value })} /></label>
+          <label>{t('joiningEnd')}<DateInput value={f.end} disabled={!canEdit} onChange={(e) => setF({ ...f, end: e.target.value })} /></label>
         </div>
         <div className="grid2">
           <label>{t('gestationLabel')}<input inputMode="numeric" value={f.days} disabled={!canEdit} onChange={(e) => setF({ ...f, days: e.target.value })} /></label>
           <label>{t('males')}<input inputMode="numeric" value={f.males} disabled={!canEdit} onChange={(e) => setF({ ...f, males: e.target.value })} /></label>
         </div>
         <div className="grid2">
-          <label>{t('birthFrom', { what })}<input type="date" value={birthStart} disabled={!canEdit}
+          <label>{t('birthFrom', { what })}<DateInput value={birthStart} disabled={!canEdit}
             onChange={(e) => { setTouched(true); setF({ ...f, birthStart: e.target.value, birthEnd: birthEnd }) }} /></label>
-          <label>{t('birthTo', { what })}<input type="date" value={birthEnd} disabled={!canEdit}
+          <label>{t('birthTo', { what })}<DateInput value={birthEnd} disabled={!canEdit}
             onChange={(e) => { setTouched(true); setF({ ...f, birthEnd: e.target.value, birthStart: birthStart }) }} /></label>
         </div>
         <span className="hint">{t('breedingCalcNote')}</span>
@@ -376,9 +377,9 @@ function ShearingForm({ group, recordId }: { group: Group; recordId?: string }) 
   return (
     <FormShell back={back} subtitle={group.name} title={existing ? `${t('editPlan')}: ${t('cal_shearing')}` : t('addShearing')}>
       <form className="card stack" onSubmit={(e) => { e.preventDefault(); save.mutate() }}>
-        <label>{t('plannedDate')}<input type="date" required value={f.planned} disabled={!canEdit} onChange={(e) => setF({ ...f, planned: e.target.value })} /></label>
+        <label>{t('plannedDate')}<DateInput required value={f.planned} disabled={!canEdit} onChange={(e) => setF({ ...f, planned: e.target.value })} /></label>
         <div className="grid2">
-          <label>{t('doneDate')}<input type="date" value={f.done} disabled={!canEdit} onChange={(e) => setF({ ...f, done: e.target.value })} /></label>
+          <label>{t('doneDate')}<DateInput value={f.done} disabled={!canEdit} onChange={(e) => setF({ ...f, done: e.target.value })} /></label>
           <label>{t('kgWool')}<input inputMode="decimal" value={f.kg} disabled={!canEdit} onChange={(e) => setF({ ...f, kg: e.target.value })} /></label>
         </div>
         {!f.done && canEdit && <button type="button" className="btn" onClick={() => setF({ ...f, done: todayIso() })}>✓ {t('shorn')} ({t('isToday')})</button>}
@@ -433,7 +434,7 @@ function AnimalForm({ group, recordId }: { group: Group; recordId?: string }) {
               <option value="female">{t('female')}</option><option value="male">{t('male')}</option>
             </select>
           </label>
-          <label>{t('birthDate')}<input type="date" value={f.birth} disabled={!canEdit} onChange={(e) => setF({ ...f, birth: e.target.value })} /></label>
+          <label>{t('birthDate')}<DateInput value={f.birth} disabled={!canEdit} onChange={(e) => setF({ ...f, birth: e.target.value })} /></label>
         </div>
         <label>{t('status')}
           <select value={f.status} disabled={!canEdit} onChange={(e) => setF({ ...f, status: e.target.value })}>

@@ -3,7 +3,7 @@ import { SignOutButton } from '../../components/SignOutButton'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../auth/AuthProvider'
-import { LanguageSwitch, VersionLabel } from '../../components/LanguageSwitch'
+import { DateFormatSwitch, LanguageSwitch, VersionLabel } from '../../components/LanguageSwitch'
 import { ErrorText, numOrNull, Section, textOrNull } from '../../components/ui'
 import { AREAS, PERMISSIONS, seesIn, useFarm, useFarmId } from '../../farm/FarmProvider'
 import { useI18n, type DictKey } from '../../lib/i18n'
@@ -31,6 +31,7 @@ export function SettingsPage() {
         <SignOutButton className="btn small" />
       </section>
       <Section title={t('language')}><LanguageSwitch /></Section>
+      <Section title={t('df_title')}><DateFormatSwitch /></Section>
       <NotificationsSection />
       {!isOwner && !previewingWorker && <p className="notice">{t('workerNote')}</p>}
       {realRole === 'owner' && (

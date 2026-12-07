@@ -12,6 +12,7 @@ import { daysOverdue, useCustomers, useInvoiceItems, useInvoices } from '../../l
 import { supabase } from '../../lib/supabase'
 import { InvoicePreview } from './InvoicePreview'
 import { buildInvoiceView } from './invoiceView'
+import { DateInput } from '../../components/DateInput'
 
 const METHODS = ['eft', 'cash', 'card', 'other'] as const
 
@@ -147,7 +148,7 @@ export function InvoicePage() {
         <form className="card stack" onSubmit={(e) => { e.preventDefault(); addPayment.mutate() }}>
           <h2>{t('addPayment')}</h2>
           <div className="grid2">
-            <label>{t('paymentDate')}<input type="date" value={pay.date} onChange={(e) => setPay({ ...pay, date: e.target.value })} /></label>
+            <label>{t('paymentDate')}<DateInput value={pay.date} onChange={(e) => setPay({ ...pay, date: e.target.value })} /></label>
             <label>{t('amount')}<input inputMode="decimal" value={pay.amount} onChange={(e) => setPay({ ...pay, amount: e.target.value })} /></label>
           </div>
           <div className="grid2">

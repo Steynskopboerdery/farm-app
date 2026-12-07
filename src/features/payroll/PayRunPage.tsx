@@ -12,6 +12,7 @@ import { downloadText, useDiaryBetween, usePayLines, usePayRuns, useStaffPay, ty
 import { useFarmSettings, useSeasons } from '../../lib/queries'
 import { supabase } from '../../lib/supabase'
 import { useStaff } from '../../lib/team'
+import { DateInput } from '../../components/DateInput'
 
 type Draft = PayLine & { _new?: boolean }
 const n0 = (v: unknown) => Number(v) || 0
@@ -147,10 +148,10 @@ export function PayRunPage() {
       <div className="card-head"><h1>{t('pay_period')}</h1><span className={`badge ${final ? 'st-ok' : ''}`}>{t(final ? 'pay_final' : 'pay_draft')}</span></div>
       <section className="card stack-tight">
         <div className="grid2">
-          <label>{t('pay_from')}<input type="date" disabled={final} value={head.period_start} onChange={(e) => setHead({ ...head, period_start: e.target.value })} /></label>
-          <label>{t('pay_to')}<input type="date" disabled={final} value={head.period_end} onChange={(e) => setHead({ ...head, period_end: e.target.value })} /></label>
+          <label>{t('pay_from')}<DateInput disabled={final} value={head.period_start} onChange={(e) => setHead({ ...head, period_start: e.target.value })} /></label>
+          <label>{t('pay_to')}<DateInput disabled={final} value={head.period_end} onChange={(e) => setHead({ ...head, period_end: e.target.value })} /></label>
         </div>
-        <label>{t('pay_date')}<input type="date" disabled={final} value={head.pay_date} onChange={(e) => setHead({ ...head, pay_date: e.target.value })} /></label>
+        <label>{t('pay_date')}<DateInput disabled={final} value={head.pay_date} onChange={(e) => setHead({ ...head, pay_date: e.target.value })} /></label>
       </section>
 
       {lines.map((l) => {
