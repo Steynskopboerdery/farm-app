@@ -91,4 +91,5 @@ Keep it short and up to date: add a line when something is built, fixed or decid
 - Nicholas to fine-tune the traced field outlines on the app (esp. 25–29, 15, 16, 2) and check 15/16 sizes on the paper list.
 - Add the two boreholes, springs and dams as water pins (for the groundwater study).
 - Nicholas said he has more recommendations to send.
+- 7 Dec 2026: Questionnaire with Nicholas done; answers and the build order are in `docs/IMPROVEMENT_PLAN.md`.
 - 4 Dec 2026: Added the **Agent Office** (`.claude/agent-office/`), a cartoon office page showing what Claude Code is doing. Hooks in `.claude/settings.json` write `events.jsonl` (git-ignored). Start it on your own computer with `sh .claude/agent-office/serve.sh`, then open http://localhost:4173. With no events it runs a demo. It is not part of the farm app or the live site.
