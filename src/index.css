@@ -736,9 +736,9 @@ p.hero-weather { flex: 0 1 auto; max-width: 48%; text-align: center; font-size: 
 /* Map side panel: only on a computer. */
 .map-panel { display: none; }
 @media (min-width: 1024px) {
-  .on-map .map { right: 380px; }
-  .map-tools { right: 392px; }
-  .map-sheet { right: 404px; }
+  .on-map .map-page.with-panel .map { right: 380px; }
+  .with-panel .map-tools { right: 392px; }
+  .with-panel .map-sheet { right: 404px; }
   .map-panel {
     display: flex; flex-direction: column; position: absolute; top: 0; right: 0; bottom: 0; width: 380px; z-index: 950;
     background: var(--card); border-left: 1px solid var(--line);

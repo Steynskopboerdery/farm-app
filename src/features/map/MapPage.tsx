@@ -21,6 +21,7 @@ import { PIN_EMOJI, usePins } from '../../lib/farmRecords'
 import { PinDetails, PinForm } from './PinSheets'
 import { MapSidePanel } from './MapSidePanel'
 import { labelFits, shortName } from './labels'
+import { thinRing, type Pt } from './thinDots'
 import { buildLayer, LEGEND, loadShownLayers, saveShownLayers, useMapLayers } from './mapLayers'
 
 type Kind = 'field' | 'camp'
@@ -56,6 +57,8 @@ export function MapPage() {
   const mapRef = useRef<L.Map | null>(null)
   const groupRef = useRef<L.FeatureGroup | null>(null)
   const layersRef = useRef(new Map<string, L.Polygon>())
+  const [removeDots, setRemoveDots] = useState(false)
+  const thinTol = useRef(3) // metres; each tap on Fewer dots doubles it
   const fittedRef = useRef(false)
 
   // Extra layers (geology, water, contours ...) that can be switched on and off.
@@ -166,6 +169,9 @@ export function MapPage() {
       if (map && b.isValid() && (map.getZoom() < 13 || !map.getBounds().intersects(b))) map.fitBounds(b, { padding: [30, 30], maxZoom: 15 })
     }
   }
+
+  // The side panel shows only in view mode on a computer; let the map fill the space it leaves.
+  useEffect(() => { mapRef.current?.invalidateSize() }, [mode])
 
   // Draw outlines whenever the data changes (not while editing a shape).
   useEffect(() => {
@@ -364,7 +370,35 @@ export function MapPage() {
     if (!layer) return
     layer.closeTooltip()
     layer.pm.enable({ allowSelfIntersection: false })
+    setRemoveDots(false)
+    thinTol.current = 3
     setMode('editing')
+  }
+
+  const editingLayer = () => (selected ? layersRef.current.get(`${selected.kind}:${selected.id}`) : undefined)
+
+  /** Switch between dragging dots and tapping dots to delete them. */
+  function toggleRemoveDots() {
+    const layer = editingLayer()
+    if (!layer) return
+    const on = !removeDots
+    layer.pm.disable()
+    layer.pm.enable({ allowSelfIntersection: false, removeVertexOn: on ? 'click' : 'contextmenu', draggable: !on } as L.PM.EditModeOptions)
+    setRemoveDots(on)
+  }
+
+  /** Drop the extra dots along straight edges, keeping real corners. */
+  function fewerDots() {
+    const layer = editingLayer()
+    if (!layer) return
+    type Nested = L.LatLng[] | Nested[]
+    const thin = (x: Nested): Nested => (x.length && x[0] instanceof L.LatLng
+      ? thinRing(x as L.LatLng[] as Pt[], thinTol.current).map((p) => L.latLng(p.lat, p.lng))
+      : (x as Nested[]).map(thin)) as Nested
+    layer.pm.disable()
+    layer.setLatLngs(thin(layer.getLatLngs() as Nested) as L.LatLng[][])
+    thinTol.current = Math.min(thinTol.current * 2, 24)
+    layer.pm.enable({ allowSelfIntersection: false, removeVertexOn: removeDots ? 'click' : 'contextmenu', draggable: !removeDots } as L.PM.EditModeOptions)
   }
 
   async function saveEditing() {
@@ -420,7 +454,7 @@ export function MapPage() {
   const targetArea = drawTarget ? areas.find((a) => a.kind === drawTarget.kind && a.id === drawTarget.id) : null
 
   return (
-    <div className="map-page">
+    <div className={`map-page ${mode === 'view' ? 'with-panel' : ''}`}>
       <div ref={mapEl} className="map" />
       {overlay && (
         <div className="overlay-bar">
@@ -517,7 +551,11 @@ export function MapPage() {
 
       {mode === 'editing' && (
         <div className="map-sheet">
-          <p>{t('mapEditHelp')}</p>
+          <p>{removeDots ? t('map_removeDotsHelp') : t('mapEditHelp')}</p>
+          <div className="btn-row">
+            <button className={`btn ${removeDots ? 'primary' : ''}`} aria-pressed={removeDots} onClick={toggleRemoveDots}>{removeDots ? t('map_removeDotsDone') : `🗑 ${t('map_removeDots')}`}</button>
+            <button className="btn" onClick={fewerDots}>✂️ {t('map_fewerDots')}</button>
+          </div>
           <div className="btn-row">
             <button className="btn" onClick={cancelEditing}>{t('cancel')}</button>
             <button className="btn primary" disabled={busy} onClick={saveEditing}>{busy ? t('saving') : t('save')}</button>
