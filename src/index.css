@@ -732,3 +732,29 @@ details summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 /* The weather bubble's "not available" message wraps instead of pushing the page wider than the phone. */
 p.hero-weather { flex: 0 1 auto; max-width: 48%; text-align: center; font-size: .8rem; }
 .hero-top > div:first-child { min-width: 0; }
+.nowrap { white-space: nowrap; }
+/* Map side panel: only on a computer. */
+.map-panel { display: none; }
+@media (min-width: 1024px) {
+  .on-map .map { right: 380px; }
+  .map-tools { right: 392px; }
+  .map-sheet { right: 404px; }
+  .map-panel {
+    display: flex; flex-direction: column; position: absolute; top: 0; right: 0; bottom: 0; width: 380px; z-index: 950;
+    background: var(--card); border-left: 1px solid var(--line);
+  }
+  .map-panel-tabs { display: flex; gap: 6px; padding: 14px 14px 10px; border-bottom: 1px solid var(--line); }
+  .map-panel-tabs button { font: inherit; font-weight: 750; border: 0; background: none; color: var(--muted); padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+  .map-panel-tabs button.on { background: var(--soft); color: var(--brand); }
+  .map-panel-search { margin: 12px 14px 4px; width: auto; }
+  .map-panel-list { list-style: none; margin: 0; padding: 4px 8px 16px; overflow-y: auto; flex: 1; }
+  .map-panel-list li > button, .map-panel-row {
+    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font: inherit; color: var(--ink); text-decoration: none;
+    background: none; border: 0; border-radius: 12px; padding: 9px 10px; cursor: pointer;
+  }
+  .map-panel-list li > button:hover:not(:disabled), a.map-panel-row:hover { background: var(--soft); }
+  .map-panel-list li > button.on { background: var(--soft); outline: 2px solid var(--brand-2); }
+  .map-panel-list li > button:disabled { cursor: default; opacity: .6; }
+  .map-panel-list .pad { padding: 12px; }
+  .map-panel-more { display: block; padding: 12px 10px; font-weight: 700; }
+}

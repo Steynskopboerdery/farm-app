@@ -19,6 +19,7 @@ import { loadOverlay, removeOverlay as forgetOverlay } from '../../lib/mapOverla
 import { affineImageLayer, toLatLng } from './affineOverlay'
 import { PIN_EMOJI, usePins } from '../../lib/farmRecords'
 import { PinDetails, PinForm } from './PinSheets'
+import { MapSidePanel } from './MapSidePanel'
 import { buildLayer, LEGEND, loadShownLayers, saveShownLayers, useMapLayers } from './mapLayers'
 
 type Kind = 'field' | 'camp'
@@ -520,6 +521,11 @@ export function MapPage() {
         </div>
       )}
       {error != null && <div className="map-error"><ErrorText error={error} /></div>}
+      {mode === 'view' && <MapSidePanel areas={areas} selected={selected} onPick={(kind, id) => {
+        const layer = layersRef.current.get(`${kind}:${id}`)
+        setPinId(null); setLayersOpen(false); setSelected({ kind, id })
+        if (layer) mapRef.current?.fitBounds(layer.getBounds(), { padding: [60, 60], maxZoom: 17 })
+      }} />}
     </div>
   )
 }

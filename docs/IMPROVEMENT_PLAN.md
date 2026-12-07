@@ -22,7 +22,7 @@
 - Read them in the app (Menu → Feedback, owners: list per person with call / WhatsApp buttons) and as a download (CSV).
 
 ## Computer version (7 Dec)
-Nicholas chose A + C: side menu everywhere on a computer (done), and the Map page as a big map with a side panel of jobs/fields/animals (next).
+Nicholas chose A + C: side menu everywhere on a computer (done), and the Map page as a big map with a side panel of jobs/fields/animals (done).
 
 ## Proposed order
 1. In-app questionnaire + Feedback screen. ✅ Done 7 Dec.
