@@ -1,4 +1,5 @@
 import { Component, type ReactNode } from 'react'
+import { hardReload, isStaleFileError, recoverOnce } from '../lib/freshStart'
 
 export function StartupError({ title, detail }: { title: string; detail: string }) {
   return (
@@ -6,7 +7,7 @@ export function StartupError({ title, detail }: { title: string; detail: string 
       <div className="card stack">
         <h1>{title}</h1>
         <p className="error" style={{ wordBreak: 'break-word' }}>{detail}</p>
-        <button className="btn primary" onClick={() => location.reload()}>↻ Reload</button>
+        <button className="btn primary" onClick={() => void hardReload()}>↻ Reload</button>
       </div>
     </div>
   )
@@ -18,6 +19,11 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { error: E
 
   static getDerivedStateFromError(error: Error) {
     return { error }
+  }
+
+  componentDidCatch(error: Error) {
+    // A screen that loads later failed because this copy of the app is from before an update.
+    if (isStaleFileError(error)) recoverOnce()
   }
 
   render() {
