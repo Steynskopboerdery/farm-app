@@ -669,3 +669,17 @@ details summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .good-text { color: var(--brand-2); }
 .danger-text { color: var(--danger); }
 .badge.st-ok { background: var(--soft); color: var(--brand); }
+
+/* "Help us improve" questionnaire and Feedback screen */
+.fb-sheet h2 { margin: 0; font-size: 1.2rem; }
+.fb-head { min-height: 0; }
+.fb-x { font: inherit; font-size: 1.2rem; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--soft); color: var(--ink); cursor: pointer; }
+.fb-stars { display: flex; justify-content: space-between; gap: 6px; }
+.fb-stars button { flex: 1; font-size: 2.3rem; line-height: 1; min-height: 60px; border: 0; border-radius: var(--radius-sm); background: var(--soft); color: #c9cfc4; cursor: pointer; }
+.fb-stars button.on { color: #f2b51d; }
+.fb-options { display: flex; flex-direction: column; gap: 8px; }
+.fb-options .chip { width: 100%; text-align: left; }
+.fb-sheet label { display: flex; flex-direction: column; gap: 4px; }
+.fb-answer { display: flex; flex-direction: column; gap: 6px; }
+.fb-answer .stars { color: #f2b51d; letter-spacing: 1px; }
+.fb-answer blockquote { margin: 0; padding: 8px 12px; border-left: 3px solid var(--brand-2); background: var(--soft); border-radius: 6px; white-space: pre-wrap; }

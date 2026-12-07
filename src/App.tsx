@@ -43,6 +43,7 @@ import { CustomerFormPage } from './features/sales/CustomerFormPage'
 import { InvoiceFormPage } from './features/sales/InvoiceFormPage'
 import { InvoicePage } from './features/sales/InvoicePage'
 import { SalesPage } from './features/sales/SalesPage'
+import { FeedbackPage } from './features/feedback/FeedbackPage'
 
 // The map library is large, so it loads only when the map is opened.
 const MapPage = lazy(() => import('./features/map/MapPage').then((m) => ({ default: m.MapPage })))
@@ -105,6 +106,7 @@ export default function App() {
           <Route path="payroll" element={<PayrollPage />} />
           <Route path="payroll/:id" element={<PayRunPage />} />
           <Route path="bank" element={<BankPage />} />
+          <Route path="feedback" element={<FeedbackPage />} />
           <Route path="inventory" element={<InventoryPage />} />
           <Route path="inventory/item/:id" element={<ItemPage />} />
           <Route path="sales" element={<SalesPage />} />

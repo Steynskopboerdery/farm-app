@@ -5,6 +5,7 @@ import { useAuth } from '../../auth/AuthProvider'
 import { SignOutButton } from '../../components/SignOutButton'
 import { WelcomeTour } from '../../components/WelcomeTour'
 import { useState } from 'react'
+import { useIsAppAdmin } from '../../lib/feedback'
 
 const TILES: { to: string | null; label: DictKey; emoji: string; ownerOnly?: boolean; phase?: number; area?: Area }[] = [
   { to: '/sales', label: 'menuSales', emoji: '🧾', ownerOnly: true },
@@ -31,6 +32,7 @@ export function MenuPage() {
   const { session } = useAuth()
   const navigate = useNavigate()
   const [tour, setTour] = useState(false)
+  const admin = useIsAppAdmin()
   return (
     <div className="page stack">
       <h1>{t('menu')}</h1>
@@ -48,6 +50,9 @@ export function MenuPage() {
           </div>
         ))}
       </div>
+      {admin.data === true && (
+        <Link to="/feedback" className="btn">💡 {t('fb_menu')}</Link>
+      )}
       <section className="card row account-row">
         <span className="grow"><span className="small muted">{t('loggedInAs')}</span><br /><strong>{session?.user.email}</strong></span>
         <SignOutButton className="btn small" />

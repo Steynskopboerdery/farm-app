@@ -40,6 +40,62 @@ export type Database = {
           },
         ]
       }
+      app_feedback: {
+        Row: {
+          comment: string | null
+          created_at: string
+          email: string | null
+          farm_id: string
+          hardest: string | null
+          id: string
+          language: string | null
+          name: string | null
+          phone: string | null
+          rating: number | null
+          role: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          comment?: string | null
+          created_at?: string
+          email?: string | null
+          farm_id: string
+          hardest?: string | null
+          id?: string
+          language?: string | null
+          name?: string | null
+          phone?: string | null
+          rating?: number | null
+          role?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          comment?: string | null
+          created_at?: string
+          email?: string | null
+          farm_id?: string
+          hardest?: string | null
+          id?: string
+          language?: string | null
+          name?: string | null
+          phone?: string | null
+          rating?: number | null
+          role?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_feedback_farm_id_fkey"
+            columns: ["farm_id"]
+            isOneToOne: false
+            referencedRelation: "farms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       animal_events: {
         Row: {
           animal_id: string | null
@@ -3424,6 +3480,7 @@ export type Database = {
     }
     Functions: {
       accept_invites: { Args: never; Returns: number }
+      is_app_admin: { Args: never; Returns: boolean }
       create_farm: {
         Args: { p_location?: string; p_name: string }
         Returns: string

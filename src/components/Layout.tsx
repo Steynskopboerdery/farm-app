@@ -8,6 +8,8 @@ import { QuickAddSheet } from './QuickAddSheet'
 import { useTourNeeded, WelcomeTour } from './WelcomeTour'
 import { OutboxBar } from './OutboxBar'
 import { useOnline } from './useOnline'
+import { FeedbackSurvey } from './FeedbackSurvey'
+import { useFeedbackDue } from './useFeedbackDue'
 
 const icons = {
   home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
@@ -41,6 +43,7 @@ export function Layout() {
   const [adding, setAdding] = useState(false)
   const tourNeeded = useTourNeeded()
   const [tourClosed, setTourClosed] = useState(false)
+  const [feedbackDue, closeFeedback] = useFeedbackDue(!(tourNeeded && !tourClosed) && !previewingWorker)
   // The home screen has its own green header.
   const showTopbar = pathname !== '/'
   // Pages the owner has hidden for this worker.
@@ -90,6 +93,7 @@ export function Layout() {
       </nav>
       {adding && <QuickAddSheet onClose={() => setAdding(false)} />}
       {tourNeeded && !tourClosed && !previewingWorker && <WelcomeTour onClose={() => setTourClosed(true)} />}
+      {feedbackDue && <FeedbackSurvey onClose={closeFeedback} />}
     </div>
   )
 }
