@@ -10,6 +10,7 @@ import { useMembers } from '../../lib/queries'
 import { supabase } from '../../lib/supabase'
 import { useActivity, useShifts, useStaff, type Staff } from '../../lib/team'
 import { DiarySection, DocsSection, LeaveSection } from './TeamParts'
+import { VoiceTextarea } from '../../components/VoiceTextarea'
 
 const ACT_EMOJI: Record<ActivityKind, string> = {
   task_done: '✅', task_added: '⏰', spray: '💧', fertiliser: '🌱', fieldwork: '🛠', planting: '🚜', harvest: '🌾',
@@ -165,7 +166,7 @@ function StaffForm({ staff, onDone }: { staff: Staff; onDone: () => void }) {
           {(members.data ?? []).filter((m) => !linked.has(m.user_id)).map((m) => <option key={m.user_id} value={m.user_id}>{m.display_name || m.email}</option>)}
         </select>
       </label>
-      <label>{t('notes')}<textarea rows={2} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} /></label>
+      <label>{t('notes')}<VoiceTextarea rows={2} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} /></label>
       <label className="check"><input type="checkbox" checked={f.active} onChange={(e) => setF({ ...f, active: e.target.checked })} /> {t('staffActive')}</label>
       <div className="btn-row">
         <button type="button" className="btn" onClick={onDone}>{t('cancel')}</button>

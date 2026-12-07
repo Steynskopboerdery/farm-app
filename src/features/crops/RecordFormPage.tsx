@@ -18,6 +18,7 @@ import { stockOnHand } from '../../lib/calc/reports'
 import { supabase } from '../../lib/supabase'
 import { useWeather } from '../../lib/useWeather'
 import { compass, conditionsAt, sprayWarnings } from '../../lib/weather'
+import { VoiceTextarea } from '../../components/VoiceTextarea'
 
 export type RecordType = 'planting' | 'fertiliser' | 'spray' | 'other' | 'harvest'
 
@@ -398,7 +399,7 @@ function RecordForm({ type, field, seasonId: initialSeason, existing }: {
           </div>
         )}
 
-        <label>{t('notes')}<textarea rows={2} value={f.notes ?? ''} disabled={!canEdit} onChange={(e) => set('notes', e.target.value)} /></label>
+        <label>{t('notes')}<VoiceTextarea rows={2} value={f.notes ?? ''} disabled={!canEdit} onChange={(e) => set('notes', e.target.value)} /></label>
 
         {canEdit && <button className="btn primary" disabled={save.isPending}>{save.isPending ? t('saving') : t('save')}</button>}
         <ErrorText error={save.error} />

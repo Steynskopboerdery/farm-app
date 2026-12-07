@@ -764,3 +764,11 @@ label.job-row { flex-direction: row; gap: 12px; cursor: pointer; align-items: fl
 .job-row.done .block { text-decoration: line-through; color: var(--muted); }
 .completed-jobs summary { cursor: pointer; font-weight: 750; color: var(--brand-2); padding: 8px 0; min-height: 44px; display: flex; align-items: center; }
 .home-photo-preview { height: 140px; border-radius: var(--radius-sm); background-size: cover; background-position: center 62%; }
+/* Note boxes with a 🎤 button (speak instead of typing). */
+.voice-box { position: relative; display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.voice-box textarea { width: 100%; padding-right: 54px; }
+.voice-btn { position: absolute; right: 6px; top: 6px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--soft); font-size: 1.15rem; cursor: pointer; }
+.voice-btn.on { background: #d93025; color: #fff; animation: voice-pulse 1.2s ease-in-out infinite; }
+@keyframes voice-pulse { 50% { box-shadow: 0 0 0 8px rgba(217,48,37,.18); } }
+@media (prefers-reduced-motion: reduce) { .voice-btn.on { animation: none; } }
+.voice-hint { font-weight: 600; }

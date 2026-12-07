@@ -11,6 +11,7 @@ import { useI18n, type DictKey } from '../../lib/i18n'
 import { useGroups } from '../../lib/queries'
 import { pastureLabel, placeKey, usePlaces } from '../../lib/places'
 import { supabase, type Tables } from '../../lib/supabase'
+import { VoiceTextarea } from '../../components/VoiceTextarea'
 
 const NUTRIENTS: Nutrient[] = ['protein_pct', 'phosphorus_pct', 'calcium_pct', 'magnesium_pct']
 
@@ -198,7 +199,7 @@ function RulesEditor({ rules }: { rules: (AdviceRule & Tables<'mineral_advice_ru
             {e ? (
               <>
                 <label>{t('threshold')} (%)<input inputMode="decimal" value={e.threshold} onChange={(ev) => setEdit({ ...edit, [r.id]: { ...e, threshold: ev.target.value } })} /></label>
-                <label>{t('suggestionText')}<textarea rows={3} value={e.suggestion} onChange={(ev) => setEdit({ ...edit, [r.id]: { ...e, suggestion: ev.target.value } })} /></label>
+                <label>{t('suggestionText')}<VoiceTextarea rows={3} value={e.suggestion} onChange={(ev) => setEdit({ ...edit, [r.id]: { ...e, suggestion: ev.target.value } })} /></label>
                 <button className="btn primary small" onClick={() => {
                   update.mutate({ id: r.id, patch: { threshold: numOrNull(e.threshold) ?? r.threshold, suggestion: e.suggestion.trim() || r.suggestion } })
                   const rest = { ...edit }; delete rest[r.id]; setEdit(rest)
@@ -235,7 +236,7 @@ function RulesEditor({ rules }: { rules: (AdviceRule & Tables<'mineral_advice_ru
             </label>
             <label>{t('threshold')} (%)<input inputMode="decimal" value={n.threshold} onChange={(e) => setN({ ...n, threshold: e.target.value })} /></label>
           </div>
-          <label>{t('suggestionText')}<textarea rows={3} value={n.suggestion} onChange={(e) => setN({ ...n, suggestion: e.target.value })} /></label>
+          <label>{t('suggestionText')}<VoiceTextarea rows={3} value={n.suggestion} onChange={(e) => setN({ ...n, suggestion: e.target.value })} /></label>
           <div className="btn-row">
             <button type="button" className="btn" onClick={() => setAdding(false)}>{t('cancel')}</button>
             <button className="btn primary" disabled={add.isPending}>{t('save')}</button>

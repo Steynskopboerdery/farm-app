@@ -11,6 +11,7 @@ import { supabase } from '../../lib/supabase'
 import { saveRow } from '../../lib/outbox'
 import { QueuedNote } from '../../components/OutboxBar'
 import { DOC_KINDS, LEAVE_EMOJI, LEAVE_TYPES, uploadStaffDoc, useDiary, useLeave, useStaffDocs, type Leave, type Staff } from '../../lib/team'
+import { VoiceTextarea } from '../../components/VoiceTextarea'
 
 export function Balances({ staff, leave }: { staff: Staff; leave: Leave[] }) {
   const { t, lang } = useI18n()
@@ -201,7 +202,7 @@ export function DiarySection({ staff, canWrite }: { staff: Staff; canWrite: bool
     <Section title={`📓 ${t('diaryTitle')}`}>
       {canWrite && (
         <form className="stack" onSubmit={(e) => { e.preventDefault(); if (f.notes.trim()) add.mutate() }}>
-          <label>{t('diaryWhat')}<textarea rows={2} required value={f.notes} placeholder={t('diaryHint')} onChange={(e) => setF({ ...f, notes: e.target.value })} /></label>
+          <label>{t('diaryWhat')}<VoiceTextarea rows={2} required value={f.notes} placeholder={t('diaryHint')} onChange={(e) => setF({ ...f, notes: e.target.value })} /></label>
           <div className="grid2">
             <label>{t('date')}<input type="date" value={f.date} max={todayIso()} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
             <label>{t('diaryHours')}<input inputMode="decimal" value={f.hours} onChange={(e) => setF({ ...f, hours: e.target.value })} /></label>

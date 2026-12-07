@@ -11,6 +11,7 @@ import { useAuditLog, useCamps, useFields, useGroups, useMembers } from '../../l
 import { PlaceAnimals } from './PlaceAnimals'
 import { PASTURES } from '../../lib/places'
 import { supabase, type Tables } from '../../lib/supabase'
+import { VoiceTextarea } from '../../components/VoiceTextarea'
 
 export function LandDetailPage() {
   const { kind, id } = useParams<{ kind: 'field' | 'camp'; id: string }>()
@@ -96,7 +97,7 @@ export function LandDetailPage() {
         <label>{t('name')}<input required disabled={!isOwner} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
         <label>{t('hectares')}<input inputMode="decimal" disabled={!isOwner} value={form.hectares} onChange={(e) => setForm({ ...form, hectares: e.target.value })} /></label>
         <label>{isField ? t('soilType') : t('pastureType')}<input disabled={!isOwner} value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })} /></label>
-        <label>{t('notes')}<textarea rows={3} disabled={!isOwner} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></label>
+        <label>{t('notes')}<VoiceTextarea rows={3} disabled={!isOwner} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></label>
         {isOwner && <button className="btn primary" disabled={save.isPending}>{save.isPending ? t('saving') : save.isSuccess ? `✓ ${t('saved')}` : t('save')}</button>}
         <ErrorText error={save.error} />
       </form>

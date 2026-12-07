@@ -11,6 +11,7 @@ import { useMembers } from '../../lib/queries'
 import { supabase } from '../../lib/supabase'
 import { shrink } from '../dashboard/HeroPhoto'
 import { saveRow } from '../../lib/outbox'
+import { VoiceTextarea } from '../../components/VoiceTextarea'
 
 /** New pin: what it is, a note and a photo. */
 export function PinForm({ at, onDone, onCancel }: { at: { lat: number; lng: number }; onDone: (id: string) => void; onCancel: () => void }) {
@@ -51,7 +52,7 @@ export function PinForm({ at, onDone, onCancel }: { at: { lat: number; lng: numb
         ))}
       </div>
       <label>{t('pinTitle')}<input value={f.title} placeholder={t(`pin_${f.kind}` as DictKey)} onChange={(e) => setF({ ...f, title: e.target.value })} /></label>
-      <label>{t('notes')}<textarea rows={2} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} /></label>
+      <label>{t('notes')}<VoiceTextarea rows={2} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} /></label>
       <label className="receipt-pick">
         <span>📷 {photo ? photo.name : t('pinPhoto')}</span>
         <input type="file" accept="image/*" capture="environment" onChange={(e) => setPhoto(e.target.files?.[0] ?? null)} />

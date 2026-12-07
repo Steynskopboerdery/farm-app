@@ -22,6 +22,11 @@ export const enNav = {
   home_undo: 'Not done yet',
   home_tick: 'Tick off: {job}',
   home_doneOn: 'Done {date}',
+  voice_start: 'Speak instead of typing',
+  voice_stop: 'Stop listening',
+  voice_listening: 'Listening… speak now, tap ⏹ when done.',
+  voice_blocked: 'The microphone is blocked. Allow it in the browser settings.',
+  voice_failed: 'Could not hear that. Try again, or type.',
 }
 
 export const afNav: Record<keyof typeof enNav, string> = {
@@ -46,4 +51,9 @@ export const afNav: Record<keyof typeof enNav, string> = {
   home_undo: 'Nog nie klaar nie',
   home_tick: 'Merk af: {job}',
   home_doneOn: 'Klaar {date}',
+  voice_start: 'Praat in plaas van tik',
+  voice_stop: 'Hou op luister',
+  voice_listening: 'Luister… praat nou, tik ⏹ as jy klaar is.',
+  voice_blocked: 'Die mikrofoon is geblokkeer. Laat dit toe in die blaaier se instellings.',
+  voice_failed: 'Kon dit nie hoor nie. Probeer weer, of tik.',
 }
