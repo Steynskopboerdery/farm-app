@@ -7,6 +7,7 @@ import { useI18n } from '../lib/i18n'
 import { QuickAddSheet } from './QuickAddSheet'
 import { useTourNeeded, WelcomeTour } from './WelcomeTour'
 import { OutboxBar } from './OutboxBar'
+import { Sidebar } from './Sidebar'
 import { useOnline } from './useOnline'
 import { FeedbackSurvey } from './FeedbackSurvey'
 import { useFeedbackDue } from './useFeedbackDue'
@@ -52,6 +53,7 @@ export function Layout() {
 
   return (
     <div className={`shell ${pathname === '/map' ? 'on-map' : ''} ${showTopbar ? '' : 'no-topbar'}`}>
+      <Sidebar onAdd={() => setAdding(true)} />
       {showTopbar && (
         <header className="topbar">
           <NavLink to="/farms" className="farm-switch" aria-label={t('switchFarm')}>

@@ -686,3 +686,49 @@ details summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .fb-invite { background: #fff8dc; border: 1.5px solid #f2d36b; }
 .fb-invite .row { align-items: flex-start; }
 .fb-invite-icon { font-size: 1.8rem; line-height: 1; }
+
+/* Home: on a phone one column (banner, weather, jobs, then the rest); on a computer two columns. */
+.home-grid { display: flex; flex-direction: column; gap: 16px; }
+.home-col { display: contents; }
+.home-weather { order: -2; }
+.home-jobs { order: -1; }
+
+/* Computer screens: side menu instead of the top bar and bottom bar (phones are unchanged). */
+.sidebar { display: none; }
+.menu-group { font-size: .8rem; font-weight: 800; color: var(--muted); margin: 6px 4px 0; }
+@media (min-width: 1024px) {
+  :root { --side: 248px; }
+  .shell { padding-left: var(--side); }
+  .sidebar {
+    display: flex; flex-direction: column; gap: 10px; position: fixed; z-index: 1001; left: 0; top: 0; bottom: 0; width: var(--side);
+    background: var(--brand); color: #dfe9d9; padding: 16px 12px; overflow-y: auto;
+  }
+  .side-farm { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.05rem; padding: 6px 8px; border-radius: 12px; }
+  .side-farm:hover { background: rgba(255,255,255,.08); }
+  .side-farm img { border-radius: 9px; }
+  .side-add { min-height: 44px; }
+  .side-nav { display: flex; flex-direction: column; gap: 2px; }
+  .side-title { font-size: .72rem; font-weight: 800; color: #9fc08f; margin: 10px 10px 2px; }
+  .side-link { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; color: #dfe9d9; text-decoration: none; font-weight: 650; font-size: .93rem; }
+  .side-link:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .side-link.active { background: rgba(181,229,80,.2); color: #fff; }
+  .topbar, .tabbar { display: none; }
+  .content { padding-bottom: 32px; }
+  .page { max-width: 980px; padding: 24px 32px; }
+  .page.home { max-width: 1280px; }
+  .home .hero.hero-photo { min-height: 240px; border-radius: 22px; }
+  .home .hero-gear { display: none; }
+  .home-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .home-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .home .field-cards { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); overflow: visible; }
+  .preview-bar, .offline-bar, .no-topbar .preview-bar { top: 0; }
+  .map-page { top: 0; left: var(--side); }
+  .map-sheet { bottom: 24px; left: auto; right: 24px; width: 400px; }
+  .on-map .leaflet-bottom { bottom: 10px; }
+  /* Pop-ups become centred windows instead of sheets from the bottom. */
+  .sheet-backdrop { align-items: center; }
+  .sheet { border-radius: 24px; max-height: 86dvh; }
+}
+/* The weather bubble's "not available" message wraps instead of pushing the page wider than the phone. */
+p.hero-weather { flex: 0 1 auto; max-width: 48%; text-align: center; font-size: .8rem; }
+.hero-top > div:first-child { min-width: 0; }

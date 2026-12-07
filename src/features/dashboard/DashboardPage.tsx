@@ -113,40 +113,116 @@ export function DashboardPage() {
       {isOwner && <HomeReceiptButton />}
 
       {hasSample && <p className="notice">{t('sampleBanner')}</p>}
-      <GettingStarted />
-      <ErrorText error={fields.error} />
+      <div className="home-grid">
+        <div className="home-col home-main">
+          <div className="home-jobs">
+              <Section title={t('tasksDue')}>
+                {(tasks.data ?? []).length === 0 ? <p className="muted">{t('noTasks')}</p> : (
+                  <ul className="list">
+                    {tasks.data!.map((task) => (
+                      <li key={task.id} className="row">
+                        <div className="grow">
+                          <div>{task.title}</div>
+                          <div className={`small ${task.due_date && task.due_date < today ? 'warn-text' : 'muted'}`}>
+                            {task.due_date && task.due_date < today ? `${t('overdue')} · ` : ''}{formatDateShort(task.due_date, lang)}
+                          </div>
+                        </div>
+                        <button className="btn small" disabled={done.isPending} onClick={() => done.mutate(task.id)}>✓ {t('markDone')}</button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <ErrorText error={done.error} />
+              </Section>
+          </div>
+          {withholding.length > 0 && (
+            <Section title={`⚠ ${t('dashWithholding')}`}>
+              <ul className="list">
+                {withholding.map((x) => (
+                  <li key={x.id}>
+                    <Link className="row link-row" to={`/land/field/${x.fieldId}`}>
+                      <div className="grow">
+                        <div><strong>{fieldName.get(x.fieldId)}</strong></div>
+                        <div className="small">{t('whpActive', { product: x.product ?? '–', safe: formatDateShort(x.safe, lang) })}</div>
+                        {x.tooEarly && <div className="small warn-text">{t('tooEarly', { date: formatDateShort(x.expected, lang) })}</div>}
+                      </div>
+                      <span className="chev">›</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          )}
 
-      <div className="stats">
-        <Link to="/land" className="stat"><StatIcon d={STAT_ICONS.crop} /><span className="stat-n">{formatHa(cropHa, lang)}</span><span className="stat-l">{t('cropland')} · {cropFields.length}</span></Link>
-        <Link to="/land?tab=camps" className="stat"><StatIcon d={STAT_ICONS.camp} /><span className="stat-n">{formatHa(campHa, lang)}</span><span className="stat-l">{t('grazing')} · {(camps.data?.length ?? 0) + grazeFields.length}</span></Link>
-        <Link to="/livestock" className="stat"><StatIcon d={STAT_ICONS.sheep} /><span className="stat-n">{formatNumber(sheep, 0, lang)}</span><span className="stat-l">{t('sheep')}</span></Link>
-        <Link to="/livestock" className="stat"><StatIcon d={STAT_ICONS.cattle} /><span className="stat-n">{formatNumber(cattle, 0, lang)}</span><span className="stat-l">{t('cattle')}</span></Link>
+        </div>
+        <div className="home-col home-side">
+          {sees('weather') && <div className="home-weather"><WeatherCard /></div>}
+          <div className="stats">
+            <Link to="/land" className="stat"><StatIcon d={STAT_ICONS.crop} /><span className="stat-n">{formatHa(cropHa, lang)}</span><span className="stat-l">{t('cropland')} · {cropFields.length}</span></Link>
+            <Link to="/land?tab=camps" className="stat"><StatIcon d={STAT_ICONS.camp} /><span className="stat-n">{formatHa(campHa, lang)}</span><span className="stat-l">{t('grazing')} · {(camps.data?.length ?? 0) + grazeFields.length}</span></Link>
+            <Link to="/livestock" className="stat"><StatIcon d={STAT_ICONS.sheep} /><span className="stat-n">{formatNumber(sheep, 0, lang)}</span><span className="stat-l">{t('sheep')}</span></Link>
+            <Link to="/livestock" className="stat"><StatIcon d={STAT_ICONS.cattle} /><span className="stat-n">{formatNumber(cattle, 0, lang)}</span><span className="stat-l">{t('cattle')}</span></Link>
+          </div>
+
+          {sees('animals') && <Section title={t('upcoming')} action={<Link to="/livestock" className="link-more">{t('seeAll')} ›</Link>}>
+            {upcoming.length === 0 ? <p className="muted">{t('nothingPlanned')}</p> : (
+              <ul className="list">
+                {upcoming.map((u) => (
+                  <li key={u.key}>
+                    <Link className="row link-row" to={u.groupId ? `/livestock/group/${u.groupId}` : '/livestock'}>
+                      <span className={`cal-dot cal-${u.kind}`} aria-hidden="true" />
+                      <div className="grow">
+                        <div><strong>{t(`cal_${u.kind}` as DictKey)}</strong> · {u.title}</div>
+                        <div className="small muted">{formatDateShort(u.start, lang)}{u.end && u.end !== u.start ? ` – ${formatDateShort(u.end, lang)}` : ''}</div>
+                      </div>
+                      <span className="small countdown">{countdown(t, today, u.start, u.end)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Section>}
+
+          {sees('fields') && harvestsSoon.length > 0 && (
+            <Section title={t('dashHarvestsSoon')}>
+              <ul className="list">
+                {harvestsSoon.map(({ field, p }) => (
+                  <li key={field.id}>
+                    <Link className="row link-row" to={`/land/field/${field.id}`}>
+                      <CropIcon crop={p!.crop} size={34} />
+                      <div className="grow">{field.name} · {w(p!.crop)}</div>
+                      <div className="small right">{formatDateShort(p!.expected_harvest_date, lang)}</div>
+                      <span className="chev">›</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          )}
+
+          {sees('fields') && <Section title={t('cropOverview')}>
+            {cropTotals.size === 0 ? <p className="muted">{t('nothingPlanned')}</p> : (
+              <>
+                <div className="crop-bar" aria-hidden="true">
+                  {[...cropTotals.entries()].map(([crop, ha]) => (
+                    <span key={crop} style={{ flex: ha, background: cropColour(crop) }} />
+                  ))}
+                </div>
+                <ul className="list">
+                  {[...cropTotals.entries()].map(([crop, ha]) => (
+                    <li key={crop} className="row">
+                      <CropIcon crop={crop} size={34} />
+                      <div className="grow">{w(crop)}</div>
+                      <div className="small muted">{plantedHa ? `${Math.round((ha / plantedHa) * 100)}%` : ''}</div>
+                      <div><strong>{formatHa(ha, lang)}</strong></div>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </Section>}
+        </div>
       </div>
-
-      {withholding.length > 0 && (
-        <Section title={`⚠ ${t('dashWithholding')}`}>
-          <ul className="list">
-            {withholding.map((x) => (
-              <li key={x.id}>
-                <Link className="row link-row" to={`/land/field/${x.fieldId}`}>
-                  <div className="grow">
-                    <div><strong>{fieldName.get(x.fieldId)}</strong></div>
-                    <div className="small">{t('whpActive', { product: x.product ?? '–', safe: formatDateShort(x.safe, lang) })}</div>
-                    {x.tooEarly && <div className="small warn-text">{t('tooEarly', { date: formatDateShort(x.expected, lang) })}</div>}
-                  </div>
-                  <span className="chev">›</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
-
-      <FarmAlerts />
-
-      {isOwner && <UnpaidInvoicesCard />}
-
-      {sees('weather') && <WeatherCard />}
 
       {(fields.data?.length ?? 0) === 0 ? <p className="notice">{t('noFieldsYet')}</p> : (
         <section className="stack-tight">
@@ -177,82 +253,15 @@ export function DashboardPage() {
         </section>
       )}
 
-      <Section title={t('tasksDue')}>
-        {(tasks.data ?? []).length === 0 ? <p className="muted">{t('noTasks')}</p> : (
-          <ul className="list">
-            {tasks.data!.map((task) => (
-              <li key={task.id} className="row">
-                <div className="grow">
-                  <div>{task.title}</div>
-                  <div className={`small ${task.due_date && task.due_date < today ? 'warn-text' : 'muted'}`}>
-                    {task.due_date && task.due_date < today ? `${t('overdue')} · ` : ''}{formatDateShort(task.due_date, lang)}
-                  </div>
-                </div>
-                <button className="btn small" disabled={done.isPending} onClick={() => done.mutate(task.id)}>✓ {t('markDone')}</button>
-              </li>
-            ))}
-          </ul>
-        )}
-        <ErrorText error={done.error} />
-      </Section>
+      <GettingStarted />
+      <ErrorText error={fields.error} />
 
-      {sees('fields') && harvestsSoon.length > 0 && (
-        <Section title={t('dashHarvestsSoon')}>
-          <ul className="list">
-            {harvestsSoon.map(({ field, p }) => (
-              <li key={field.id}>
-                <Link className="row link-row" to={`/land/field/${field.id}`}>
-                  <CropIcon crop={p!.crop} size={34} />
-                  <div className="grow">{field.name} · {w(p!.crop)}</div>
-                  <div className="small right">{formatDateShort(p!.expected_harvest_date, lang)}</div>
-                  <span className="chev">›</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
+      <FarmAlerts />
 
-      {sees('animals') && <Section title={t('upcoming')} action={<Link to="/livestock" className="link-more">{t('seeAll')} ›</Link>}>
-        {upcoming.length === 0 ? <p className="muted">{t('nothingPlanned')}</p> : (
-          <ul className="list">
-            {upcoming.map((u) => (
-              <li key={u.key}>
-                <Link className="row link-row" to={u.groupId ? `/livestock/group/${u.groupId}` : '/livestock'}>
-                  <span className={`cal-dot cal-${u.kind}`} aria-hidden="true" />
-                  <div className="grow">
-                    <div><strong>{t(`cal_${u.kind}` as DictKey)}</strong> · {u.title}</div>
-                    <div className="small muted">{formatDateShort(u.start, lang)}{u.end && u.end !== u.start ? ` – ${formatDateShort(u.end, lang)}` : ''}</div>
-                  </div>
-                  <span className="small countdown">{countdown(t, today, u.start, u.end)}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Section>}
+      {isOwner && <UnpaidInvoicesCard />}
 
-      {sees('fields') && <Section title={t('cropOverview')}>
-        {cropTotals.size === 0 ? <p className="muted">{t('nothingPlanned')}</p> : (
-          <>
-            <div className="crop-bar" aria-hidden="true">
-              {[...cropTotals.entries()].map(([crop, ha]) => (
-                <span key={crop} style={{ flex: ha, background: cropColour(crop) }} />
-              ))}
-            </div>
-            <ul className="list">
-              {[...cropTotals.entries()].map(([crop, ha]) => (
-                <li key={crop} className="row">
-                  <CropIcon crop={crop} size={34} />
-                  <div className="grow">{w(crop)}</div>
-                  <div className="small muted">{plantedHa ? `${Math.round((ha / plantedHa) * 100)}%` : ''}</div>
-                  <div><strong>{formatHa(ha, lang)}</strong></div>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-      </Section>}
+      {sees('weather') && <WeatherCard />}
+
     </div>
   )
 }

@@ -21,10 +21,13 @@
 - Answers saved per person (user, farm, name, phone, date) so Nicholas can phone and follow up.
 - Read them in the app (Menu → Feedback, owners: list per person with call / WhatsApp buttons) and as a download (CSV).
 
+## Computer version (7 Dec)
+Nicholas chose A + C: side menu everywhere on a computer (done), and the Map page as a big map with a side panel of jobs/fields/animals (next).
+
 ## Proposed order
 1. In-app questionnaire + Feedback screen. ✅ Done 7 Dec.
 2. Home screen (banner camera receipt, weather/rain, jobs with tick → Completed jobs; banner photo in Settings).
-3. Menu groups.
+3. Menu groups. ✅ Done 7 Dec (with the computer side menu).
 4. Map colours by crop + labels that hide when zoomed out. (7 Dec: no demo crops: plantings have no "sample" flag and every report would need to skip them. Fields with no crop show grey; Nicholas enters real crops later.)
 5. Faster start-up.
 6. Voice notes and templates.
