@@ -34,6 +34,9 @@ export const enFeedback = {
   fb_hardest: 'Hardest',
   fb_comment: 'Comment',
   fb_try: 'Try the pop-up',
+  fb_inviteTitle: 'Help make FarmPlans better',
+  fb_inviteText: 'There is a short questionnaire: 3 quick questions, about 30 seconds.',
+  fb_inviteGo: 'Fill it in',
 }
 
 export const afFeedback: Record<keyof typeof enFeedback, string> = {
@@ -70,4 +73,7 @@ export const afFeedback: Record<keyof typeof enFeedback, string> = {
   fb_hardest: 'Moeilikste',
   fb_comment: 'Kommentaar',
   fb_try: 'Probeer die opspringer',
+  fb_inviteTitle: 'Help om FarmPlans beter te maak',
+  fb_inviteText: "Daar is 'n kort vraelys: 3 vinnige vrae, omtrent 30 sekondes.",
+  fb_inviteGo: 'Vul dit in',
 }

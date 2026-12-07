@@ -22,6 +22,7 @@ import { useInvoices } from '../../lib/sales'
 import { formatZar } from '../../lib/format'
 import { CropIcon } from '../../components/CropIcon'
 import { HomeReceiptButton } from '../receipts/ReceiptButton'
+import { FeedbackInvite } from '../../components/FeedbackInvite'
 
 function greeting(hour: number) {
   return hour < 12 ? 'greetMorning' : hour < 18 ? 'greetAfternoon' : 'greetEvening'
@@ -108,6 +109,7 @@ export function DashboardPage() {
           <WeatherNow />
         </div>
       </HeroPhoto>
+      <FeedbackInvite />
       {isOwner && <HomeReceiptButton />}
 
       {hasSample && <p className="notice">{t('sampleBanner')}</p>}

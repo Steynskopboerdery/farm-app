@@ -683,3 +683,6 @@ details summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .fb-answer { display: flex; flex-direction: column; gap: 6px; }
 .fb-answer .stars { color: #f2b51d; letter-spacing: 1px; }
 .fb-answer blockquote { margin: 0; padding: 8px 12px; border-left: 3px solid var(--brand-2); background: var(--soft); border-radius: 6px; white-space: pre-wrap; }
+.fb-invite { background: #fff8dc; border: 1.5px solid #f2d36b; }
+.fb-invite .row { align-items: flex-start; }
+.fb-invite-icon { font-size: 1.8rem; line-height: 1; }
