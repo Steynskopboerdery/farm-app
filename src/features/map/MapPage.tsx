@@ -22,6 +22,7 @@ import { PinDetails, PinForm } from './PinSheets'
 import { MapSidePanel } from './MapSidePanel'
 import { labelFits, shortName } from './labels'
 import { thinRing, type Pt } from './thinDots'
+import { addHole } from './holes'
 import { buildLayer, LEGEND, loadShownLayers, saveShownLayers, useMapLayers } from './mapLayers'
 
 type Kind = 'field' | 'camp'
@@ -58,6 +59,8 @@ export function MapPage() {
   const groupRef = useRef<L.FeatureGroup | null>(null)
   const layersRef = useRef(new Map<string, L.Polygon>())
   const [removeDots, setRemoveDots] = useState(false)
+  const [cutting, setCutting] = useState(false)
+  const [cutProblem, setCutProblem] = useState(false)
   const thinTol = useRef(3) // metres; each tap on Fewer dots doubles it
   const fittedRef = useRef(false)
 
@@ -371,6 +374,8 @@ export function MapPage() {
     layer.closeTooltip()
     layer.pm.enable({ allowSelfIntersection: false })
     setRemoveDots(false)
+    setCutting(false)
+    setCutProblem(false)
     thinTol.current = 3
     setMode('editing')
   }
@@ -385,6 +390,36 @@ export function MapPage() {
     layer.pm.disable()
     layer.pm.enable({ allowSelfIntersection: false, removeVertexOn: on ? 'click' : 'contextmenu', draggable: !on } as L.PM.EditModeOptions)
     setRemoveDots(on)
+  }
+
+  const editOptions = () => ({ allowSelfIntersection: false, removeVertexOn: removeDots ? 'click' : 'contextmenu', draggable: !removeDots } as L.PM.EditModeOptions)
+
+  /** Draw an area inside the field that cannot be used; it becomes a hole, so the hectares only count usable land. */
+  function startCut() {
+    const map = mapRef.current
+    const layer = editingLayer()
+    if (!map || !layer) return
+    layer.pm.disable()
+    setCutProblem(false)
+    setCutting(true)
+    map.once('pm:create', (e: { layer: L.Layer }) => {
+      const ring = ((e.layer as L.Polygon).toGeoJSON().geometry as Polygon).coordinates[0]
+      map.removeLayer(e.layer)
+      const next = addHole(layer.toGeoJSON().geometry as Polygon | MultiPolygon, ring)
+      if (next) layer.setLatLngs(L.GeoJSON.coordsToLatLngs(next.coordinates, next.type === 'Polygon' ? 1 : 2) as L.LatLng[][])
+      else setCutProblem(true)
+      setCutting(false)
+      layer.pm.enable(editOptions())
+    })
+    map.pm.enableDraw('Polygon', { templineStyle: { color: '#ff7a00' }, hintlineStyle: { color: '#ff7a00', dashArray: '5 5' }, pathOptions: { color: '#ff7a00' } })
+  }
+
+  function cancelCut() {
+    const map = mapRef.current
+    map?.pm.disableDraw()
+    map?.off('pm:create')
+    setCutting(false)
+    editingLayer()?.pm.enable(editOptions())
   }
 
   /** Drop the extra dots along straight edges, keeping real corners. */
@@ -454,7 +489,7 @@ export function MapPage() {
   const targetArea = drawTarget ? areas.find((a) => a.kind === drawTarget.kind && a.id === drawTarget.id) : null
 
   return (
-    <div className={`map-page ${mode === 'view' ? 'with-panel' : ''}`}>
+    <div className={`map-page ${mode === 'view' ? 'with-panel' : ''} ${cutting ? 'cutting' : ''}`}>
       <div ref={mapEl} className="map" />
       {overlay && (
         <div className="overlay-bar">
@@ -549,13 +584,26 @@ export function MapPage() {
         />
       )}
 
-      {mode === 'editing' && (
+      {mode === 'editing' && cutting && (
+        <div className="map-sheet">
+          <p>{t('map_cutHelp')}</p>
+          <div className="btn-row">
+            <button className="btn" onClick={undoCorner}>↶</button>
+            <button className="btn" onClick={cancelCut}>{t('cancel')}</button>
+            <button className="btn primary" onClick={finishShape}>✓ {t('map_cutDone')}</button>
+          </div>
+        </div>
+      )}
+
+      {mode === 'editing' && !cutting && (
         <div className="map-sheet">
           <p>{removeDots ? t('map_removeDotsHelp') : t('mapEditHelp')}</p>
           <div className="btn-row">
             <button className={`btn ${removeDots ? 'primary' : ''}`} aria-pressed={removeDots} onClick={toggleRemoveDots}>{removeDots ? t('map_removeDotsDone') : `🗑 ${t('map_removeDots')}`}</button>
             <button className="btn" onClick={fewerDots}>✂️ {t('map_fewerDots')}</button>
           </div>
+          <button className="btn" onClick={startCut}>⭕ {t('map_cutOut')}</button>
+          {cutProblem && <p className="warn-text small">{t('map_cutOutside')}</p>}
           <div className="btn-row">
             <button className="btn" onClick={cancelEditing}>{t('cancel')}</button>
             <button className="btn primary" disabled={busy} onClick={saveEditing}>{busy ? t('saving') : t('save')}</button>

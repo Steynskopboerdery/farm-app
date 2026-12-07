@@ -772,3 +772,5 @@ label.job-row { flex-direction: row; gap: 12px; cursor: pointer; align-items: fl
 @keyframes voice-pulse { 50% { box-shadow: 0 0 0 8px rgba(217,48,37,.18); } }
 @media (prefers-reduced-motion: reduce) { .voice-btn.on { animation: none; } }
 .voice-hint { font-weight: 600; }
+/* While drawing an area to cut out, taps go to the drawing, not to the fields underneath. */
+.map-page.cutting path.leaflet-interactive { pointer-events: none; }
