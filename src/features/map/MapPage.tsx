@@ -20,6 +20,7 @@ import { affineImageLayer, toLatLng } from './affineOverlay'
 import { PIN_EMOJI, usePins } from '../../lib/farmRecords'
 import { PinDetails, PinForm } from './PinSheets'
 import { MapSidePanel } from './MapSidePanel'
+import { labelFits, shortName } from './labels'
 import { buildLayer, LEGEND, loadShownLayers, saveShownLayers, useMapLayers } from './mapLayers'
 
 type Kind = 'field' | 'camp'
@@ -185,6 +186,8 @@ export function MapPage() {
         },
       }).getLayers()[0] as L.Polygon
       layer.bindTooltip(a.name, { permanent: true, direction: 'center', className: 'area-label' })
+      ;(layer as L.Polygon & { areaName?: string; isSel?: boolean }).areaName = a.name
+      ;(layer as L.Polygon & { isSel?: boolean }).isSel = isSel
       layer.on('click', (e) => {
         L.DomEvent.stopPropagation(e)
         if (modeRef.current === 'pin') { setNewPin({ lat: e.latlng.lat, lng: e.latlng.lng }); return }
@@ -198,6 +201,7 @@ export function MapPage() {
       map.fitBounds(group.getBounds(), { padding: [30, 30] })
       fittedRef.current = true
     }
+    fitLabels()
   }, [areas, selected, mode, params])
 
   // Pins: an emoji marker each; tap to open.
@@ -244,6 +248,29 @@ export function MapPage() {
     map.on('click', clear)
     return () => { map.off('click', clear) }
   }, [mode])
+
+  // Field names only where they fit: full name close up, just the number further out, nothing when far out.
+  function fitLabels() {
+    const map = mapRef.current
+    if (!map) return
+    for (const layer of layersRef.current.values()) {
+      const l = layer as L.Polygon & { areaName?: string; isSel?: boolean }
+      if (!l.areaName || !l.getTooltip()) continue
+      const b = l.getBounds()
+      const a = map.latLngToContainerPoint(b.getNorthWest()), z = map.latLngToContainerPoint(b.getSouthEast())
+      const fit = l.isSel ? 'full' : labelFits(l.areaName, Math.abs(z.x - a.x) * 0.7, Math.abs(z.y - a.y) * 0.7)
+      if (fit === 'none') { l.closeTooltip(); continue }
+      l.setTooltipContent(fit === 'full' ? l.areaName : shortName(l.areaName))
+      if (!l.isTooltipOpen()) l.openTooltip()
+    }
+  }
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map) return
+    map.on('zoomend', fitLabels)
+    return () => { map.off('zoomend', fitLabels) }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   // Links from other pages: ?focus=field:<id> or ?draw=field:<id>
   useEffect(() => {
