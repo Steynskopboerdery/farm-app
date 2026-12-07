@@ -1697,6 +1697,7 @@ export type Database = {
           notes: string | null
           quantity: number
           species: string
+          tag: string | null
           updated_at: string
         }
         Insert: {
@@ -1714,6 +1715,7 @@ export type Database = {
           notes?: string | null
           quantity?: number
           species: string
+          tag?: string | null
           updated_at?: string
         }
         Update: {
@@ -1731,6 +1733,7 @@ export type Database = {
           notes?: string | null
           quantity?: number
           species?: string
+          tag?: string | null
           updated_at?: string
         }
         Relationships: [

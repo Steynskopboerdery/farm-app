@@ -9,7 +9,9 @@ import { lsuOf } from '../outlook/OutlookPlanning'
 import { formatNumber } from '../../lib/format'
 import { useI18n } from '../../lib/i18n'
 import { placeColumns, placeKey, usePlaces } from '../../lib/places'
-import { useGroups } from '../../lib/queries'
+import { useBreedingPlans, useGroups, useShearingPlans } from '../../lib/queries'
+import { countdown } from '../livestock/LivestockCalendar'
+import { formatDateShort } from '../../lib/format'
 import { supabase } from '../../lib/supabase'
 
 /**
@@ -22,6 +24,8 @@ export function PlaceAnimals({ placeKind, placeId, hectares, note }: { placeKind
   const farmId = useFarmId()
   const qc = useQueryClient()
   const groups = useGroups()
+  const breeding = useBreedingPlans()
+  const shearing = useShearingPlans()
   const { byKey } = usePlaces()
   const key = `${placeKind}:${placeId}`
   const here = (groups.data ?? []).filter((g) => placeKey(g) === key)
@@ -32,6 +36,16 @@ export function PlaceAnimals({ placeKind, placeId, hectares, note }: { placeKind
   const chosen = elsewhere.find((g) => g.id === pick)
   const total = here.reduce((a, g) => a + g.quantity, 0)
   const lsu = here.reduce((a, g) => a + g.quantity * lsuOf(g.species, g.class), 0)
+
+  const today = todayIso()
+  // The next lambing / calving window and shearing for each group here (plans are made on the group's page).
+  const nextBirth = (groupId: string) => (breeding.data ?? [])
+    .filter((b) => b.group_id === groupId && b.expected_birth_start && (b.expected_birth_end ?? b.expected_birth_start) >= today)
+    .sort((a, b) => a.expected_birth_start!.localeCompare(b.expected_birth_start!))[0]
+  const nextShear = (groupId: string) => (shearing.data ?? []).filter((x) => x.group_id === groupId)
+    .sort((a, b) => a.planned_date.localeCompare(b.planned_date))[0]
+  const when = (start: string, end: string | null) =>
+    `${formatDateShort(start, lang)}${end && end !== start ? ` – ${formatDateShort(end, lang)}` : ''} (${countdown(t, today, start, end)})`
 
   const move = useMutation({
     mutationFn: async () => {
@@ -72,16 +86,33 @@ export function PlaceAnimals({ placeKind, placeId, hectares, note }: { placeKind
       {here.length === 0 ? <p className="muted">{t('noAnimalsHere')}</p> : (
         <>
           <ul className="list">
-            {here.map((g) => (
-              <li key={g.id}>
-                <Link className="row link-row" to={`/livestock/group/${g.id}`}>
-                  <AnimalIcon species={g.species} size={36} />
-                  <div className="grow">{g.name}<span className="small muted"> · {w(g.class)}</span></div>
-                  <strong>{g.quantity}</strong>
-                  <span className="chev">›</span>
-                </Link>
-              </li>
-            ))}
+            {here.map((g) => {
+              const birth = nextBirth(g.id)
+              const shear = nextShear(g.id)
+              const base = `/livestock/group/${g.id}`
+              return (
+                <li key={g.id} className="group-here">
+                  <Link className="row link-row" to={base}>
+                    <AnimalIcon species={g.species} size={36} />
+                    <div className="grow">
+                      {g.name}<span className="small muted"> · {w(g.class)}</span>
+                      {g.tag && <> <span className="tag-chip">🏷️ {g.tag}</span></>}
+                      {g.notes && <span className="block small muted">{g.notes}</span>}
+                    </div>
+                    <strong>{g.quantity}</strong>
+                    <span className="chev">›</span>
+                  </Link>
+                  <div className="group-plans small">
+                    {birth
+                      ? <Link to={`${base}/breeding/${birth.id}`}>🍼 {t(g.species === 'cattle' ? 'grp_nextCalving' : 'grp_nextLambing')}: <strong>{when(birth.expected_birth_start!, birth.expected_birth_end)}</strong></Link>
+                      : can('animal_records') && <Link to={`${base}/breeding`}>{t('grp_planLambing')}</Link>}
+                    {shear
+                      ? <Link to={`${base}/shearing/${shear.id}`}>✂️ {t('grp_nextShearing')}: <strong>{when(shear.planned_date, null)}</strong></Link>
+                      : g.species === 'sheep' ? can('animal_records') && <Link to={`${base}/shearing`}>{t('grp_planShearing')}</Link> : null}
+                  </div>
+                </li>
+              )
+            })}
           </ul>
           <p className="small muted">{t('placeTotals', { n: total, lsu: formatNumber(lsu, 1, lang) })}{hectares ? ` · ${t('placePerHa', { v: formatNumber(lsu / hectares, 2, lang) })}` : ''}</p>
         </>

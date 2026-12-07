@@ -64,13 +64,13 @@ function GroupForm({ group }: { group?: Group }) {
   const startPlace = new URLSearchParams(location.search).get('place') ?? ''
   const [f, setF] = useState({
     name: group?.name ?? '', species: group?.species ?? 'sheep', cls: group?.class ?? 'ewes', breed: group?.breed ?? '',
-    quantity: String(group?.quantity ?? ''), camp: group ? placeKey(group) : startPlace, notes: group?.notes ?? '',
+    quantity: String(group?.quantity ?? ''), camp: group ? placeKey(group) : startPlace, notes: group?.notes ?? '', tag: group?.tag ?? '',
   })
   const save = useMutation({
     mutationFn: async () => {
       const row = {
         name: f.name.trim(), species: f.species, class: f.cls, breed: textOrNull(f.breed),
-        quantity: Math.max(0, Math.round(numOrNull(f.quantity) ?? 0)), ...placeColumns(f.camp), notes: textOrNull(f.notes),
+        quantity: Math.max(0, Math.round(numOrNull(f.quantity) ?? 0)), ...placeColumns(f.camp), notes: textOrNull(f.notes), tag: textOrNull(f.tag),
       }
       if (group) {
         const { error } = await supabase.from('livestock_groups').update(row).eq('id', group.id)
@@ -106,13 +106,14 @@ function GroupForm({ group }: { group?: Group }) {
           <label>{t('quantity')}<input inputMode="numeric" value={f.quantity} onChange={(e) => setF({ ...f, quantity: e.target.value })} /></label>
         </div>
         <label>{t('breed')}<input value={f.breed} onChange={(e) => setF({ ...f, breed: e.target.value })} /></label>
+        <label>{t('grp_tag')}<input maxLength={40} value={f.tag} placeholder={t('grp_tagEg')} onChange={(e) => setF({ ...f, tag: e.target.value })} /></label>
         <label>{t('whereGrazing')}
           <select value={f.camp} onChange={(e) => setF({ ...f, camp: e.target.value })}>
             <option value="">{t('noCamp')}</option>
             <PlaceOptions places={places} />
           </select>
         </label>
-        <label>{t('notes')}<VoiceTextarea rows={2} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} /></label>
+        <label>{t('grp_description')}<VoiceTextarea rows={2} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} /></label>
         <button className="btn primary" disabled={save.isPending}>{save.isPending ? t('saving') : t('save')}</button>
         <ErrorText error={save.error} />
       </form>
@@ -245,7 +246,7 @@ function EventForm({ group, recordId }: { group: Group; recordId?: string }) {
           <label>{t('nextDue')}<input type="date" value={f.nextDue} onChange={(e) => setF({ ...f, nextDue: e.target.value })} /></label>
         )}
         {(type === 'vaccination' || type === 'dosing') && <p className="advice">{t('vetAdvice')}</p>}
-        <label>{t('notes')}<VoiceTextarea rows={2} value={f.notes} disabled={!canEdit} onChange={(e) => setF({ ...f, notes: e.target.value })} /></label>
+        <label>{t('grp_description')}<VoiceTextarea rows={2} value={f.notes} disabled={!canEdit} onChange={(e) => setF({ ...f, notes: e.target.value })} /></label>
         {existing && <p className="tiny muted">{formatDate(existing.date, lang)} · {t('editNoRecount')}</p>}
         {canEdit && <button className="btn primary" disabled={save.isPending || (type === 'moved' && !f.toCamp)}>{save.isPending ? t('saving') : t('save')}</button>}
         <ErrorText error={save.error} />
@@ -332,7 +333,7 @@ function BreedingForm({ group, recordId }: { group: Group; recordId?: string }) 
         {!existing && calc && (
           <label className="check"><input type="checkbox" checked={reminder} onChange={(e) => setReminder(e.target.checked)} /> {t('prepareReminder', { what, date: formatDate(calc.prepareBy, lang) })}</label>
         )}
-        <label>{t('notes')}<VoiceTextarea rows={2} value={f.notes} disabled={!canEdit} onChange={(e) => setF({ ...f, notes: e.target.value })} /></label>
+        <label>{t('grp_description')}<VoiceTextarea rows={2} value={f.notes} disabled={!canEdit} onChange={(e) => setF({ ...f, notes: e.target.value })} /></label>
         {canEdit && <button className="btn primary" disabled={save.isPending}>{save.isPending ? t('saving') : t('save')}</button>}
         <ErrorText error={save.error} />
       </form>
@@ -381,7 +382,7 @@ function ShearingForm({ group, recordId }: { group: Group; recordId?: string }) 
           <label>{t('kgWool')}<input inputMode="decimal" value={f.kg} disabled={!canEdit} onChange={(e) => setF({ ...f, kg: e.target.value })} /></label>
         </div>
         {!f.done && canEdit && <button type="button" className="btn" onClick={() => setF({ ...f, done: todayIso() })}>✓ {t('shorn')} ({t('isToday')})</button>}
-        <label>{t('notes')}<VoiceTextarea rows={2} value={f.notes} disabled={!canEdit} onChange={(e) => setF({ ...f, notes: e.target.value })} /></label>
+        <label>{t('grp_description')}<VoiceTextarea rows={2} value={f.notes} disabled={!canEdit} onChange={(e) => setF({ ...f, notes: e.target.value })} /></label>
         {canEdit && <button className="btn primary" disabled={save.isPending}>{save.isPending ? t('saving') : t('save')}</button>}
         <ErrorText error={save.error} />
       </form>
@@ -440,7 +441,7 @@ function AnimalForm({ group, recordId }: { group: Group; recordId?: string }) {
           </select>
         </label>
         {delta !== 0 && <label className="check"><input type="checkbox" checked={adjust} onChange={(e) => setAdjust(e.target.checked)} /> {t('adjustCount', { from: group.quantity, to: Math.max(0, group.quantity + delta) })}</label>}
-        <label>{t('notes')}<VoiceTextarea rows={2} value={f.notes} disabled={!canEdit} onChange={(e) => setF({ ...f, notes: e.target.value })} /></label>
+        <label>{t('grp_description')}<VoiceTextarea rows={2} value={f.notes} disabled={!canEdit} onChange={(e) => setF({ ...f, notes: e.target.value })} /></label>
         {canEdit && <button className="btn primary" disabled={save.isPending}>{save.isPending ? t('saving') : t('save')}</button>}
         <ErrorText error={save.error} />
       </form>

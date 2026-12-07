@@ -64,7 +64,8 @@ export function GroupPage() {
         <AnimalIcon species={group.species} size={64} />
         <div className="grow">
           <h1>{group.name} {group.is_sample && <span className="badge sample">{t('sample')}</span>}</h1>
-          <p className="muted">{[group.breed, w(group.class), w(group.species)].filter(Boolean).join(' · ')}</p>
+          <p className="muted">{[group.breed, w(group.class), w(group.species)].filter(Boolean).join(' · ')}{group.tag && <> <span className="tag-chip">🏷️ {group.tag}</span></>}</p>
+          {group.notes && <p className="small">{group.notes}</p>}
           <p className="small">{place ? <Link to={`/land/${place.kind}/${place.id}`}>📍 {place.name}</Link> : t('noCamp')}</p>
         </div>
         <div className="group-count big"><strong>{formatNumber(group.quantity, 0, lang)}</strong><span className="tiny muted">{t('head')}</span></div>

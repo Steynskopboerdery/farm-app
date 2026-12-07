@@ -774,3 +774,8 @@ label.job-row { flex-direction: row; gap: 12px; cursor: pointer; align-items: fl
 .voice-hint { font-weight: 600; }
 /* While drawing an area to cut out, taps go to the drawing, not to the fields underneath. */
 .map-page.cutting path.leaflet-interactive { pointer-events: none; }
+/* Flocks on a field or camp: tag, description and the next lambing / shearing under each. */
+.tag-chip { display: inline-block; font-size: .8rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--soft); white-space: nowrap; }
+.group-plans { display: flex; flex-direction: column; gap: 4px; padding: 0 0 10px 48px; }
+.group-plans a { color: inherit; text-decoration: none; }
+.group-plans a:hover { text-decoration: underline; }
