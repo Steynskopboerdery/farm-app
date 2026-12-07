@@ -16,6 +16,12 @@ export const enNav = {
   map_tickOnHome: 'Tick jobs off on Home',
   map_noPlace: 'No field or camp set',
   map_grazing: 'Grazing',
+  home_takePhoto: 'Take a photo',
+  home_completed: 'Completed jobs',
+  home_noneDone: 'Nothing ticked off in the last 60 days.',
+  home_undo: 'Not done yet',
+  home_tick: 'Tick off: {job}',
+  home_doneOn: 'Done {date}',
 }
 
 export const afNav: Record<keyof typeof enNav, string> = {
@@ -34,4 +40,10 @@ export const afNav: Record<keyof typeof enNav, string> = {
   map_tickOnHome: 'Merk take af op Tuis',
   map_noPlace: 'Geen land of kamp gekies',
   map_grazing: 'Weiding',
+  home_takePhoto: "Neem 'n foto",
+  home_completed: 'Klaar take',
+  home_noneDone: 'Niks afgemerk in die laaste 60 dae nie.',
+  home_undo: 'Nog nie klaar nie',
+  home_tick: 'Merk af: {job}',
+  home_doneOn: 'Klaar {date}',
 }

@@ -15,6 +15,7 @@ import { useFarmLocation } from '../../lib/useWeather'
 import type { Boundary } from '../../lib/calc/area'
 import { useCamps, useFarmSettings, useFields, useGroups, useInvites, useMembers, useSeasons, useSpecies } from '../../lib/queries'
 import { supabase, type Tables } from '../../lib/supabase'
+import { HomePhotoSetting } from '../dashboard/HeroPhoto'
 
 export function SettingsPage() {
   const { t } = useI18n()
@@ -44,6 +45,7 @@ export function SettingsPage() {
       {isOwner && (
         <>
           <FarmSection />
+          <HomePhotoSetting />
           <WeatherLocationSection />
           <BusinessSection />
           <OwnCategoriesSection />

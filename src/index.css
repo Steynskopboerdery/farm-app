@@ -758,3 +758,9 @@ p.hero-weather { flex: 0 1 auto; max-width: 48%; text-align: center; font-size: 
   .map-panel-list .pad { padding: 12px; }
   .map-panel-more { display: block; padding: 12px 10px; font-weight: 700; }
 }
+/* Jobs on Home: tick to finish; finished ones fold away under "Completed jobs". */
+label.job-row { flex-direction: row; gap: 12px; cursor: pointer; align-items: flex-start; padding: 10px 0; font-weight: 400; font-size: 1rem; }
+.job-tick { width: 26px; height: 26px; margin: 0; flex: none; accent-color: var(--brand-2); cursor: pointer; }
+.job-row.done .block { text-decoration: line-through; color: var(--muted); }
+.completed-jobs summary { cursor: pointer; font-weight: 750; color: var(--brand-2); padding: 8px 0; min-height: 44px; display: flex; align-items: center; }
+.home-photo-preview { height: 140px; border-radius: var(--radius-sm); background-size: cover; background-position: center 62%; }
