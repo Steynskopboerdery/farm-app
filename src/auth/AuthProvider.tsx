@@ -1,6 +1,7 @@
 import type { Session } from '@supabase/supabase-js'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { supabase } from '../lib/supabase'
+import { clearSavedData } from '../lib/cacheKey'
 
 interface AuthState {
   session: Session | null
@@ -17,7 +18,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       setState({ session, loading: false })
       // Don't leave the last person's farm data on a shared phone.
-      if (event === 'SIGNED_OUT' && 'caches' in window) caches.delete('supabase-api')
+      if (event === 'SIGNED_OUT') {
+        clearSavedData()
+        if ('caches' in window) caches.delete('supabase-api')
+      }
     })
     return () => sub.subscription.unsubscribe()
   }, [])

@@ -139,7 +139,8 @@ export function FarmProvider({ children }: { children: ReactNode }) {
     previewMemberId: previewingWorker ? previewMemberId : null,
     needsChoice: farms.length > 1 && (!chosen || !current),
     selectFarm,
-    loading: !!userId && (invites.isLoading || memberships.isLoading),
+    // With the farm list saved on the phone, open straight away; the checks finish in the background.
+    loading: !!userId && !memberships.data && (invites.isLoading || memberships.isLoading),
     error: memberships.error,
     refresh: () => qc.invalidateQueries({ queryKey: ['membership'] }),
   }

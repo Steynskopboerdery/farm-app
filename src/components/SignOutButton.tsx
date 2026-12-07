@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useI18n } from '../lib/i18n'
 import { discardAll, pendingBeforeSignOut } from '../lib/outbox'
 import { supabase } from '../lib/supabase'
+import { clearSavedData } from '../lib/cacheKey'
 
 /**
  * Log out, so someone else can log in on this phone. Saves still waiting for signal are sent first;
@@ -21,6 +22,7 @@ export function SignOutButton({ className = 'btn' }: { className?: string }) {
       // Local: always works, even without signal. Then nothing of this person's farm stays on the screen.
       await supabase.auth.signOut({ scope: 'local' })
       qc.clear()
+      clearSavedData()
     } finally {
       setBusy(false)
     }

@@ -29,7 +29,7 @@ Nicholas chose A + C: side menu everywhere on a computer (done), and the Map pag
 2. ✅ 7 Dec: Home screen (banner camera receipt, weather/rain, jobs with tick → Completed jobs; banner photo in Settings).
 3. Menu groups. ✅ Done 7 Dec (with the computer side menu).
 4. ✅ 7 Dec: labels show the full name close up, just the number further out, nothing far out (`src/features/map/labels.ts`). Fields are already coloured by their crop (grey/green until crops are entered). Map colours by crop + labels that hide when zoomed out. (7 Dec: no demo crops: plantings have no "sample" flag and every report would need to skip them. Fields with no crop show grey; Nicholas enters real crops later.)
-5. Faster start-up.
+5. ✅ 7 Dec: Faster start-up: last-seen farm data saved on the phone (TanStack persist, `farm.cache` in localStorage, cleared on log out) so screens open at once and update in the background.
 6. Voice notes and templates.
 7. New features: water points, spray & fertiliser log, animal health diary, feed/diesel stock-take.
 
