@@ -59,7 +59,7 @@ p{margin:0 0 12px;max-width:68ch}
 .dot{width:12px;height:12px;border-radius:50%;background:var(--soil);margin-top:6px}
 .wheat{background:var(--wheat);color:#1d1a0e}
 .wheat p{color:#2d2812}
-.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:16px}
+.pillars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:16px}
 .pillars h3{font-size:22px}
 .pillars p{font-size:16px}
 .note{font-size:14px;color:var(--soft);margin-top:18px}
@@ -89,7 +89,7 @@ nav a:hover{text-decoration:underline}
   <div class="top">
    <div>
     <h1>FarmPlans: the whole farm in one app</h1>
-    <p class="lead">Your fields, crops, animals, rain, staff and money in one place, on your phone in the land and on the computer in the office. Record something once and the app carries it through to costs, field profit, budgets and the accountant's export.</p>
+    <p class="lead">Your fields, crops, animals, water, rain, staff and money in one place, on your phone in the land and on the computer in the office. Record something once and the app carries it through to costs, field profit, budgets and the accountant's export.</p>
    </div>
    <div class="facts">
     <div class="fact"><b>English and Afrikaans</b><span>Every screen, and voice notes in both</span></div>
@@ -98,7 +98,7 @@ nav a:hover{text-decoration:underline}
     <div class="fact"><b>Phone and computer</b><span>Installs like an app, no app store</span></div>
    </div>
   </div>
-  <div class="hero" role="img" aria-label="Drawing of farm fields seen from above, with notes from the app pinned on them: a receipt booked to a field, rain, a flock in a camp, a weaker zone seen by satellite, and a groundwater spot.">
+  <div class="hero" role="img" aria-label="Drawing of farm fields seen from above, with notes from the app pinned on them: a receipt booked to a field, rain, a flock in a camp, a weaker zone seen by satellite, a groundwater spot, and a JoJo tank with its pipe to the troughs.">
    <svg id="aerial" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice"></svg>
   </div>
  </div>
@@ -205,6 +205,7 @@ nav a:hover{text-decoration:underline}
    <div><h3>Know what each land earns</h3><p>Costs and harvests sit on the field they belong to, so the weak lands and the strong ones stand out by the end of the season.</p></div>
    <div><h3>Spend less where it does nothing</h3><p>Satellite zones point to where nitrogen helps and where it is wasted, as a starting point to discuss with your agronomist.</p></div>
    <div><h3>Less paperwork</h3><p>Slips read themselves, pay runs fill themselves from the diary, and the accountant gets a clean export.</p></div>
+   <div><h3>Water where it is needed</h3><p>Everyone knows where the pipes run and which valve does what, levels are checked before a tank runs dry, and a new pipe is checked for fall before it is laid.</p></div>
    <div><h3>Nothing forgotten</h3><p>Lambing, shearing, harvest dates and jobs come up on Home before they are due, for everyone who needs to know.</p></div>
   </div>
   <p class="note" style="color:#3a3416">The groundwater spots and crop health zones are guides to discuss with a specialist, not surveys. Satellites cannot see phosphate or potassium; soil tests are still needed for those.</p>
@@ -233,7 +234,7 @@ nav a:hover{text-decoration:underline}
 <script>
 {
 const cards=[
- {t:'Map and fields',i:'M4 6l6-2 4 2 6-2v14l-6 2-4-2-6 2z',l:['Every field and camp drawn on the satellite photo, with its true hectares','Cut out trees, vleis and rocks you cannot use, so hectares count only usable land','Line up an old paper farm map by three points to trace it','Pins for gates, kraals and anything else worth finding again']},
+ {t:'Map and fields',i:'M4 6l6-2 4 2 6-2v14l-6 2-4-2-6 2z',l:['Every field and camp drawn on the satellite photo, with its true hectares','Cut out trees, vleis and rocks you cannot use, so hectares count only usable land','Line up an old paper farm map by three points to trace it','Layers you switch on: rock types, height lines, streams and wet ground','Pins for gates, kraals and anything else worth finding again']},
  {t:'Crops',i:'M12 21V9m0 0c0-3 2-5 5-5 0 3-2 5-5 5zm0 4c0-3-2-5-5-5 0 3 2 5 5 5z',l:['Planting, spraying, fertiliser and harvest records per field and season','Spray records keep wind, temperature and the withholding period','Products taken from the store automatically','Field profit card on every land']},
  {t:'Satellite crop health',i:'M5 19l4-4m3-9l6 6-4 4-6-6zm5-1l3-3m-8 13a6 6 0 0 0 6-6',l:['Free pictures every few days in 10 m squares, no subscription','Shows where a crop is greener or weaker, with cloud skipped','Splits a field into weaker, average and stronger zones','Suggests nitrogen per zone from your planned rate']},
  {t:'Animals and grazing',i:'M6 14c0-4 3-6 6-6s6 2 6 6-3 5-6 5-6-1-6-5zm2-6l-2-3m10 3l2-3',l:['Flocks and herds with a tag mark, description and head count','Lambing or calving windows and shearing plans','Health records: doses, vaccinations and licks','Which camp each flock is in, shown on the map']},
@@ -266,9 +267,11 @@ for(let i=0;i<46;i++){const t=i/45,x=-10+t*1220,y=300-Math.sin(t*6)*30+(r()-.5)*
 out+='<g transform="translate(600,150)"><rect x="-6" y="4" width="70" height="40" fill="#000" opacity=".18"/><rect x="-12" y="-4" width="70" height="40" fill="#e9e4d8"/><path d="M-12 -4h70l-35 -14z" fill="#b9472f"/><rect x="66" y="0" width="34" height="28" fill="#cfd5da"/></g>';
 // sheep in a camp
 for(let i=0;i<14;i++){const x=880+r()*120,y=380+r()*55;out+=`<ellipse cx="${x.toFixed(0)}" cy="${(y+3).toFixed(0)}" rx="7" ry="4" fill="#000" opacity=".18"/><ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="7" ry="5" fill="#f4f1ea"/>`}
+// JoJo tank and pipe to the troughs
+out+='<path d="M560 215C640 250 700 300 740 340S800 410 830 425" fill="none" stroke="#1565c0" stroke-width="5" stroke-dasharray="2 0" opacity=".9"/><rect x="826" y="420" width="30" height="9" rx="3" fill="#5fb6d9" stroke="#3d5f7a" stroke-width="2"/>';
 // weaker zone
 out+='<path d="M360 40C420 30 470 70 450 110S380 130 350 100 330 50 360 40z" fill="#c4472b" opacity=".35"/>';
-const tags=[[250,180,'Receipt: fertiliser, Land 7'],[405,80,'Satellite: weaker zone'],[640,148,'Rain gauge 12 mm'],[960,395,'Ewes in camp 18, lambing March'],[760,250,'Water spot 2'],[1080,120,'Spray: wind 9 km/h']];
+const tags=[[250,180,'Receipt: fertiliser, Land 7'],[405,80,'Satellite: weaker zone'],[640,148,'Rain gauge 12 mm'],[960,395,'Ewes in camp 18, lambing March'],[760,250,'Water spot 2'],[1080,120,'Spray: wind 9 km/h'],[560,215,'JoJo tank 70% full']];
 for(const [x,y,t] of tags){const w=t.length*8.2+28,left=x+w+20>1200;const bx=left?x-w-14:x+14;
  out+=`<circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="#c4472b" stroke-width="4"/><g transform="translate(${bx},${y-19})"><rect width="${w}" height="38" rx="8" fill="#ffffff" stroke="#163f21" stroke-opacity=".25"/><text x="14" y="25" fill="#18231a">${t}</text></g>`}
 s.innerHTML=out;
