@@ -873,3 +873,13 @@ label.count-box { display: flex; flex-direction: row; align-items: center; gap: 
 fieldset.chips { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; border: 0; padding: 0; margin: 0; }
 fieldset.chips legend { width: 100%; margin-bottom: 4px; padding: 0; }
 .chip.on { border-color: var(--green, #1f5a2e); background: #e6f2e1; }
+
+/* satellite field tracing */
+.trace-map { height: 52vh; min-height: 300px; border-radius: 12px; overflow: hidden; }
+.trace-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 50vh; overflow: auto; }
+.trace-list li { padding: 6px 4px; border-radius: 8px; }
+.trace-list li.on { background: rgba(41, 182, 246, 0.12); }
+.trace-list label.check { align-items: flex-start; }
+.pill.sure-high { background: #2ecc40; color: #062; }
+.pill.sure-medium { background: #ffcc00; color: #5a4300; }
+.pill.sure-low { background: #ff6bd6; color: #5a0047; }

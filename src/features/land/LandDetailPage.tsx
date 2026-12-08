@@ -97,6 +97,7 @@ export function LandDetailPage() {
         <div className="btn-row">
           {boundary && <Link className="btn" to={`/map?focus=${kind}:${id}`}>{t('showOnMap')}</Link>}
           {isOwner && <Link className="btn primary" to={`/map?draw=${kind}:${id}`}>{t('drawOnMap')}</Link>}
+          {isOwner && isField && <Link className="btn" to={`/land/trace?field=${id}`}>🛰 {t('tr_btn')}</Link>}
         </div>
       </Section>
 

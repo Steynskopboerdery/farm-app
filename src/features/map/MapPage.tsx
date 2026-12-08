@@ -371,7 +371,8 @@ export function MapPage() {
   }
 
   async function saveBoundary(kind: Kind, id: string, geometry: Boundary | null, hectares?: number) {
-    const patch: { boundary_geojson: never; hectares?: number } = { boundary_geojson: geometry as never }
+    // drawn or moved by hand: tracing the whole farm leaves these alone unless ticked
+    const patch: { boundary_geojson: never; hectares?: number; boundary_source: string } = { boundary_geojson: geometry as never, boundary_source: 'manual' }
     if (hectares != null) patch.hectares = hectares
     const { error } = await supabase.from(table(kind)).update(patch).eq('id', id)
     if (error) throw error

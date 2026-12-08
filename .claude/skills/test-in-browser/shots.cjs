@@ -132,6 +132,20 @@ const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inve
       console.log('saved layers:', global.SAVED.join(', '));
       await page.screenshot({ path: name + '.png' }); continue;
     }
+    if (full === 'trace') {
+      await page.screenshot({ path: name + '_pick.png' });
+      await page.locator('button.btn.primary', { hasText: /Trace|Trek/ }).click();
+      const t0 = Date.now();
+      await page.locator('h2', { hasText: /Results|Uitslae/ }).or(page.locator('.error')).first().waitFor({ timeout: 180000 });
+      console.log('traced in', Math.round((Date.now() - t0) / 1000), 's');
+      console.log((await page.locator('.trace-list').last().innerText()).slice(0, 1500));
+      await page.screenshot({ path: name + '.png' });
+      await page.screenshot({ path: name + '_full.png', fullPage: true });
+      const req = page.waitForRequest((r) => r.url().includes('/rest/v1/fields') && r.method() === 'PATCH', { timeout: 10000 }).catch(() => null);
+      await page.locator('button.btn.primary', { hasText: /Save|Stoor/ }).click();
+      const r = await req; if (r) { const body = JSON.parse(r.postData()); console.log('saved', Object.keys(body).join(','), body.boundary_source, body.boundary_geojson.coordinates[0].length, 'corners'); }
+      await page.waitForTimeout(800); await page.screenshot({ path: name + '_saved.png' }); continue;
+    }
     if (full === 'waterlayer') {
       await page.locator('.map-tools button', { hasText: /Layers|Lae/ }).click(); await page.waitForTimeout(400);
       await page.locator('.layer-row', { hasText: /Water:/ }).locator('input').check(); await page.waitForTimeout(800);

@@ -47,9 +47,9 @@ export async function listPictures(tile: { zone: number; band: string; square: s
   return out
 }
 
-interface Band { data: ArrayLike<number>; width: number; c0: number; r0: number }
+export interface Band { data: ArrayLike<number>; width: number; c0: number; r0: number }
 
-async function readBand(url: string, minE: number, maxE: number, minN: number, maxN: number): Promise<Band & { res: number; ox: number; oy: number }> {
+export async function readBand(url: string, minE: number, maxE: number, minN: number, maxN: number): Promise<Band & { res: number; ox: number; oy: number }> {
   const { fromUrl } = await import('geotiff')
   const tiff = await fromUrl(url, { allowFullFile: false })
   const img = await tiff.getImage()

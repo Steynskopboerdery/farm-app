@@ -64,6 +64,7 @@ export function LandPage() {
       )}
       <ErrorText error={rows.error} />
       {isOwner && <Link className="btn" to="/land/import">📷 {t('importMap')}</Link>}
+      {isOwner && <Link className="btn" to="/land/trace">🛰 {t('tr_btnAll')}</Link>}
       {isOwner && <AddForm kind={tab === 'fields' ? 'field' : 'camp'} />}
     </div>
   )

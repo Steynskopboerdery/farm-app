@@ -40,6 +40,7 @@ import { ChatList, ChatThread } from './features/team/ChatPage'
 
 // Charts are large, so the reports load only when opened.
 const OutlookPage = lazy(() => import('./features/outlook/OutlookPage').then((m) => ({ default: m.OutlookPage })))
+const TracePage = lazy(() => import('./features/land/TracePage').then((m) => ({ default: m.TracePage })))
 const MapAlignPage = lazy(() => import('./features/land/MapAlignPage').then((m) => ({ default: m.MapAlignPage })))
 const BudgetPage = lazy(() => import('./features/budget/BudgetPage').then((m) => ({ default: m.BudgetPage })))
 const RainPage = lazy(() => import('./features/rain/RainPage').then((m) => ({ default: m.RainPage })))
@@ -87,6 +88,7 @@ export default function App() {
           <Route path="map" element={<Suspense fallback={<Loading />}><MapPage /></Suspense>} />
           <Route path="land" element={<LandPage />} />
           <Route path="land/import" element={<MapImportPage />} />
+          <Route path="land/trace" element={<Suspense fallback={<Loading />}><TracePage /></Suspense>} />
           <Route path="land/align" element={<Suspense fallback={<Loading />}><MapAlignPage /></Suspense>} />
           <Route path="land/:kind/:id" element={<LandDetailPage />} />
           <Route path="land/field/:id/record/:type/:recordId?" element={<RecordFormPage />} />
