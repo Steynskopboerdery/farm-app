@@ -82,8 +82,9 @@ const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inve
   // Geology/water layers: heights come through the app's /api/dem (passed on to the real free store here),
   // the rock map is answered as "nothing found". Saved layers are counted.
   global.SAVED = [];
-  await ctx.route(/localhost:4192\/api\/(dem|geology)/, async (route) => {
+  await ctx.route(/localhost:4192\/api\/(dem|geology|read-photo)/, async (route) => {
     const u = new URL(route.request().url());
+    if (u.pathname === '/api/read-photo' && global.PLANT) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ result: { photoOk: true, healthy: false, crop: 'barley', causes: [{ name: 'Net blotch', kind: 'disease', confidence: 70, signs: 'Brown net-like stripes on the leaves', check: 'Look at lower leaves on several plants', action: 'Fungicide for net blotch, ask the agronomist' }, { name: 'Nitrogen shortage', kind: 'deficiency', confidence: 25, signs: 'Pale older leaves', check: 'Compare with greener patches', action: 'Nitrogen top-dress' }], note: '' } }) });
     if (u.pathname === '/api/geology') return route.fulfill({ status: 200, contentType: 'application/json', body: '{"type":"FeatureCollection","features":[]}' });
     const n = u.pathname.match(/(Copernicus_DSM_COG_10_\w+_DEM)\.tif$/)[1];
     const h = route.request().headers().range ? { Range: route.request().headers().range } : {};
@@ -161,6 +162,15 @@ const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inve
       const vals = await sel.evaluateAll((els) => els.map((e) => e.options[e.selectedIndex] && e.options[e.selectedIndex].text));
       console.log('pipe form selects:', vals.join(' | '));
       await page.screenshot({ path: name + '.png' }); continue;
+    }
+    if (full === 'plantcheck') {
+      global.PLANT = true;
+      await page.locator('input[type=file]').setInputFiles(__dirname + '/sample-receipt.png'); await page.waitForTimeout(800);
+      await page.locator('select').nth(1).selectOption('barley');
+      await page.locator('button', { hasText: /What could it be/ }).click();
+      await page.locator('.cause-card').first().waitFor({ timeout: 10000 });
+      await page.locator('.cause-card').nth(1).click();
+      await page.screenshot({ path: name + '.png', fullPage: true }); continue;
     }
     if (full === 'water') {
       await page.waitForTimeout(1500);

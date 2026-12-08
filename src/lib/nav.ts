@@ -13,6 +13,7 @@ export const NAV_GROUPS: NavGroup[] = [
     { to: '/', label: 'navHome', emoji: '🏠' },
     { to: '/map', label: 'navMap', emoji: '🗺️', area: 'map' },
     { to: '/water', label: 'area_water', emoji: '💧', area: 'water' },
+    { to: '/plant-check/history', label: 'pc_menu', emoji: '🔍', area: 'fields' },
     { to: '/land', label: 'nav_fields', emoji: '🌾', area: 'fields' },
     { to: '/rain', label: 'rainTitle', emoji: '🌧️', area: 'rain' },
     { to: '/weather', label: 'weather', emoji: '⛅', area: 'weather' },

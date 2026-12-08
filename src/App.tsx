@@ -30,6 +30,8 @@ import { StockTakePage } from './features/inventory/StockTakePage'
 import { TotalsPage } from './features/inventory/TotalsPage'
 import { VehiclePage, VehiclesPage } from './features/vehicles/VehiclesPage'
 import { PinsPage } from './features/map/PinsPage'
+import { PlantCheckPage } from './features/plants/PlantCheckPage'
+import { PlantChecksPage } from './features/plants/PlantChecks'
 import { WaterPage } from './features/water/WaterPage'
 import { ExportPage } from './features/export/ExportPage'
 import { TeamPage } from './features/team/TeamPage'
@@ -101,6 +103,8 @@ export default function App() {
           <Route path="vehicles/:id" element={<VehiclePage />} />
           <Route path="pins" element={<PinsPage />} />
           <Route path="water" element={<WaterPage />} />
+          <Route path="plant-check" element={<PlantCheckPage />} />
+          <Route path="plant-check/history" element={<PlantChecksPage />} />
           <Route path="export" element={<ExportPage />} />
           <Route path="team" element={<TeamPage />} />
           <Route path="team/staff/:id" element={<StaffPage />} />

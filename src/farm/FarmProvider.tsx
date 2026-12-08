@@ -12,7 +12,7 @@ export const AREAS: Area[] = ['fields', 'animals', 'map', 'weather', 'outlook', 
 /** Which area a page belongs to, by the start of its address. */
 export const AREA_OF_PATH: [string, Area][] = [
   ['/land', 'fields'], ['/livestock', 'animals'], ['/map', 'map'], ['/weather', 'weather'], ['/outlook', 'outlook'], ['/rain', 'rain'],
-  ['/inventory', 'inventory'], ['/vehicles', 'vehicles'], ['/pins', 'pins'], ['/grazing', 'grazing'], ['/team', 'team'], ['/chat', 'chat'], ['/water', 'water'],
+  ['/inventory', 'inventory'], ['/vehicles', 'vehicles'], ['/pins', 'pins'], ['/grazing', 'grazing'], ['/team', 'team'], ['/chat', 'chat'], ['/water', 'water'], ['/plant-check', 'fields'],
 ]
 /** Stored in the member's permissions as see_<area>: false when hidden (everything is shown unless switched off). */
 export const seesIn = (permissions: Record<string, boolean | undefined>, area: Area) => permissions[`see_${area}`] !== false

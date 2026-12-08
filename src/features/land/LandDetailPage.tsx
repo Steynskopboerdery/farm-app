@@ -11,6 +11,7 @@ import { useAuditLog, useCamps, useFields, useGroups, useMembers } from '../../l
 import { PlaceAnimals } from './PlaceAnimals'
 import { CropHealthCard } from '../crops/CropHealthCard'
 import { SoilCard } from '../crops/SoilCard'
+import { PlantChecksCard } from '../plants/PlantChecks'
 import { PASTURES } from '../../lib/places'
 import { supabase, type Tables } from '../../lib/supabase'
 import { VoiceTextarea } from '../../components/VoiceTextarea'
@@ -86,6 +87,8 @@ export function LandDetailPage() {
       {!isField && <PlaceAnimals placeKind="camp" placeId={id!} hectares={record.hectares} />}
 
       <CropHealthCard key={id} boundary={boundary} />
+
+      {isField && <PlantChecksCard key={`pc-${id}`} fieldId={id!} />}
 
       {isField && <SoilCard key={`soil-${id}`} fieldId={id!} />}
 

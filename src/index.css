@@ -860,3 +860,16 @@ label.count-box { display: flex; flex-direction: row; align-items: center; gap: 
 .soil-values.result { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 0; padding: 0; background: none; box-shadow: none; }
 /* While drawing a pipe, taps on a water point or pipe go to the drawing (and snap onto it) instead of opening it. */
 .water-map-wrap.drawing .water-pin, .water-map-wrap.drawing path.leaflet-interactive:not(.leaflet-pm-draggable) { pointer-events: none; }
+/* Plant checks */
+.photo-pick { display: flex; justify-content: center; cursor: pointer; }
+.photo-row { display: flex; gap: 8px; overflow-x: auto; }
+.photo-row img { width: 96px; height: 96px; object-fit: cover; border-radius: 10px; }
+.cause-card { display: grid; gap: 4px; text-align: left; width: 100%; padding: 12px; border-radius: 12px; border: 2px solid var(--line, #dfe6db); background: #fff; font: inherit; cursor: pointer; }
+.cause-card.on { border-color: var(--green, #1f5a2e); background: #f1f8ee; }
+.cause-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.pc-row { align-items: flex-start; }
+.pc-thumb { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; flex: none; }
+.pc-thumb.empty { display: grid; place-items: center; background: var(--soft); font-size: 22px; }
+fieldset.chips { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; border: 0; padding: 0; margin: 0; }
+fieldset.chips legend { width: 100%; margin-bottom: 4px; padding: 0; }
+.chip.on { border-color: var(--green, #1f5a2e); background: #e6f2e1; }

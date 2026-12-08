@@ -68,3 +68,18 @@ export async function photoDataUrl(file: File): Promise<string> {
   const blob = await shrink(file)
   return `data:image/jpeg;base64,${await toBase64(blob)}`
 }
+
+/** Asks the app's Worker what is wrong with a plant in a photo (any farm member, daily limit per farm). */
+export async function readPlantPhoto(farmId: string, blob: Blob, info: { crop: string; stage: string; month: string; lang: 'en' | 'af' }): Promise<import('./aiPlant').PlantReading> {
+  const { data: { session } } = await supabase.auth.getSession()
+  if (!session) throw new Error('Please sign in')
+  logUsage(farmId, 'plant-check', 'scan')
+  const res = await fetch('/api/read-photo', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
+    body: JSON.stringify({ ...info, mode: 'disease', farmId, image: await toBase64(blob), mediaType: 'image/jpeg' }),
+  })
+  const body = await res.json().catch(() => null) as { result?: import('./aiPlant').PlantReading; error?: string } | null
+  if (!res.ok || !body?.result) throw Object.assign(new Error(body?.error ?? `Reader error ${res.status}`), { status: res.status })
+  return body.result
+}
