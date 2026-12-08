@@ -3807,6 +3807,47 @@ export type Database = {
         }
         Relationships: []
       }
+      weather_log: {
+        Row: {
+          created_at: string
+          farm_id: string
+          gust_kmh: number | null
+          hour: string
+          humidity: number | null
+          temp_c: number | null
+          wind_dir: number | null
+          wind_kmh: number | null
+        }
+        Insert: {
+          created_at?: string
+          farm_id: string
+          gust_kmh?: number | null
+          hour: string
+          humidity?: number | null
+          temp_c?: number | null
+          wind_dir?: number | null
+          wind_kmh?: number | null
+        }
+        Update: {
+          created_at?: string
+          farm_id?: string
+          gust_kmh?: number | null
+          hour?: string
+          humidity?: number | null
+          temp_c?: number | null
+          wind_dir?: number | null
+          wind_kmh?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "weather_log_farm_id_fkey"
+            columns: ["farm_id"]
+            isOneToOne: false
+            referencedRelation: "farms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       work_diary: {
         Row: {
           created_at: string

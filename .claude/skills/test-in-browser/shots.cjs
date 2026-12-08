@@ -50,7 +50,7 @@ const field_operations = [op('o1', F0, 'spray', 'Roundup', 40, 'L', '2026-06-01'
 const record_templates = [{ ...base, id: 't1', kind: 'spray', name: 'Canola voor-plant', data: { product: 'Roundup', rate: '2', rateUnit: 'L/ha' } }];
 const soil_tests = [{ ...base, id: 'st1', field_id: F0, date: '2026-02-10', lab: 'Bemlab', depth_cm: 15, ph_kcl: 4.6, ph_water: null, p_mg_kg: 18, k_mg_kg: 70, ca_mg_kg: null, mg_mg_kg: null, na_mg_kg: null, s_mg_kg: null, zn_mg_kg: null, cu_mg_kg: null, b_mg_kg: null, organic_c_pct: 1.1, clay_pct: 15, acid_sat_pct: 4, resistance_ohm: null, notes: null }];
 const plantings = [{ ...base, id: 'pl1', field_id: F0, season_id: 's26', crop: 'barley', planting_date: '2026-04-20' }, { ...base, id: 'pl0', field_id: F0, season_id: 's25', crop: 'lucerne', planting_date: '2021-04-20' }];
-const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inventory_movements, field_operations, record_templates, water_points, water_checks, water_pipes, breeding_plans, shearing_plans, app_feedback: process.env.ADMIN === '1' ? FB : [], fields: fx.fields, farms: [FARM], livestock_groups: groups, tasks };
+const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inventory_movements, field_operations, record_templates, water_points, water_checks, water_pipes, breeding_plans, shearing_plans, app_feedback: process.env.ADMIN === '1' ? FB : [], weather_log: [{ hour: new Date(Date.now() - 86400000).toISOString().slice(0, 10) + 'T06:00:00+00:00', wind_kmh: 11, gust_kmh: 19, wind_dir: 160, temp_c: 18.4, humidity: 71 }], fields: fx.fields, farms: [FARM], livestock_groups: groups, tasks };
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: +(process.env.VW||390), height: +(process.env.VH||844) }, deviceScaleFactor: +(process.env.DSF||2) });
@@ -111,6 +111,20 @@ const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inve
         await page.waitForTimeout(800); await page.screenshot({ path: name + '_' + k + '.png' });
       }
       continue;
+    }
+    if (full === 'spraylog') {
+      // a spray yesterday at 08:00: filled in from the saved weather; then a date with nothing saved
+      const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      const vals = async () => page.evaluate(() => [...document.querySelectorAll('fieldset input, fieldset select')].map((e) => e.value).join(' / '));
+      await page.locator('input[type=date]').first().fill(y);
+      await page.locator('input[type=time]').fill('08:00'); await page.waitForTimeout(1500);
+      console.log('yesterday 08:00:', await vals());
+      console.log('note:', await page.locator('fieldset p.tiny').allInnerTexts());
+      await page.locator('fieldset').last().scrollIntoViewIfNeeded(); await page.screenshot({ path: name + '.png' });
+      await page.locator('input[type=date]').first().fill('2025-03-01'); await page.waitForTimeout(1500);
+      console.log('2025-03-01:', await vals());
+      console.log('note:', await page.locator('fieldset p.tiny').allInnerTexts());
+      await page.screenshot({ path: name + '_old.png' }); continue;
     }
     if (full === 'home') {
       await page.locator('.completed-jobs summary').click(); await page.waitForTimeout(400);

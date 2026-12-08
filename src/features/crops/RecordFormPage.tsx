@@ -16,7 +16,7 @@ import { useFields, useSeasons } from '../../lib/queries'
 import { useInventory } from '../../lib/inventory'
 import { stockOnHand } from '../../lib/calc/reports'
 import { supabase } from '../../lib/supabase'
-import { useWeather } from '../../lib/useWeather'
+import { useLoggedWeather, useWeather } from '../../lib/useWeather'
 import { compass, conditionsAt, sprayWarnings } from '../../lib/weather'
 import { VoiceTextarea } from '../../components/VoiceTextarea'
 import { DateInput } from '../../components/DateInput'
@@ -127,19 +127,29 @@ function RecordForm({ type, field, seasonId: initialSeason, existing }: {
 
   const unit = UNIT_FOR_RATE[f.rateUnit] ?? 'kg'
 
-  // Spraying conditions: taken from the forecast for the spraying hour (works for today), or typed in.
+  // Spraying conditions: from the forecast for the spraying hour (today onwards), or from the hourly
+  // weather the server saves for the farm (earlier times, since the log started), or typed in.
   const weather = useWeather()
   const sprayMoment = type === 'spray' && f.date && f.sprayTime ? new Date(`${f.date}T${f.sprayTime}:00+02:00`) : null
   const forecastHour = sprayMoment && weather.data ? conditionsAt(weather.data.hours, sprayMoment) : null
+  const logged = useLoggedWeather(farmId, type === 'spray' ? sprayMoment : null)
+  const autoHour = forecastHour
+    ? { windKmh: forecastHour.windKmh, gustKmh: forecastHour.gustKmh, windDir: forecastHour.windDir as number | null, temp: forecastHour.temp as number | null, humidity: forecastHour.humidity, source: 'forecast' }
+    : logged.data ? { ...logged.data, source: 'logged' } : null
+  const str = (n: number | null | undefined) => (n == null ? '' : String(n))
   const fillWeather = () => {
-    if (!forecastHour) return
+    if (!autoHour) return
     setF((old) => ({
-      ...old, wind: String(forecastHour.windKmh), gust: forecastHour.gustKmh != null ? String(forecastHour.gustKmh) : '',
-      dir: String(forecastHour.windDir), temp: String(forecastHour.temp), hum: forecastHour.humidity != null ? String(forecastHour.humidity) : '', wsource: 'forecast',
+      ...old, wind: str(autoHour.windKmh), gust: str(autoHour.gustKmh), dir: str(autoHour.windDir), temp: str(autoHour.temp), hum: str(autoHour.humidity), wsource: autoHour.source,
     }))
   }
-  const autoFill = !existing && type === 'spray' && !!forecastHour && !f.wind && !f.wsource
+  // Fill in by itself on a new spray, and again when the date or time is changed (unless typed in by hand).
+  const autoFill = !existing && type === 'spray' && !!autoHour && f.wsource !== 'manual' &&
+    (f.wsource !== autoHour.source || f.wind !== str(autoHour.windKmh) || f.temp !== str(autoHour.temp))
   useEffect(() => { if (autoFill) fillWeather() })  // eslint-disable-line react-hooks/exhaustive-deps
+  // Date or time moved to when there is no weather to use: clear the numbers that were filled in by themselves.
+  const autoClear = !existing && type === 'spray' && !autoHour && !logged.isFetching && (f.wsource === 'forecast' || f.wsource === 'logged')
+  useEffect(() => { if (autoClear) setF((old) => ({ ...old, wind: '', gust: '', dir: '', temp: '', hum: '', wsource: '' })) }, [autoClear])
   const setManual = (k: string, val: string) => setF((old) => ({ ...old, [k]: val, wsource: 'manual' }))
   const warnings = type === 'spray' ? sprayWarnings({ windKmh: numOrNull(f.wind), gustKmh: numOrNull(f.gust), temp: numOrNull(f.temp), humidity: numOrNull(f.hum) }) : []
   const backTo = `/land/field/${onField}?season=${season.startsWith('new:') ? '' : season}`
@@ -381,9 +391,10 @@ function RecordForm({ type, field, seasonId: initialSeason, existing }: {
                     <label>{t('tempC')}<input inputMode="decimal" value={f.temp} onChange={(e) => setManual('temp', e.target.value)} /></label>
                   </div>
                   <label>{t('humidityPct')}<input inputMode="numeric" value={f.hum} onChange={(e) => setManual('hum', e.target.value)} /></label>
-                  {forecastHour && f.wsource !== 'forecast' && <button type="button" className="btn small" onClick={fillWeather}>⛅ {t('fillFromWeather')}</button>}
+                  {autoHour && f.wsource !== autoHour.source && <button type="button" className="btn small" onClick={fillWeather}>⛅ {t('fillFromWeather')}</button>}
                   {f.wsource === 'forecast' && <p className="tiny muted">{t('weatherFromForecast')}</p>}
-                  {!forecastHour && !f.wind && <p className="tiny muted">{t('weatherTypeIn')}</p>}
+                  {f.wsource === 'logged' && <p className="tiny muted">{t('weatherFromLog')}</p>}
+                  {!autoHour && !logged.isLoading && f.wsource !== 'manual' && <p className="tiny muted">{t('weatherTypeIn')}</p>}
                   {warnings.length > 0 && (
                     <div className="warning"><strong>⚠ {t('sprayNotIdeal')}</strong>{warnings.map((w2) => <p key={w2}>{t(`sw_${w2}` as DictKey)}</p>)}</div>
                   )}

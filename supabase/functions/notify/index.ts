@@ -5,6 +5,7 @@
 //   mode "task"           : a task was given to someone                    (called by the database)
 //   mode "daily"          : the morning summary at 07:30, plus planting-rain, flowering frost/heat,
 //                          price-target and cheap-fertiliser alerts           (called by pg_cron)
+//   mode "weather_log"   : saves this hour's weather per farm, for sprays entered later (called by pg_cron, hourly)
 //   mode "test"           : a test notification to the logged-in person's own phones
 // Database calls carry the shared secret from Vault; "test" needs the person's login.
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts'
@@ -366,6 +367,43 @@ async function daily() {
   return sent
 }
 
+/** Saves the weather for the last, this and the next two hours for each farm (MET Norway), so a spray entered later can use it. */
+async function weatherLog() {
+  const { data: farms } = await admin.from('farms').select('id, map_center_lat, map_center_lng').is('deleted_at', null)
+  let saved = 0
+  for (const farm of farms ?? []) {
+    let lat = farm.map_center_lat as number | null, lon = farm.map_center_lng as number | null
+    if (lat == null || lon == null) {
+      // No saved map centre: the middle of the field outlines, or skip the farm.
+      const { data: fields } = await admin.from('fields').select('boundary').eq('farm_id', farm.id).is('deleted_at', null).not('boundary', 'is', null).limit(50)
+      const pts = (fields ?? []).flatMap((f) => { const b = f.boundary as { type: string; coordinates: number[][][] | number[][][][] }; return (b.type === 'Polygon' ? [b.coordinates as number[][][]] : b.coordinates as number[][][][]).flatMap((p) => p[0]) })
+      if (!pts.length) continue
+      lon = pts.reduce((a, p) => a + p[0], 0) / pts.length
+      lat = pts.reduce((a, p) => a + p[1], 0) / pts.length
+    }
+    const res = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}`, {
+      headers: { 'User-Agent': 'FarmPlans/1.0 github.com/Steynskopboerdery/farm-app', Accept: 'application/json' },
+    }).catch(() => null)
+    if (!res?.ok) { console.error('weather_log', farm.id, res?.status); continue }
+    const body = await res.json() as { properties: { timeseries: { time: string; data: { instant: { details: Record<string, number | undefined> } } }[] } }
+    const from = Date.now() - 90 * 60_000, to = Date.now() + 150 * 60_000
+    const kmh = (v?: number) => (v == null ? null : Math.round(v * 3.6))
+    const rows = body.properties.timeseries.filter((e) => { const t = Date.parse(e.time); return t >= from && t <= to }).map((e) => {
+      const d = e.data.instant.details
+      return {
+        farm_id: farm.id, hour: e.time, temp_c: d.air_temperature == null ? null : Math.round(d.air_temperature * 10) / 10,
+        wind_kmh: kmh(d.wind_speed), gust_kmh: kmh(d.wind_speed_of_gust), wind_dir: d.wind_from_direction == null ? null : Math.round(d.wind_from_direction),
+        humidity: d.relative_humidity == null ? null : Math.round(d.relative_humidity),
+      }
+    })
+    if (!rows.length) continue
+    const { error } = await admin.from('weather_log').upsert(rows, { onConflict: 'farm_id,hour' })
+    if (error) console.error('weather_log', error.message)
+    else saved += rows.length
+  }
+  return saved
+}
+
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -392,6 +430,7 @@ Deno.serve(async (req) => {
     else if (body.mode === 'leave_answer') sent = await onLeave(body.id, true)
     else if (body.mode === 'task') sent = await onTask(body.id)
     else if (body.mode === 'daily') sent = await daily()
+    else if (body.mode === 'weather_log') sent = await weatherLog()
     else return json({ error: 'Unknown mode' }, 400)
     return json({ sent })
   } catch (e) {
