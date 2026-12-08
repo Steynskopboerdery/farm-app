@@ -284,7 +284,7 @@ function SpeciesSection() {
 
 function TeamSection() {
   const { t } = useI18n()
-  const { setPreviewWorker } = useFarm()
+  const { setPreviewWorker, farm } = useFarm()
   const navigate = useNavigate()
   const farmId = useFarmId()
   const { session } = useAuth()
@@ -380,6 +380,8 @@ function TeamSection() {
         {(invites.data ?? []).map((i) => (
           <li key={i.id} className="row">
             <div className="grow">{i.email}<div className="small muted">{t('invited')} · {i.role === 'owner' ? t('owner') : t('worker')}</div></div>
+            <a className="btn small" target="_blank" rel="noopener" aria-label={t('inv_whatsapp')}
+              href={`https://wa.me/?text=${encodeURIComponent(t('inv_message').replace('{farm}', farm?.name ?? '').replace('{email}', i.email).replace('{url}', location.origin))}`}>💬 {t('inv_whatsappShort')}</a>
             <button className="btn small" onClick={() => cancelInvite.mutate(i.id)}>✕</button>
           </li>
         ))}

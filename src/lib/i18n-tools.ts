@@ -129,6 +129,9 @@ export const enTools = {
   pc_historyTitle: '🔍 Plant checks on the farm',
   pc_unknown: 'Not known yet',
   pc_aiGuess: 'photo reader: {n}% sure',
+  inv_whatsapp: 'Tell them on WhatsApp',
+  inv_whatsappShort: 'WhatsApp',
+  inv_message: 'You are invited to {farm} on FarmPlans, the farm app. Open {url} on your phone, type this email: {email} and tap "Email me a login link". Open the link in the email and the farm is there. Then add the app to your home screen.',
   priv_text: 'To make the app better we count which screens are opened (only the screen name, never what you type or see). Your farm records are only seen by people on your farm.',
 }
 
@@ -261,5 +264,8 @@ export const afTools: Record<keyof typeof enTools, string> = {
   pc_historyTitle: '🔍 Plantkontroles op die plaas',
   pc_unknown: 'Nog nie bekend nie',
   pc_aiGuess: 'fotoleser: {n}% seker',
+  inv_whatsapp: 'Stuur vir hulle op WhatsApp',
+  inv_whatsappShort: 'WhatsApp',
+  inv_message: "Jy is genooi na {farm} op FarmPlans, die plaas-app. Maak {url} op jou foon oop, tik hierdie e-pos in: {email} en tik die knoppie om 'n aantekenskakel te e-pos. Maak die skakel in die e-pos oop en die plaas is daar. Voeg dan die app by jou tuisskerm.",
   priv_text: 'Om die app beter te maak tel ons watter skerms oopgemaak word (net die skermnaam, nooit wat jy intik of sien nie). Jou plaasrekords word net deur mense op jou plaas gesien.',
 }
