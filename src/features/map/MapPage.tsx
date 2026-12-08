@@ -24,6 +24,7 @@ import { labelFits, shortName } from './labels'
 import { thinRing, type Pt } from './thinDots'
 import { addHole } from './holes'
 import { buildLayer, LEGEND, loadShownLayers, saveShownLayers, useMapLayers } from './mapLayers'
+import { makeFarmLayers, type Progress } from '../../lib/terrain/makeLayers'
 
 type Kind = 'field' | 'camp'
 interface Area { kind: Kind; id: string; name: string; hectares: number | null; boundary: Boundary | null; isSample: boolean; crop: string | null; grazing?: boolean }
@@ -69,6 +70,8 @@ export function MapPage() {
   const [shownLayers, setShownLayers] = useState<string[]>(() => loadShownLayers(farmId))
   const [layersOpen, setLayersOpen] = useState(false)
   const extraRef = useRef(new Map<string, L.Layer>())
+  const [geoBusy, setGeoBusy] = useState<Progress | null>(null)
+  const [geoMsg, setGeoMsg] = useState<string | null>(null)
 
   const [mode, setMode] = useState<Mode>('view')
   const modeRef = useRef<Mode>('view')
@@ -158,6 +161,22 @@ export function MapPage() {
       extraRef.current.set(row.key, layer)
     }
   }, [mapLayers.data, shownLayers, lang])
+
+  async function makeGeoLayers() {
+    const drawn = areas.filter((a) => a.boundary && !a.isSample).map((a) => ({ name: a.name, hectares: a.hectares, boundary: a.boundary as never }))
+    if (!drawn.length) { setGeoMsg(t('gl_noFields')); return }
+    setGeoMsg(null)
+    try {
+      const study = await makeFarmLayers(farmId, drawn, setGeoBusy)
+      await qc.invalidateQueries({ queryKey: ['map_layers', farmId] })
+      setGeoMsg(study.geology ? t('gl_done') : `${t('gl_done')} ${t('gl_noRocks')}`)
+    } catch (e) {
+      const m = e instanceof Error ? e.message : String(e)
+      setGeoMsg(m === 'no-fields' ? t('gl_noFields') : m === 'too-big' ? t('gl_tooBig') : t('gl_failed').replace('{msg}', m))
+    } finally {
+      setGeoBusy(null)
+    }
+  }
 
   function toggleLayer(key: string) {
     const on = !shownLayers.includes(key)
@@ -505,7 +524,7 @@ export function MapPage() {
       <div className="map-tools">
         <button className="btn map-btn" onClick={locate}>◎ {t('mapLocate')}</button>
         <button className="btn map-btn" onClick={fitAll}>⤢ {t('mapFitAll')}</button>
-        {(mapLayers.data ?? []).length > 0 && (
+        {((mapLayers.data ?? []).length > 0 || isOwner) && (
           <button className={`btn map-btn ${shownLayers.length ? 'on' : ''}`} onClick={() => { setLayersOpen(!layersOpen); setSelected(null); setPinId(null) }}>
             🗺 {t('mapLayers')}{shownLayers.length ? ` (${shownLayers.length})` : ''}
           </button>
@@ -527,6 +546,15 @@ export function MapPage() {
             </label>
           ))}
           {mapLayers.data?.[0]?.source && <p className="tiny muted">{t('mapLayersSource')}: {mapLayers.data[0].source}</p>}
+          {isOwner && (
+            <div className="geo-make">
+              {!(mapLayers.data ?? []).length && <p className="tiny">{t('gl_intro')}</p>}
+              <button className={`btn ${(mapLayers.data ?? []).length ? 'small' : 'primary'}`} disabled={!!geoBusy} onClick={() => void makeGeoLayers()}>
+                💧 {geoBusy ? t(`gl_${geoBusy}`) : (mapLayers.data ?? []).length ? t('gl_redo') : t('gl_make')}
+              </button>
+              {geoMsg && <p className="tiny">{geoMsg}</p>}
+            </div>
+          )}
         </div>
       )}
 

@@ -73,13 +73,17 @@ export function buildLayer(row: MapLayerRow, af: boolean): L.Layer {
           icon: L.divIcon({ className: 'geo-target', html: `<span>${esc(p(f).rank)}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] }),
           zIndexOffset: 500,
         }),
-        onEachFeature: (f, l) => l.bindPopup(`<strong>${esc(p(f).rank)}. ${esc(p(f).title)}</strong><p>${esc(p(f).why)}</p>`, { maxWidth: 280 }),
+        onEachFeature: (f, l) => {
+          const q = p(f)
+          const title = af && q.title_af ? q.title_af : q.title, why = af && q.why_af ? q.why_af : q.why
+          l.bindPopup(`<strong>${esc(q.rank)}. ${esc(title)}</strong><p>${esc(why)}</p>`, { maxWidth: 280 })
+        },
       })
     case 'geology':
       return L.geoJSON(data, { pane: 'geo',
         style: (f) => {
           const q = p(f)
-          if (q.kind === 'unit') return { color: unitColour(String(q.unit)), weight: 0, fillColor: unitColour(String(q.unit)), fillOpacity: 0.28 }
+          if (q.kind === 'unit') { const col = UNIT_COLOURS[String(q.unit)] ?? (typeof q.colour === 'string' && /^#[0-9a-f]{3,8}$/i.test(q.colour) ? q.colour : unitColour(String(q.unit))); return { color: col, weight: 1, opacity: 0.5, fillColor: col, fillOpacity: 0.28 } }
           if (q.kind === 'fold_axis') return { color: '#d50000', weight: 3, dashArray: '12 6 2 6' }
           return { color: '#e65100', weight: 3, dashArray: '8 6' }
         },
@@ -88,7 +92,7 @@ export function buildLayer(row: MapLayerRow, af: boolean): L.Layer {
           const label = q.kind === 'unit' ? String(q.unit)
             : q.kind === 'fold_axis' ? (af ? 'Plooias (afgelei, antiklien)' : 'Fold axis (inferred, anticline)')
               : (af ? 'Grens tussen Ceres en Bidouw' : 'Ceres / Bidouw boundary')
-          const info = q.kind === 'unit' ? UNIT_INFO[String(q.unit)]?.[af ? 1 : 0] : q.kind === 'fold_axis'
+          const info = q.kind === 'unit' ? UNIT_INFO[String(q.unit)]?.[af ? 1 : 0] ?? ([q.lith, q.descrip].filter(Boolean).join('. ') || undefined) : q.kind === 'fold_axis'
             ? (af ? 'Die lae buig hier op (antiklien). Rots langs ’n plooias is dikwels meer gebreek.' : 'The rock layers arch up here (anticline). Rock along a fold axis is often more broken.')
             : (af ? 'Akkuraat tot ongeveer 0,5–1 km.' : 'Accurate to roughly 0.5–1 km.')
           l.bindPopup(`<strong>${esc(label)}</strong>${info ? `<p>${esc(info)}</p>` : ''}`, { maxWidth: 280 })

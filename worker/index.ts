@@ -1,6 +1,9 @@
 // The app's Cloudflare Worker. Serves the built app (dist/) and one extra address:
 //   POST /api/read-photo  reads a receipt photo with Cloudflare Workers AI (free daily allowance, no API key).
 // Only farm owners may use it, and each farm has a daily limit (Supabase function use_ai_scan counts and checks both).
+//   GET /api/dem/<tile>.tif  passes free Copernicus 30 m height tiles through (the store does not allow browsers itself).
+//   GET /api/geology?lat&lng&scale  rock units at a point from Macrostrat (national geology maps).
+// Both only reach those two public sources, for the farm geology and water layers.
 import { cleanReceipt, DAILY_AI_LIMIT, extractJson, RECEIPT_MODELS, receiptPrompt, type AiCategory } from '../src/lib/aiReceipt'
 
 interface Env {
@@ -58,12 +61,37 @@ async function readPhoto(req: Request, env: Env): Promise<Response> {
   return json({ error: 'The photo could not be read', detail: problems }, 502)
 }
 
+const DEM_FILE = /^\/api\/dem\/(Copernicus_DSM_COG_10_[NS]\d{2}_00_[EW]\d{3}_00_DEM)\.tif$/
+
+async function dem(req: Request, name: string): Promise<Response> {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return json({ error: 'Use GET' }, 405)
+  const headers: Record<string, string> = {}
+  const range = req.headers.get('Range')
+  if (range) headers.Range = range
+  const r = await fetch(`https://copernicus-dem-30m.s3.amazonaws.com/${name}/${name}.tif`, { method: req.method, headers, cf: { cacheTtl: 604800, cacheEverything: true } } as RequestInit)
+  const out = new Headers({ 'Cache-Control': 'public, max-age=604800', 'Accept-Ranges': 'bytes' })
+  for (const k of ['Content-Type', 'Content-Length', 'Content-Range', 'ETag', 'Last-Modified']) { const v = r.headers.get(k); if (v) out.set(k, v) }
+  return new Response(r.body, { status: r.status, headers: out })
+}
+
+async function geology(url: URL): Promise<Response> {
+  const lat = Number(url.searchParams.get('lat')), lng = Number(url.searchParams.get('lng'))
+  const scale = url.searchParams.get('scale') ?? 'small'
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180 || !['tiny', 'small', 'medium', 'large'].includes(scale)) return json({ error: 'Bad point' }, 400)
+  const r = await fetch(`https://macrostrat.org/api/v2/geologic_units/map?lat=${lat}&lng=${lng}&scale=${scale}&format=geojson_bare`, { headers: { Accept: 'application/json' } })
+  if (!r.ok) return json({ error: `Geology map not available (${r.status})` }, 502)
+  return new Response(r.body, { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=86400' } })
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url)
     if (url.pathname === '/api/read-photo') {
       try { return await readPhoto(req, env) } catch (e) { return json({ error: String(e) }, 500) }
     }
+    const demName = url.pathname.match(DEM_FILE)?.[1]
+    if (demName) { try { return await dem(req, demName) } catch (e) { return json({ error: String(e) }, 502) } }
+    if (url.pathname === '/api/geology') { try { return await geology(url) } catch (e) { return json({ error: String(e) }, 502) } }
     if (url.pathname.startsWith('/api/')) return json({ error: 'Not found' }, 404)
     return env.ASSETS.fetch(req)
   },

@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const fx = require('./fixtures.json');
 const FARM = fx.farm, UID = 'd439c69e-91a6-4922-8964-bdf5a4bc1fa3';
-const user = { id: UID, aud: 'authenticated', role: 'authenticated', email: 'owner@example.com', user_metadata: process.env.TOUR === 'new' ? { full_name: 'Nicholas' } : process.env.TOUR === 'old' ? { tour_seen: true, full_name: 'Nicholas' } : { tour_seen: true, tour_version: 2, full_name: 'Nicholas' }, app_metadata: {}, created_at: '2026-10-01T00:00:00Z' };
+const user = { id: UID, aud: 'authenticated', role: 'authenticated', email: 'owner@example.com', user_metadata: process.env.TOUR === 'new' ? { full_name: 'Nicholas' } : process.env.TOUR === 'old' ? { tour_seen: true, full_name: 'Nicholas' } : { tour_seen: true, tour_version: 99, full_name: 'Nicholas' }, app_metadata: {}, created_at: '2026-10-01T00:00:00Z' };
 const session = { access_token: 'x', refresh_token: 'y', token_type: 'bearer', expires_in: 360000, expires_at: Math.floor(Date.now()/1000) + 360000, user };
 const groups = [
  ['Dohne Merino ooie','sheep','Dohne Merino','ewes',500],['Dohne Merino ramme','sheep','Dohne Merino','rams',12],
@@ -47,6 +47,19 @@ const T = { breeding_plans, shearing_plans, app_feedback: process.env.ADMIN === 
     if (p.startsWith('/storage/')) return route.fulfill({ status: 404, body: '' });
     return json({});
   });
+  // Geology/water layers: heights come through the app's /api/dem (passed on to the real free store here),
+  // the rock map is answered as "nothing found". Saved layers are counted.
+  global.SAVED = [];
+  await ctx.route(/localhost:4192\/api\/(dem|geology)/, async (route) => {
+    const u = new URL(route.request().url());
+    if (u.pathname === '/api/geology') return route.fulfill({ status: 200, contentType: 'application/json', body: '{"type":"FeatureCollection","features":[]}' });
+    const n = u.pathname.match(/(Copernicus_DSM_COG_10_\w+_DEM)\.tif$/)[1];
+    const h = route.request().headers().range ? { Range: route.request().headers().range } : {};
+    const r = await fetch(`https://copernicus-dem-30m.s3.amazonaws.com/${n}/${n}.tif`, { headers: h });
+    const hd = {}; for (const k of ['content-type', 'content-range']) if (r.headers.get(k)) hd[k] = r.headers.get(k);
+    return route.fulfill({ status: r.status, headers: hd, body: Buffer.from(await r.arrayBuffer()) });
+  });
+  ctx.on('request', (req) => { if (req.url().includes('/rest/v1/map_layers') && req.method() === 'POST') global.SAVED.push(JSON.parse(req.postData() || '{}').key); });
   const page = await ctx.newPage();
   const shots = process.argv.slice(2);
   for (const s of shots) {
@@ -76,6 +89,15 @@ const T = { breeding_plans, shearing_plans, app_feedback: process.env.ADMIN === 
       await page.getByText('Weeg lammers vir die mark').first().waitFor({ timeout: 20000 });
       console.log('jobs visible after', Date.now() - t0, 'ms on very slow signal');
       await page.screenshot({ path: name + '.png' }); global.SLOW = false; continue;
+    }
+    if (full === 'geo') {
+      await page.locator('.map-tools button', { hasText: /Layers|Lae/ }).click(); await page.waitForTimeout(500);
+      await page.screenshot({ path: name + '_before.png' });
+      await page.locator('.geo-make button').click();
+      await page.locator('.geo-make p', { hasText: /Done|Klaar|Could not|Kon nie|Draw|Teken/ }).waitFor({ timeout: 60000 });
+      console.log('message:', await page.locator('.geo-make').innerText());
+      console.log('saved layers:', global.SAVED.join(', '));
+      await page.screenshot({ path: name + '.png' }); continue;
     }
     if (full === 'dots') {
       await page.locator('.map-panel-list button', { hasText: 'Land 7 ' }).first().click(); await page.waitForTimeout(1500);
