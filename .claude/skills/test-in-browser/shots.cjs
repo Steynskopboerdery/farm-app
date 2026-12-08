@@ -1,0 +1,162 @@
+const { chromium } = require('playwright');
+const fx = require('./fixtures.json');
+const FARM = fx.farm, UID = 'd439c69e-91a6-4922-8964-bdf5a4bc1fa3';
+const user = { id: UID, aud: 'authenticated', role: 'authenticated', email: 'owner@example.com', user_metadata: process.env.TOUR === 'new' ? { full_name: 'Nicholas' } : process.env.TOUR === 'old' ? { tour_seen: true, full_name: 'Nicholas' } : { tour_seen: true, tour_version: 2, full_name: 'Nicholas' }, app_metadata: {}, created_at: '2026-10-01T00:00:00Z' };
+const session = { access_token: 'x', refresh_token: 'y', token_type: 'bearer', expires_in: 360000, expires_at: Math.floor(Date.now()/1000) + 360000, user };
+const groups = [
+ ['Dohne Merino ooie','sheep','Dohne Merino','ewes',500],['Dohne Merino ramme','sheep','Dohne Merino','rams',12],
+ ['Lammers 2026','sheep','Dohne Merino','lambs',625],['Angus koeie','cattle','Angus','cows',50],['Angus bulle','cattle','Angus','bulls',2]
+].map(([name,species,breed,cls,quantity],i)=>({id:'g'+i,farm_id:FARM.id,name,species,breed,class:cls,quantity,camp_id:null,field_id:null,notes:null,is_sample:false,created_at:'2026-10-30T09:30:44Z',updated_at:'2026-10-30T09:30:44Z',deleted_at:null}));
+const tasks = [
+ ['Weeg lammers vir die mark','2026-12-01','general','g2'],['Somerstoppel: kontroleer water & suipings','2027-01-11','general','g0'],
+ ['Berei ooie en ramme voor vir paring','2027-02-01','general','g1'],['Spuit ooie & ramme met Multimin','2027-02-01','vaccination','g0'],
+].map(([title,due_date,type,group_id],i)=>({id:'t'+i,farm_id:FARM.id,type,title,due_date,status:'open',field_id:null,camp_id:null,group_id,assigned_to:null,notes:null,done_at:null,is_sample:false,created_at:'2026-10-30T09:30:44Z',updated_at:'2026-10-30T09:30:44Z',deleted_at:null,pin_id:null}));
+const FB = [
+ {id:'f1',user_id:'w1',created_at:'2026-12-07T08:10:00Z',name:'Wessel Steyn',phone:'082 555 1234',email:'wessel@example.com',role:'owner',rating:4,hardest:'map',comment:'Die kaart se name lê oor mekaar. Andersins baie goed.',farm:{name:'Spitskop'}},
+ {id:'f2',user_id:'w2',created_at:'2026-12-06T15:40:00Z',name:'Hermi',phone:null,email:'hermi@example.com',role:'owner',rating:5,hardest:'nothing',comment:null,farm:{name:'Môreson'}},
+ {id:'f3',user_id:'w1',created_at:'2026-11-30T07:02:00Z',name:'Wessel Steyn',phone:'082 555 1234',email:'wessel@example.com',role:'owner',rating:3,hardest:'slow',comment:'Stadig om oop te maak in die lande.',farm:{name:'Spitskop'}}];
+groups[0].field_id = '003696e8-863a-4941-a880-c61e33274d08'; groups[0].tag = 'Rooi oorplaatjie'; groups[0].notes = 'Ou ooie, 4-6 jaar. Skeer voor lam.';
+const breeding_plans = [{ id: 'b1', farm_id: FARM.id, group_id: 'g0', joining_start_date: '2026-11-01', joining_end_date: '2026-12-15', expected_birth_start: '2027-03-31', expected_birth_end: '2027-05-14', group: { name: 'Dohne Merino ooie', species: 'sheep' }, deleted_at: null }];
+const shearing_plans = [{ id: 's1', farm_id: FARM.id, group_id: 'g0', planned_date: '2027-02-15', done_date: null, group: { name: 'Dohne Merino ooie' }, deleted_at: null }];
+const T = { breeding_plans, shearing_plans, app_feedback: process.env.ADMIN === '1' ? FB : [], fields: fx.fields, farms: [FARM], livestock_groups: groups, tasks };
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: +(process.env.VW||390), height: +(process.env.VH||844) }, deviceScaleFactor: +(process.env.DSF||2) });
+  await ctx.addInitScript(([s, fid]) => {
+    localStorage.setItem('sb-eozzivvksyhuhwidoobj-auth-token', JSON.stringify(s));
+    localStorage.setItem('farm.selected', fid); localStorage.setItem('farm.opens.'+s.user.id, '0'); if (location.search.includes('af')) localStorage.setItem('farm.lang','af'); sessionStorage.setItem('farm.chosen', fid);
+  }, [session, FARM.id]);
+  await ctx.route(/supabase\.co/, async (route) => {
+    const req = route.request(), url = new URL(req.url()), p = url.pathname;
+    if (global.SLOW && p.startsWith('/rest/')) await new Promise(r => setTimeout(r, 25000));
+    const json = (body, status = 200, headers = {}) => route.fulfill({ status, contentType: 'application/json', headers: { 'content-range': '0-0/0', ...headers }, body: JSON.stringify(body) });
+    if (p.startsWith('/auth/v1/user')) return json(user);
+    if (p.startsWith('/auth/')) return json(session);
+    if (p.endsWith('/rpc/is_app_admin')) return json(process.env.ADMIN === '1');
+    if (p.startsWith('/rest/v1/rpc/')) return json(p.endsWith('accept_invites') ? 0 : []);
+    if (p.startsWith('/rest/v1/')) {
+      const table = p.split('/')[3];
+      if (req.method() !== 'GET' && req.method() !== 'HEAD') return json([]);
+      let rows = T[table] || [];
+      if (table === 'farm_members') rows = (url.searchParams.get('select')||'').includes('farm') ? [{ role: 'owner', permissions: {}, farm: FARM, created_at: FARM.created_at }] : [];
+      const idEq = url.searchParams.get('id'); if (idEq && idEq.startsWith('eq.')) rows = rows.filter(r => r.id === idEq.slice(3));
+      const one = (req.headers()['accept'] || '').includes('vnd.pgrst.object');
+      if (one) return rows.length ? json(rows[0]) : json({ code: 'PGRST116', message: 'none' }, 406);
+      return json(rows, 200, { 'content-range': `0-${Math.max(rows.length-1,0)}/${rows.length}` });
+    }
+    if (p.startsWith('/storage/')) return route.fulfill({ status: 404, body: '' });
+    return json({});
+  });
+  const page = await ctx.newPage();
+  const shots = process.argv.slice(2);
+  for (const s of shots) {
+    const [path, name, full] = s.split('|');
+    await page.goto('http://localhost:4192' + path); await page.waitForTimeout(+(process.env.WAIT||3500));
+    if (full === 'zoom') {
+      await page.screenshot({ path: name + '_fit.png' });
+      for (const [k, n] of [['out1', 1], ['out2', 1], ['in', 4]]) {
+        for (let i = 0; i < n; i++) { await page.locator(k === 'in' ? '.leaflet-control-zoom-in' : '.leaflet-control-zoom-out').click(); await page.waitForTimeout(700); }
+        await page.waitForTimeout(800); await page.screenshot({ path: name + '_' + k + '.png' });
+      }
+      continue;
+    }
+    if (full === 'home') {
+      await page.locator('.completed-jobs summary').click(); await page.waitForTimeout(400);
+      await page.screenshot({ path: name + '.png', fullPage: true });
+      await page.locator('.photo-btn').click(); await page.waitForTimeout(400);
+      await page.screenshot({ path: name + '_rc.png' }); continue;
+    }
+    if (full === 'slow') {
+      await page.waitForTimeout(2500);           // first visit: data saved on the phone
+      global.SLOW = true;                        // now every database request takes 25 seconds
+      const t0 = Date.now(); await page.reload();
+      console.log('saved:', await page.evaluate(() => { const c = JSON.parse(localStorage.getItem('farm.cache') || '{}'); return JSON.stringify((c.clientState?.queries || []).map(q => [q.queryKey, q.state.status])) }));
+      await page.waitForTimeout(4000);
+      console.log('after 4s:', (await page.locator('body').innerText()).slice(0, 200).replace(/\n/g, ' / '));
+      await page.getByText('Weeg lammers vir die mark').first().waitFor({ timeout: 20000 });
+      console.log('jobs visible after', Date.now() - t0, 'ms on very slow signal');
+      await page.screenshot({ path: name + '.png' }); global.SLOW = false; continue;
+    }
+    if (full === 'dots') {
+      await page.locator('.map-panel-list button', { hasText: 'Land 7 ' }).first().click(); await page.waitForTimeout(1500);
+      await page.getByRole('button', { name: /Edit outline|Wysig/ }).click(); await page.waitForTimeout(800);
+      const n = () => page.locator('.marker-icon:not(.marker-icon-middle)').count();
+      console.log('dots at start', await n()); await page.screenshot({ path: name + '_1.png' });
+      await page.getByRole('button', { name: /Fewer dots/ }).click(); await page.waitForTimeout(600);
+      console.log('after fewer', await n());
+      await page.getByRole('button', { name: /Fewer dots/ }).click(); await page.waitForTimeout(600);
+      console.log('after fewer x2', await n()); await page.screenshot({ path: name + '_2.png' });
+      await page.getByRole('button', { name: /Remove dots/ }).click(); await page.waitForTimeout(600);
+      await page.locator('.marker-icon:not(.marker-icon-middle)').first().click(); await page.waitForTimeout(600);
+      console.log('after tap', await n()); await page.screenshot({ path: name + '_3.png' }); continue;
+    }
+    if (full === 'cut') {
+      await page.locator('.map-panel-list button', { hasText: 'Land 7 ' }).first().click(); await page.waitForTimeout(1500);
+      await page.getByRole('button', { name: /Edit outline/ }).click(); await page.waitForTimeout(800);
+      await page.getByRole('button', { name: /Cut out an area/ }).click(); await page.waitForTimeout(500);
+      for (const [x, y] of [[760, 420], [880, 420], [900, 520], [770, 530]]) { await page.mouse.click(x, y); await page.waitForTimeout(250); }
+      await page.screenshot({ path: name + '_1.png' });
+      await page.getByRole('button', { name: /Cut out$/ }).click(); await page.waitForTimeout(800);
+      await page.screenshot({ path: name + '_2.png' });
+      const req = page.waitForRequest(r => r.method() === 'PATCH');
+      await page.getByRole('button', { name: /^Save$/ }).click();
+      const r = await req; const body = JSON.parse(r.postData()); console.log(r.url().split('?')[0].split('/').pop(), 'saved ha', body.hectares ?? body.area_ha, 'rings', JSON.stringify(Object.keys(body)), body.boundary_geojson.type, body.boundary_geojson.coordinates.length);
+      await page.waitForTimeout(1200); await page.screenshot({ path: name + '_3.png' }); continue;
+    }
+    if (full === 'animals') {
+      const sec = page.locator('section, .card', { hasText: 'Animals here' }).last();
+      await sec.scrollIntoViewIfNeeded(); await sec.screenshot({ path: name + '.png' }); continue;
+    }
+    if (full === 'date') {
+      const box = page.locator('.date-box').first(); await box.scrollIntoViewIfNeeded();
+      console.log('shown before:', await box.innerText());
+      await page.locator('.date-native').first().fill('2027-03-31'); await page.waitForTimeout(300);
+      console.log('shown after:', await box.innerText());
+      await page.locator('label', { has: box }).first().screenshot({ path: name + '.png' }); continue;
+    }
+    if (full === 'df') {
+      const sec = page.locator('section, .card', { hasText: 'Date format' }).last(); await sec.scrollIntoViewIfNeeded();
+      await sec.getByRole('button', { name: /Mar/ }).click(); await page.waitForTimeout(300);
+      await sec.screenshot({ path: name + '.png' }); console.log('saved choice', await page.evaluate(() => localStorage.getItem('farm.dateFormat'))); continue;
+    }
+    if (full === 'receipt') {
+      let hit = null;
+      await page.route('**/api/read-photo', async (route) => { hit = JSON.parse(route.request().postData()); await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ model: 'test', result: { supplier: 'Nexus Agri', date: '2026-12-01', total_amount: 1150, vat_amount: 150, payment_method: 'account', kind: 'expense', description: 'Roundup', items: [{ description: 'Roundup PowerMax 20L', quantity: 1, unit: 'each', amount: 1150, category: null, confidence: 'medium' }], confidence: 'medium' } }) }); });
+      await page.locator('input[type=file]').first().setInputFiles(require('path').join(__dirname, 'sample-receipt.png')); await page.waitForTimeout(3000);
+      console.log('sent to Cloudflare reader:', !!hit, hit && hit.mode, hit && hit.categories && hit.categories.length, 'categories');
+      await page.screenshot({ path: name + '.png', fullPage: true }); continue;
+    }
+    if (full === 'tour') {
+      for (let i = 0; i < 14; i++) {
+        const sheet = page.locator('.tour-sheet'); if (!(await sheet.count())) break;
+        console.log(i + 1, (await sheet.locator('h2').innerText()), '|', (await sheet.locator('.tour-new').count()) ? 'WHATS NEW' : '');
+        if (i === 0) await page.screenshot({ path: name + '.png' });
+        const next = sheet.getByRole('button', { name: /Next/ }); if (!(await next.count())) break; await next.click(); await page.waitForTimeout(200);
+      }
+      continue;
+    }
+    if (full === 'pick') {
+      await page.locator('.map-panel-list button', { hasText: 'Land 7 ' }).first().click(); await page.waitForTimeout(1500);
+      await page.screenshot({ path: name + '.png' }); continue;
+    }
+    if (full === 'survey') {
+      await page.screenshot({ path: name + '_1.png' });
+      await page.getByRole('radio').nth(3).click(); await page.waitForTimeout(400);
+      await page.screenshot({ path: name + '_2.png' });
+      await page.locator('.fb-options .chip').nth(1).click(); await page.waitForTimeout(400);
+      await page.locator('.fb-sheet textarea').fill('Die kaart is te besig');
+      await page.locator('.fb-sheet input').first().fill('Wessel Steyn');
+      await page.locator('.fb-sheet input[type=tel]').fill('082 555 1234');
+      await page.screenshot({ path: name + '_3.png' });
+      const req = page.waitForRequest(r => r.url().includes('app_feedback') && r.method() === 'POST');
+      await page.getByText(/Send|Stuur/).click();
+      console.log('POST body:', (await req).postData());
+      await page.waitForTimeout(500);
+      await page.screenshot({ path: name + '_4.png' });
+    } else await page.screenshot({ path: name + '.png', fullPage: full === 'full' });
+    console.log(name, (await page.locator('body').innerText()).slice(0, 150).replace(/\n/g, ' / '));
+  }
+  await b.close();
+})();
+
+// SLOW2
