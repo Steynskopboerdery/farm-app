@@ -990,8 +990,99 @@ export type Database = {
           },
         ]
       }
+      farm_assets: {
+        Row: {
+          id: string
+          farm_id: string
+          name: string
+          kind: string
+          vehicle_id: string | null
+          bought_on: string
+          cost: number
+          method: string
+          years: number | null
+          sold_on: string | null
+          sold_for: number | null
+          notes: string | null
+          created_at: string
+          updated_at: string
+          created_by: string | null
+          deleted_at: string | null
+        }
+        Insert: {
+          id?: string
+          farm_id: string
+          name: string
+          kind?: string
+          vehicle_id?: string | null
+          bought_on: string
+          cost: number
+          method?: string
+          years?: number | null
+          sold_on?: string | null
+          sold_for?: number | null
+          notes?: string | null
+          created_at?: string
+          updated_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+        }
+        Update: {
+          id?: string
+          farm_id?: string
+          name?: string
+          kind?: string
+          vehicle_id?: string | null
+          bought_on?: string
+          cost?: number
+          method?: string
+          years?: number | null
+          sold_on?: string | null
+          sold_for?: number | null
+          notes?: string | null
+          created_at?: string
+          updated_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+        }
+        Relationships: []
+      }
+      tax_livestock: {
+        Row: {
+          farm_id: string
+          as_at: string
+          species: string
+          class: string
+          quantity: number
+          value_each: number
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          farm_id: string
+          as_at: string
+          species: string
+          class: string
+          quantity?: number
+          value_each?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          farm_id?: string
+          as_at?: string
+          species?: string
+          class?: string
+          quantity?: number
+          value_each?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       farm_settings: {
         Row: {
+          pays_sdl: boolean
           payment_bank: string | null
           payment_layout: Json | null
           address: string | null
@@ -1019,6 +1110,7 @@ export type Database = {
           vat_registered: boolean
         }
         Insert: {
+          pays_sdl?: boolean
           payment_bank?: string | null
           payment_layout?: Json | null
           address?: string | null
@@ -1046,6 +1138,7 @@ export type Database = {
           vat_registered?: boolean
         }
         Update: {
+          pays_sdl?: boolean
           payment_bank?: string | null
           payment_layout?: Json | null
           address?: string | null

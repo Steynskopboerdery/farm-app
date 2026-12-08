@@ -128,6 +128,7 @@ export function ExportPage() {
       <Link to="/menu" className="back">‹ {t('menu')}</Link>
       <h1>📤 {t('exp_title')}</h1>
       <p className="muted">{t('exp_intro')}</p>
+      <p className="small"><Link to="/tax">🧮 {t('tax_exportLink')} ›</Link></p>
       <section className="card stack">
         <h2>{t('exp_period')}</h2>
         <div className="chips">

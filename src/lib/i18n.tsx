@@ -6,6 +6,7 @@ import { afOutlook, enOutlook } from './i18n-outlook'
 import { afBudget, enBudget } from './i18n-budget'
 import { afReceipt, enReceipt } from './i18n-receipt'
 import { afPay, enPay } from './i18n-pay'
+import { afTax, enTax } from './i18n-tax'
 import { afFeedback, enFeedback } from './i18n-feedback'
 import { afNav, enNav } from './i18n-nav'
 import { afCropHealth, enCropHealth } from './i18n-crophealth'
@@ -762,6 +763,7 @@ const en = {
   ...enFarm,
   ...enReceipt,
   ...enPay,
+  ...enTax,
   ...enFeedback,
   ...enNav,
   ...enCropHealth,
@@ -1513,6 +1515,7 @@ const af: Record<DictKey, string> = {
   ...afFarm,
   ...afReceipt,
   ...afPay,
+  ...afTax,
   ...afFeedback,
   ...afNav,
   ...afCropHealth,

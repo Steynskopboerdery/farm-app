@@ -29,6 +29,7 @@ export const NAV_GROUPS: NavGroup[] = [
     { to: '/bank', label: 'bank_title', emoji: '🏦', ownerOnly: true },
     { to: '/budget', label: 'bud_title', emoji: '📒', ownerOnly: true },
     { to: '/reports', label: 'menuReports', emoji: '📊', ownerOnly: true },
+    { to: '/tax', label: 'tax_title', emoji: '🧮', ownerOnly: true },
     { to: '/export', label: 'exp_title', emoji: '📤', ownerOnly: true },
   ] },
   { title: 'nav_g_people', items: [

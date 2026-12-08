@@ -34,6 +34,7 @@ import { PlantCheckPage } from './features/plants/PlantCheckPage'
 import { PlantChecksPage } from './features/plants/PlantChecks'
 import { WaterPage } from './features/water/WaterPage'
 import { ExportPage } from './features/export/ExportPage'
+import { TaxPage } from './features/tax/TaxPage'
 import { TeamPage } from './features/team/TeamPage'
 import { StaffPage } from './features/team/StaffPage'
 import { ChatList, ChatThread } from './features/team/ChatPage'
@@ -108,6 +109,7 @@ export default function App() {
           <Route path="plant-check" element={<PlantCheckPage />} />
           <Route path="plant-check/history" element={<PlantChecksPage />} />
           <Route path="export" element={<ExportPage />} />
+          <Route path="tax" element={<TaxPage />} />
           <Route path="team" element={<TeamPage />} />
           <Route path="team/staff/:id" element={<StaffPage />} />
           <Route path="chat" element={<ChatList />} />
