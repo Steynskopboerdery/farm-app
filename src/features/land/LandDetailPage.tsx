@@ -9,6 +9,7 @@ import { useI18n, type DictKey } from '../../lib/i18n'
 import { FieldSeasonPanel } from '../crops/FieldSeasonPanel'
 import { useAuditLog, useCamps, useFields, useGroups, useMembers } from '../../lib/queries'
 import { PlaceAnimals } from './PlaceAnimals'
+import { CropHealthCard } from '../crops/CropHealthCard'
 import { PASTURES } from '../../lib/places'
 import { supabase, type Tables } from '../../lib/supabase'
 import { VoiceTextarea } from '../../components/VoiceTextarea'
@@ -82,6 +83,8 @@ export function LandDetailPage() {
       {fieldRec && <FieldUse field={fieldRec} />}
 
       {!isField && <PlaceAnimals placeKind="camp" placeId={id!} hectares={record.hectares} />}
+
+      <CropHealthCard key={id} boundary={boundary} />
 
       <Section title={t('outline')}>
         <p>{boundary ? t('outlineDrawn', { ha: formatHa(hectaresFromBoundary(boundary), lang) }) : t('outlineMissing')}</p>

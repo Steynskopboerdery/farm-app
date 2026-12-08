@@ -5,7 +5,7 @@ import { useI18n, type DictKey } from '../lib/i18n'
 import { supabase } from '../lib/supabase'
 
 /** Raise this when slides are added: people who saw an older tour then see only the new slides ("What's new"). */
-const TOUR_VERSION = 2
+const TOUR_VERSION = 3
 
 const SLIDES: { emoji: string; title: DictKey; text: DictKey; ownerOnly?: boolean; since?: number }[] = [
   { emoji: '👋', title: 'tour1Title', text: 'tour1Text' },
@@ -14,6 +14,7 @@ const SLIDES: { emoji: string; title: DictKey; text: DictKey; ownerOnly?: boolea
   { emoji: '🎤', title: 'tour_voiceTitle', text: 'tour_voiceText', since: 2 },
   { emoji: '🗺️', title: 'tour3Title', text: 'tour3Text' },
   { emoji: '✂️', title: 'tour_mapEditTitle', text: 'tour_mapEditText', since: 2, ownerOnly: true },
+  { emoji: '🛰️', title: 'tour_satTitle', text: 'tour_satText', since: 3 },
   { emoji: '🌧️', title: 'tour4Title', text: 'tour4Text' },
   { emoji: '💬', title: 'tour5Title', text: 'tour5Text' },
   { emoji: '📒', title: 'tour6Title', text: 'tour6Text', ownerOnly: true },

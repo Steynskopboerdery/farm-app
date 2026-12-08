@@ -135,6 +135,25 @@ const T = { breeding_plans, shearing_plans, app_feedback: process.env.ADMIN === 
       }
       continue;
     }
+    if (full === 'crophealth') {
+      // Real satellite pictures (sentinel-cogs on AWS, reachable from the build machine); Supabase stays mocked.
+      const card = page.locator('section, .card', { hasText: 'Crop health' }).last();
+      await card.scrollIntoViewIfNeeded(); await card.getByRole('button', { name: /Check from satellite/ }).click();
+      await card.locator('canvas').waitFor({ timeout: 60000 }); await page.waitForTimeout(500);
+      await card.screenshot({ path: name + '_1.png' });
+      await card.locator('select').last().waitFor({ timeout: 60000 }).catch(() => {});
+      const want = process.env.DATE || 'Sep';
+      const opt = await card.locator('select').last().locator('option').evaluateAll((os, w) => (os.find((o) => o.textContent.includes(w) || o.value.includes(w)) || {}).value, want);
+      if (opt) {
+        await card.locator('select').last().selectOption(opt); await page.waitForTimeout(1500);
+        await card.locator('canvas').waitFor({ timeout: 60000 });
+        await page.waitForFunction(() => !document.body.innerText.includes('Fetching the newest'), null, { timeout: 60000 });
+        await card.getByRole('button', { name: 'Zones' }).click().catch(() => {});
+        const base = card.locator('input[placeholder="150"]'); if (await base.count()) await base.fill('150');
+        await page.waitForTimeout(400); await card.screenshot({ path: name + '_2.png' });
+      }
+      console.log((await card.innerText()).replace(/\n+/g, ' / ').slice(0, 900)); continue;
+    }
     if (full === 'pick') {
       await page.locator('.map-panel-list button', { hasText: 'Land 7 ' }).first().click(); await page.waitForTimeout(1500);
       await page.screenshot({ path: name + '.png' }); continue;

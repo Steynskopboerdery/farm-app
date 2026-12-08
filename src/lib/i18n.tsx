@@ -8,6 +8,7 @@ import { afReceipt, enReceipt } from './i18n-receipt'
 import { afPay, enPay } from './i18n-pay'
 import { afFeedback, enFeedback } from './i18n-feedback'
 import { afNav, enNav } from './i18n-nav'
+import { afCropHealth, enCropHealth } from './i18n-crophealth'
 
 export type Lang = 'en' | 'af'
 
@@ -760,6 +761,7 @@ const en = {
   ...enPay,
   ...enFeedback,
   ...enNav,
+  ...enCropHealth,
   ...enTeam,
   ...enOutlook,
   ...enBudget,
@@ -1507,6 +1509,7 @@ const af: Record<DictKey, string> = {
   ...afPay,
   ...afFeedback,
   ...afNav,
+  ...afCropHealth,
   ...afTeam,
   ...afOutlook,
   ...afBudget,

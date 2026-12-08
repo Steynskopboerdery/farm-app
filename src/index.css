@@ -788,3 +788,10 @@ label.job-row { flex-direction: row; gap: 12px; cursor: pointer; align-items: fl
 .date-box:focus-within { outline: 3px solid rgba(181, 229, 80, .7); border-color: var(--brand-2); background: #fff; }
 .segmented.df-switch button { white-space: nowrap; font-size: .92rem; padding-left: 6px; padding-right: 6px; }
 .tour-new { font-weight: 700; color: var(--brand-2); margin: 0 0 4px; }
+/* Crop health card: the field drawn from the satellite picture. */
+.ch-canvas { width: 100%; max-height: 420px; object-fit: contain; image-rendering: pixelated; background: #f2f4ef; border-radius: var(--radius-sm); }
+.ch-legend { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.ch-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 6px; vertical-align: -2px; }
+.ch-table { width: 100%; border-collapse: collapse; }
+.ch-table th, .ch-table td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.ch-table td:not(:first-child), .ch-table th:not(:first-child) { text-align: right; }
