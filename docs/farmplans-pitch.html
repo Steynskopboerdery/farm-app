@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FarmPlans app overview</title>
-<meta name="claude:search" content="A one-page brochure for FarmPlans, a phone and computer app for running a farm. It explains what the app does, from field maps, crops and livestock to receipts, payroll and satellite crop health, and how a single entry flows through to costs, field profit and reports. Green and wheat-yellow farm colours with a drawing of fields seen from above.">
+<meta name="claude:search" content="A one-page brochure for FarmPlans, a phone and computer app for running a farm. It explains what the app does, from field maps, crops and livestock to receipts, payroll and satellite crop health, the farm's water network, and how a single entry flows through to costs, field profit and reports. Green and wheat-yellow farm colours with a drawing of fields seen from above.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -63,16 +63,26 @@ p{margin:0 0 12px;max-width:68ch}
 .pillars h3{font-size:22px}
 .pillars p{font-size:16px}
 .note{font-size:14px;color:var(--soft);margin-top:18px}
+.wlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+.wlist li{padding:10px 0;border-bottom:1px solid var(--rule)}
+.wlist b{font:700 19px/1.2 "Barlow Condensed",sans-serif;color:var(--green)}
+.verdicts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.verdicts div{border-radius:10px;padding:12px 14px;font-size:15.5px;background:var(--bg);border:1px solid var(--rule)}
+.verdicts b{display:block;font:700 19px/1.2 "Barlow Condensed",sans-serif}
+.soon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.soon div{border:1px dashed var(--soft);border-radius:12px;padding:14px 16px;font-size:16px}
+.soon b{display:block;font:700 20px/1.2 "Barlow Condensed",sans-serif;color:var(--green);margin-bottom:4px}
+.tag{display:inline-block;font:600 12px Barlow,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:var(--wheat);color:#1d1a0e;border-radius:99px;padding:2px 10px;margin-bottom:10px}
 nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);font-weight:600;font-size:15px;white-space:nowrap}
 nav a{color:var(--green);text-decoration:none;flex:none}
 nav a:hover{text-decoration:underline}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
-@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}.step:not(:last-child)::after{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.also{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.top,.links,.grid,.pillars{grid-template-columns:minmax(0,1fr)}.hero text{font-size:22px}}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}.step:not(:last-child)::after{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pillars,.soon,.verdicts{grid-template-columns:repeat(2,minmax(0,1fr))}.also{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top,.links,.grid,.pillars,.wlist,.soon,.verdicts{grid-template-columns:minmax(0,1fr)}.hero text{font-size:22px}}
 </style>
 </head>
 <body>
-<nav class="scroll" aria-label="Sections"><a href="#together">How it fits together</a><a href="#features">What it does</a><a href="#money">Money</a><a href="#people">People</a><a href="#why">Why it helps</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#together">How it fits together</a><a href="#features">What it does</a><a href="#water">Water</a><a href="#money">Money</a><a href="#people">People</a><a href="#why">Why it helps</a><a href="#coming">Coming soon</a></nav>
 
 <header class="band">
  <div class="wrap">
@@ -121,7 +131,32 @@ nav a:hover{text-decoration:underline}
  </div>
 </section>
 
-<section id="money" class="band" style="background:var(--panel)">
+
+<section id="water" class="band" style="background:var(--panel)">
+ <div class="wrap">
+  <span class="tag">New</span>
+  <h2>All the farm's water, on one map</h2>
+  <p>Menu → Water gives the water network its own map and list. Anyone who has to fix a leak or open a valve at night can see where things are and how they work, not only the person who laid the pipes.</p>
+  <ul class="wlist">
+   <li><b>Where water comes from</b><br>Boreholes (with depth), windpumps, springs and pumps, each pinned where it stands.</li>
+   <li><b>Where it is stored</b><br>Dams, JoJo tanks, reservoirs and troughs with how much they hold. A level bar on each, and the total litres on the farm right now.</li>
+   <li><b>Where the pipes run</b><br>Draw each pipe on the satellite photo: main line, branch, irrigation or overflow, its size and material, and what it runs from and to. Its length is worked out for you.</li>
+   <li><b>Taps and valves at the junctions</b><br>Every tap and pipe switch gets a short "How it works" note, for example: close the left handle to send water to camp 3; open both for the troughs at the kraal.</li>
+   <li><b>Checks</b><br>Record how full a tank or dam is, or that a windpump is broken or a borehole dry. Low, dry and broken points show in orange on the map.</li>
+   <li><b>Ready for level sensors</b><br>Note the float switch, pressure or ultrasonic sensor fitted to a tank or dam now. Once a sensor is connected, its readings can come in by themselves next to the hand checks.</li>
+  </ul>
+  <h3 style="margin-top:28px">⛰️ Will water flow? Check before you lay the pipe</h3>
+  <p>Draw a planned route, or open an existing pipe, and the app draws the side view of the ground along it from free satellite heights. Add the tank stand height at the start and the outlet height at the end, and it tells you:</p>
+  <div class="verdicts">
+   <div><b>✅ Runs by itself</b>How far it drops and about how much pressure you will have at the end (10 m of fall gives about 1 bar).</div>
+   <div><b>⚠️ A rise in the way</b>Downhill overall, but a bump on the route is higher than the water at the start. Go around it, raise the tank, or pump.</div>
+   <div><b>⛽ Needs a pump</b>The end is higher than the start, and by how many metres.</div>
+  </div>
+  <p class="note">Phones can measure height too: stand at each end and tap Mark start and Mark end to compare the phone's reading with the satellite heights. Phone heights are often 5 to 15 m out, so treat them as a second opinion. Pipe friction is not counted; ask your supplier what flow a long or thin pipe will give.</p>
+ </div>
+</section>
+
+<section id="money" class="band">
  <div class="wrap">
   <h2>Money, without the evenings at the desk</h2>
   <div class="links">
@@ -176,16 +211,36 @@ nav a:hover{text-decoration:underline}
  </div>
 </section>
 
+<section id="coming" class="band">
+ <div class="wrap">
+  <span class="tag">Coming soon</span>
+  <h2>Being built next</h2>
+  <p>These are planned or under way. They are not in the app yet, or not yet tested on a real farm, so they are listed apart from what works today.</p>
+  <div class="soon">
+   <div><b>John Deere file import</b>Bring planting, spraying and yield records from the tractor or combine straight into the field records.</div>
+   <div><b>Sprayer and spreader prescriptions</b>Turn the satellite zones into a variable-rate file the machine can follow.</div>
+   <div><b>Crop health history</b>Each field's greenness saved through the season, and shown as a layer on the main map.</div>
+   <div><b>Trace fields from the satellite</b>Let the app suggest field outlines from the photo, for you to check.</div>
+   <div><b>Live water levels</b>Sensors on tanks and dams sending their levels by themselves, with a warning when one runs low.</div>
+   <div><b>Water on the main map</b>Pipes, taps and tanks as a layer next to fields, camps and geology.</div>
+   <div><b>Stock-take</b>Count the store and fix the numbers in one go, with the difference booked.</div>
+   <div><b>Dose reminders</b>The next dose or vaccination for each flock comes up on Home when it is due.</div>
+   <div><b>Spray totals and record templates</b>Season totals per chemical and field, and ready-made forms for jobs you record often.</div>
+  </div>
+ </div>
+</section>
+
 <script>
 {
 const cards=[
- {t:'Map and fields',i:'M4 6l6-2 4 2 6-2v14l-6 2-4-2-6 2z',l:['Every field and camp drawn on the satellite photo, with its true hectares','Cut out trees, vleis and rocks you cannot use, so hectares count only usable land','Line up an old paper farm map by three points to trace it','Pins for water points, gates, kraals and anything else worth finding again']},
+ {t:'Map and fields',i:'M4 6l6-2 4 2 6-2v14l-6 2-4-2-6 2z',l:['Every field and camp drawn on the satellite photo, with its true hectares','Cut out trees, vleis and rocks you cannot use, so hectares count only usable land','Line up an old paper farm map by three points to trace it','Pins for gates, kraals and anything else worth finding again']},
  {t:'Crops',i:'M12 21V9m0 0c0-3 2-5 5-5 0 3-2 5-5 5zm0 4c0-3-2-5-5-5 0 3 2 5 5 5z',l:['Planting, spraying, fertiliser and harvest records per field and season','Spray records keep wind, temperature and the withholding period','Products taken from the store automatically','Field profit card on every land']},
  {t:'Satellite crop health',i:'M5 19l4-4m3-9l6 6-4 4-6-6zm5-1l3-3m-8 13a6 6 0 0 0 6-6',l:['Free pictures every few days in 10 m squares, no subscription','Shows where a crop is greener or weaker, with cloud skipped','Splits a field into weaker, average and stronger zones','Suggests nitrogen per zone from your planned rate']},
  {t:'Animals and grazing',i:'M6 14c0-4 3-6 6-6s6 2 6 6-3 5-6 5-6-1-6-5zm2-6l-2-3m10 3l2-3',l:['Flocks and herds with a tag mark, description and head count','Lambing or calving windows and shearing plans','Health records: doses, vaccinations and licks','Which camp each flock is in, shown on the map']},
  {t:'Rain, weather and predictions',i:'M7 15a4 4 0 0 1 .5-8A6 6 0 0 1 19 9a3 3 0 0 1-1 6zm1 3l-1 2m5-2l-1 2m5-2l-1 2',l:['Rain gauge records for every gauge on the farm','Forecast on Home, so spraying waits for a calm day','Predictions for the season and livestock numbers','Weather and price alerts on Home']},
  {t:'Store, vehicles and diesel',i:'M3 16V9h11v7m0-5h4l3 3v2M7 19a2 2 0 1 0 0-.1M18 19a2 2 0 1 0 0-.1',l:['Stock of seed, fertiliser, chemicals and spares, taken out as they are used','Vehicles and implements with their diesel and services','Everything in the store can be booked to the field or vehicle that used it']},
- {t:'Geology and groundwater on your farm',i:'M12 3c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z',l:['Map layers over your own fields: rock types, height lines, streams, wet valley floors and ridges','The five spots on your land most likely to hold water, ranked, each with its reason','Take it to a geohydrologist before you pay for a site visit or drilling']},
+ {t:'Geology and groundwater on your farm',i:'M3 18l5-8 4 5 3-4 6 7z',l:['Map layers over your own fields: rock types, height lines, streams, wet valley floors and ridges','The five spots on your land most likely to hold water, ranked, each with its reason','Made for any farm with one button, from free satellite heights and geological maps','Take it to a geohydrologist before you pay for a site visit or drilling']},
+ {t:'Water network',i:'M12 3c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z',l:['Boreholes, windpumps, dams, JoJo tanks, taps and valves on their own map','Pipes drawn where they run, with size and material','A how-it-works note on every valve and tap','Level checks now, sensors later, and a “will water flow?” height check']},
  {t:'Everyday ease',i:'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zm-6 9a6 6 0 0 0 12 0m-6 6v3',l:['🎤 voice notes on every note box','Dates shown the South African way, 31/03/2027','Opens fast with the last-seen farm data, even on weak signal','A computer layout with a side menu and map panel']},
  {t:'Getting started',i:'M5 12l4 4 10-10',l:['A first-time wizard: farm name, map position, crops and animals','Welcome tour for new people and a "What’s new" tour after updates','Any farm can sign up and set itself up','A built-in way to send feedback on what should be better']},
 ];
