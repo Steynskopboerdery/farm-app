@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FarmPlans app overview</title>
+<meta name="claude:search" content="A one-page brochure for FarmPlans, a phone and computer app for running a farm. It explains what the app does, from field maps, crops and livestock to receipts, payroll and satellite crop health, and how a single entry flows through to costs, field profit and reports. Green and wheat-yellow farm colours with a drawing of fields seen from above.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident seed-company brochure, plain farm words
+   IDEA the farm seen from above: a patchwork of fields with notes pinned on it
+   PICTURE aerial field patchwork with the app's notes attached to real things
+   COLOUR white ground, deep field green bands, wheat yellow support, soil red accent
+   TYPE Barlow Condensed 700 (bag and tractor lettering) + Barlow
+   LAYOUT title across the top, full-width aerial picture, then bands; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a12);--ink:light-dark(#18231a,#e9efe6);--soft:light-dark(#4b5a4d,#b5c2b2);--green:light-dark(#1f5a2e,#2f7a42);--deep:light-dark(#163f21,#0b2412);--wheat:#e5b53e;--soil:#c4472b;--panel:light-dark(#f3f6f1,#16241a);--rule:light-dark(#d9e1d6,#2a3a2d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+h3{font-size:24px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--soft);max-width:60ch;margin-top:14px}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fact{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.fact b{display:block;font:700 26px/1.1 "Barlow Condensed",sans-serif;color:var(--green)}
+.fact span{font-size:15px;color:var(--soft)}
+.hero{margin-top:clamp(20px,3vw,36px);border-radius:14px;overflow:hidden;background:#6f8f3a}
+.hero svg{display:block;width:100%;height:auto}
+.hero text{font:600 15px Barlow,sans-serif}
+.green{background:var(--deep);color:#eef3ea}
+.green p,.green li{color:#d3dfcf}
+.green h2{color:#fff}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:22px;counter-reset:s}
+.step{position:relative;padding:16px 18px 18px;border-top:4px solid var(--wheat)}
+.step:not(:last-child)::after{content:"";position:absolute;top:-12px;right:-8px;width:16px;height:16px;border-top:4px solid var(--wheat);border-right:4px solid var(--wheat);transform:rotate(45deg);background:transparent}
+.step h3{color:var(--wheat);font-size:22px}
+.step p{font-size:15.5px;margin:0}
+.also{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.also div{border-left:3px solid var(--wheat);padding:4px 0 4px 14px;font-size:16px;color:#d3dfcf}
+.also b{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:20px 22px}
+.card h3 svg{width:28px;height:28px;vertical-align:-6px;margin-right:8px}
+.card ul{margin:8px 0 0;padding-left:18px}
+.card li{margin:4px 0;font-size:16px}
+.links{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:10px}
+.chain{list-style:none;margin:0;padding:0}
+.chain li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.chain li b{font:700 18px/1.2 "Barlow Condensed",sans-serif;color:var(--green);white-space:nowrap}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--soil);margin-top:6px}
+.wheat{background:var(--wheat);color:#1d1a0e}
+.wheat p{color:#2d2812}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:16px}
+.pillars h3{font-size:22px}
+.pillars p{font-size:16px}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);font-weight:600;font-size:15px;white-space:nowrap}
+nav a{color:var(--green);text-decoration:none;flex:none}
+nav a:hover{text-decoration:underline}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}.step:not(:last-child)::after{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.also{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top,.links,.grid,.pillars{grid-template-columns:minmax(0,1fr)}.hero text{font-size:22px}}
+</style>
+</head>
+<body>
+<nav class="scroll" aria-label="Sections"><a href="#together">How it fits together</a><a href="#features">What it does</a><a href="#money">Money</a><a href="#people">People</a><a href="#why">Why it helps</a></nav>
+
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>FarmPlans: the whole farm in one app</h1>
+    <p class="lead">Fields, crops, animals, rain, staff and money in one place, on your phone in the land and on the computer in the office. Record something once and the app carries it through to costs, field profit, budgets and the accountant's export.</p>
+   </div>
+   <div class="facts">
+    <div class="fact"><b>English and Afrikaans</b><span>Every screen, and voice notes in both</span></div>
+    <div class="fact"><b>Works offline</b><span>Saves in the field, sends when there is signal</span></div>
+    <div class="fact"><b>Owner and worker views</b><span>Workers never see money or bank details</span></div>
+    <div class="fact"><b>Phone and computer</b><span>Installs like an app, no app store</span></div>
+   </div>
+  </div>
+  <div class="hero" role="img" aria-label="Drawing of farm fields seen from above, with notes from the app pinned on them: a receipt booked to a field, rain, a flock in a camp, a weaker zone seen by satellite, and a groundwater spot.">
+   <svg id="aerial" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice"></svg>
+  </div>
+ </div>
+</header>
+
+<section id="together" class="band green">
+ <div class="wrap">
+  <h2>How one slip of paper flows through the farm</h2>
+  <p>Take the receipt from the co-op. In most farm offices it lands in a shoebox. In FarmPlans it becomes useful information in five steps.</p>
+  <div class="flow">
+   <div class="step"><h3>1. Snap it</h3><p>Tap the 🧾 button on Home and take a photo, or choose a PDF from email.</p></div>
+   <div class="step"><h3>2. It reads itself</h3><p>Supplier, date, VAT and every line are read off the slip. Lines it is unsure of show in orange for you to check.</p></div>
+   <div class="step"><h3>3. Sorted for you</h3><p>Each line goes to a division (crops, livestock, vehicles, infrastructure, labour, general) and a category. Money coming in, such as wool, lambs or grain, goes to Sales instead.</p></div>
+   <div class="step"><h3>4. Booked to a field or flock</h3><p>Pin a line to Land 7 or the ewe flock, and it counts in that field's or flock's costs for the season.</p></div>
+   <div class="step"><h3>5. Learns and reports</h3><p>Correct it once and it remembers that supplier and item. The cost shows up in field profit, the budget, reports and the export for the accountant.</p></div>
+  </div>
+  <div class="also">
+   <div><b>Spray a field</b>: the chemical comes out of the store, the record keeps the wind, temperature and the days before harvest is allowed, and the cost lands on that field.</div>
+   <div><b>Log a day's work</b>: the work diary feeds payroll, so the pay run already knows the days and hours, and wages book themselves under Labour.</div>
+   <div><b>Import the bank statement</b>: each line is matched to the receipts, costs and wages already in the app, so you see what is still unexplained.</div>
+  </div>
+ </div>
+</section>
+
+<section id="features" class="band">
+ <div class="wrap">
+  <h2>What it does</h2>
+  <p>Everything is grouped the way a farm works. Each part is useful on its own, and they share their information with each other.</p>
+  <div class="grid" id="cards"></div>
+ </div>
+</section>
+
+<section id="money" class="band" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>Money, without the evenings at the desk</h2>
+  <div class="links">
+   <div>
+    <p>Money screens are for owners only, in the app and in the database itself. A worker logging rain or a spray job never sees a price, a wage or a bank number.</p>
+    <ul class="chain">
+     <li><span class="dot"></span><div><b>Costs and receipts</b><br>Snapped slips, VAT split per line, own categories, original slip kept with the entry.</div></li>
+     <li><span class="dot"></span><div><b>Sales and invoices</b><br>Invoices as PDF, money received, who still owes you.</div></li>
+     <li><span class="dot"></span><div><b>Budget and cash flow</b><br>A yearly budget, the months where cash runs tight, and what actually happened next to it.</div></li>
+     <li><span class="dot"></span><div><b>Field profit and season scorecard</b><br>Income minus costs for each field and season, so you see which lands pay.</div></li>
+    </ul>
+   </div>
+   <div>
+    <ul class="chain">
+     <li><span class="dot"></span><div><b>What-if crop mix</b><br>Try a different mix of crops on paper before you plant.</div></li>
+     <li><span class="dot"></span><div><b>Payroll</b><br>Pay per day, hour or month, UIF worked out, payslips as PDF. PAYE is typed in by hand.</div></li>
+     <li><span class="dot"></span><div><b>Bank</b><br>Payment files for wages and suppliers to upload at Capitec, FNB, ABSA or Nedbank, approved there with your PIN. The app never moves money itself.</div></li>
+     <li><span class="dot"></span><div><b>Reports and export</b><br>Charts of where the money goes, and tidy files for the accountant.</div></li>
+     <li><span class="dot"></span><div><b>Price and weather alerts</b><br>A heads-up on Home when something needs a decision.</div></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="people" class="band">
+ <div class="wrap">
+  <h2>The team on the same page</h2>
+  <div class="links">
+   <div>
+    <p>Invite family and workers by email. The owner decides what each person can see: one worker might get the map, rain and animals; another vehicles and diesel. Owners can preview the app exactly as a worker sees it.</p>
+    <p>Staff records keep shifts, leave and documents. The work diary says who did what, where. Jobs on Home have tick boxes, and reminders arrive as phone notifications. Farm chat keeps the messages about the farm in the farm app, not lost in WhatsApp.</p>
+   </div>
+   <div>
+    <p>One login can run several farms. A family with three farms switches between them from the top of the screen, each with its own fields, animals and books.</p>
+    <p>New people get a short welcome tour, and existing users see a "What's new" tour when something is added. Every note box has a 🎤 button, so a worker can speak a note in Afrikaans or English instead of typing it.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="why" class="band wheat">
+ <div class="wrap">
+  <h2>What it does for the farm</h2>
+  <div class="pillars">
+   <div><h3>Know what each land earns</h3><p>Costs and harvests sit on the field they belong to, so the weak lands and the strong ones stand out by the end of the season.</p></div>
+   <div><h3>Spend less where it does nothing</h3><p>Satellite zones point to where nitrogen helps and where it is wasted, as a starting point to discuss with your agronomist.</p></div>
+   <div><h3>Less paperwork</h3><p>Slips read themselves, pay runs fill themselves from the diary, and the accountant gets a clean export.</p></div>
+   <div><h3>Nothing forgotten</h3><p>Lambing, shearing, harvest dates and jobs come up on Home before they are due, for everyone who needs to know.</p></div>
+  </div>
+  <p class="note" style="color:#3a3416">The groundwater spots and crop health zones are guides to discuss with a specialist, not surveys. Satellites cannot see phosphate or potassium; soil tests are still needed for those.</p>
+ </div>
+</section>
+
+<script>
+{
+const cards=[
+ {t:'Map and fields',i:'M4 6l6-2 4 2 6-2v14l-6 2-4-2-6 2z',l:['Every field and camp drawn on the satellite photo, with its true hectares','Cut out trees, vleis and rocks you cannot use, so hectares count only usable land','Line up an old paper farm map by three points to trace it','Pins for water points, gates, kraals and anything else worth finding again']},
+ {t:'Crops',i:'M12 21V9m0 0c0-3 2-5 5-5 0 3-2 5-5 5zm0 4c0-3-2-5-5-5 0 3 2 5 5 5z',l:['Planting, spraying, fertiliser and harvest records per field and season','Spray records keep wind, temperature and the withholding period','Products taken from the store automatically','Field profit card on every land']},
+ {t:'Satellite crop health',i:'M5 19l4-4m3-9l6 6-4 4-6-6zm5-1l3-3m-8 13a6 6 0 0 0 6-6',l:['Free pictures every few days in 10 m squares, no subscription','Shows where a crop is greener or weaker, with cloud skipped','Splits a field into weaker, average and stronger zones','Suggests nitrogen per zone from your planned rate']},
+ {t:'Animals and grazing',i:'M6 14c0-4 3-6 6-6s6 2 6 6-3 5-6 5-6-1-6-5zm2-6l-2-3m10 3l2-3',l:['Flocks and herds with a tag mark, description and head count','Lambing or calving windows and shearing plans','Health records: doses, vaccinations and licks','Which camp each flock is in, shown on the map']},
+ {t:'Rain, weather and predictions',i:'M7 15a4 4 0 0 1 .5-8A6 6 0 0 1 19 9a3 3 0 0 1-1 6zm1 3l-1 2m5-2l-1 2m5-2l-1 2',l:['Rain gauge records for every gauge on the farm','Forecast on Home, so spraying waits for a calm day','Predictions for the season and livestock numbers','Weather and price alerts on Home']},
+ {t:'Store, vehicles and diesel',i:'M3 16V9h11v7m0-5h4l3 3v2M7 19a2 2 0 1 0 0-.1M18 19a2 2 0 1 0 0-.1',l:['Stock of seed, fertiliser, chemicals and spares, taken out as they are used','Vehicles and implements with their diesel and services','Everything in the store can be booked to the field or vehicle that used it']},
+ {t:'Geology and groundwater (Spitskop)',i:'M12 3c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z',l:['Map layers for rock types, height lines, streams, wet valley floors and ridges','Five ranked spots most likely to hold groundwater, each with its reason','A desk study to take to a geohydrologist before paying for drilling']},
+ {t:'Everyday ease',i:'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zm-6 9a6 6 0 0 0 12 0m-6 6v3',l:['🎤 voice notes on every note box','Dates shown the South African way, 31/03/2027','Opens fast with the last-seen farm data, even on weak signal','A computer layout with a side menu and map panel']},
+ {t:'Getting started',i:'M5 12l4 4 10-10',l:['A first-time wizard: farm name, map position, crops and animals','Welcome tour for new people and a "What’s new" tour after updates','Any farm can sign up and set itself up','A built-in way to send feedback on what should be better']},
+];
+document.getElementById('cards').innerHTML=cards.map(c=>`<div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--green)"><path d="${c.i}"/></svg>${c.t}</h3><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+// Aerial patchwork with pinned notes
+const s=document.getElementById('aerial');
+let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+const fills=['#d9b44a','#c9a23c','#8aa64a','#6f9a3f','#a7b85a','#b88a4a','#e2c766','#7c9e46'];
+let out='<defs><pattern id="rows" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M0 5h10" stroke="#000" stroke-opacity=".08" stroke-width="3"/></pattern><linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs><rect width="1200" height="460" fill="#5f7f34"/>';
+const cols=[0,170,330,520,690,880,1030,1200],rows=[0,120,250,360,460];
+const jit=(x,y)=>[x+(x%1200?(r()-.5)*40:0),y+(y%460?(r()-.5)*30:0)];
+const P=rows.map(y=>cols.map(x=>jit(x,y)));
+for(let a=0;a<rows.length-1;a++)for(let b=0;b<cols.length-1;b++){
+ const q=[P[a][b],P[a][b+1],P[a+1][b+1],P[a+1][b]].map(p=>p.join(',')).join(' ');
+ const f=fills[Math.floor(r()*fills.length)];
+ out+=`<polygon points="${q}" fill="${f}" stroke="#4d6a2b" stroke-width="6"/><polygon points="${q}" fill="url(#rows)"/><polygon points="${q}" fill="url(#sun)"/>`;
+}
+// stream and trees
+out+='<path d="M-10 300C150 280 220 330 360 300S560 210 700 240 900 330 1210 250" fill="none" stroke="#2f5d2a" stroke-width="22" stroke-linecap="round"/><path d="M-10 300C150 280 220 330 360 300S560 210 700 240 900 330 1210 250" fill="none" stroke="#5fb6d9" stroke-width="5"/>';
+for(let i=0;i<46;i++){const t=i/45,x=-10+t*1220,y=300-Math.sin(t*6)*30+(r()-.5)*24-(t>.5?40*(t-.5):0);out+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(7+r()*6).toFixed(1)}" fill="#2c5426" opacity=".9"/>`}
+// farmyard
+out+='<g transform="translate(600,150)"><rect x="-6" y="4" width="70" height="40" fill="#000" opacity=".18"/><rect x="-12" y="-4" width="70" height="40" fill="#e9e4d8"/><path d="M-12 -4h70l-35 -14z" fill="#b9472f"/><rect x="66" y="0" width="34" height="28" fill="#cfd5da"/></g>';
+// sheep in a camp
+for(let i=0;i<14;i++){const x=880+r()*120,y=380+r()*55;out+=`<ellipse cx="${x.toFixed(0)}" cy="${(y+3).toFixed(0)}" rx="7" ry="4" fill="#000" opacity=".18"/><ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="7" ry="5" fill="#f4f1ea"/>`}
+// weaker zone
+out+='<path d="M360 40C420 30 470 70 450 110S380 130 350 100 330 50 360 40z" fill="#c4472b" opacity=".35"/>';
+const tags=[[250,180,'Receipt: fertiliser, Land 7'],[405,80,'Satellite: weaker zone'],[640,148,'Rain gauge 12 mm'],[960,395,'Ewes in camp 18, lambing March'],[760,250,'Water spot 2'],[1080,120,'Spray: wind 9 km/h']];
+for(const [x,y,t] of tags){const w=t.length*8.2+28,left=x+w+20>1200;const bx=left?x-w-14:x+14;
+ out+=`<circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="#c4472b" stroke-width="4"/><g transform="translate(${bx},${y-19})"><rect width="${w}" height="38" rx="8" fill="#ffffff" stroke="#163f21" stroke-opacity=".25"/><text x="14" y="25" fill="#18231a">${t}</text></g>`}
+s.innerHTML=out;
+}
+</script>
+</body>
+</html>
