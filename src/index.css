@@ -396,7 +396,13 @@ details.card[open] > summary::after { content: '▴'; }
 .badge.st-dead { background: #fde2e2; color: #9b1c1c; }
 
 /* Menu, sales and invoices */
-.menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.menu-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+/* tiles share each row; a last tile on its own stretches across, so there are no empty holes */
+.menu-grid > .menu-tile { flex: 1 1 150px; }
+@media (min-width: 700px) {
+  .menu-grid > .menu-tile { flex-basis: 190px; flex-direction: row; align-items: center; min-height: 76px; padding: 14px 18px; }
+  .menu-grid .menu-emoji { font-size: 1.7rem; }
+}
 .menu-tile { display: flex; flex-direction: column; gap: 8px; padding: 18px; min-height: 120px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; font-weight: 750; }
 .menu-tile.soon { opacity: .6; }
 .menu-emoji { font-size: 2rem; }
