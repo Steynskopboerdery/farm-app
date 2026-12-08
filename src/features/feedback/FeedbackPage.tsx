@@ -6,6 +6,7 @@ import { feedbackCsv, useIsAppAdmin, whatsappNumber, type FeedbackRow } from '..
 import { useI18n, type DictKey } from '../../lib/i18n'
 import { downloadText } from '../../lib/payroll'
 import { supabase } from '../../lib/supabase'
+import { UsageSummary } from './UsageSummary'
 
 /** Menu → Feedback (only for the app's admin, Nicholas): every answer from every farm, grouped per person. */
 export function FeedbackPage() {
@@ -38,6 +39,7 @@ export function FeedbackPage() {
     <div className="page stack">
       <h1>{t('fb_menu')}</h1>
       <p className="muted">{t('fb_pageIntro')}</p>
+      <UsageSummary />
       {rows.length > 0 && (
         <div className="row">
           <span className="grow small">{t('fb_people', { n: people.size, m: rows.length })}{avg && <> · {t('fb_average', { avg })}</>}</span>

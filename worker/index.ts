@@ -83,6 +83,30 @@ async function geology(url: URL): Promise<Response> {
   return new Response(r.body, { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=86400' } })
 }
 
+
+// A level sensor sends its reading: GET /api/water-reading?key=...&level=65 or POST {"key","level","reading"}.
+// No login: the key belongs to one water point and the database function checks it (one reading a minute).
+async function waterReading(req: Request, url: URL, env: Env): Promise<Response> {
+  let key: unknown, level: unknown, reading: unknown
+  if (req.method === 'POST') {
+    try { ({ key, level, reading } = await req.json() as Record<string, unknown>) } catch { return json({ ok: false, error: 'Bad request' }, 400) }
+  } else if (req.method === 'GET') {
+    key = url.searchParams.get('key'); level = url.searchParams.get('level'); reading = url.searchParams.get('reading')
+  } else return json({ ok: false, error: 'Use GET or POST' }, 405)
+  const num = (v: unknown) => (v == null || v === '' ? null : Number.isFinite(Number(v)) ? Number(v) : NaN)
+  const lvl = num(level), rd = num(reading)
+  if (typeof key !== 'string' || !/^[0-9a-f]{24,64}$/i.test(key)) return json({ ok: false, error: 'bad-key' }, 403)
+  if (Number.isNaN(lvl) || Number.isNaN(rd)) return json({ ok: false, error: 'Level and reading must be numbers' }, 400)
+  const r = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/water_sensor_reading`, {
+    method: 'POST',
+    headers: { apikey: env.SUPABASE_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_token: key, p_level_pct: lvl, p_reading: rd }),
+  })
+  if (!r.ok) return json({ ok: false, error: 'Could not save' }, 502)
+  const out = await r.json() as { ok: boolean; error?: string }
+  return json(out, out.ok ? 200 : out.error === 'too-often' ? 429 : out.error === 'bad-key' ? 403 : 400)
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url)
@@ -91,6 +115,7 @@ export default {
     }
     const demName = url.pathname.match(DEM_FILE)?.[1]
     if (demName) { try { return await dem(req, demName) } catch (e) { return json({ error: String(e) }, 502) } }
+    if (url.pathname === '/api/water-reading') { try { return await waterReading(req, url, env) } catch (e) { return json({ ok: false, error: String(e) }, 500) } }
     if (url.pathname === '/api/geology') { try { return await geology(url) } catch (e) { return json({ error: String(e) }, 502) } }
     if (url.pathname.startsWith('/api/')) return json({ error: 'Not found' }, 404)
     return env.ASSETS.fetch(req)

@@ -1,6 +1,7 @@
 import { useMutationState } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { useScreenUsage } from '../lib/usage'
 import { AREA_OF_PATH, useFarm } from '../farm/FarmProvider'
 import { useMessagesLive, useUnread } from '../lib/team'
 import { useI18n } from '../lib/i18n'
@@ -41,6 +42,7 @@ export function Layout() {
   const unread = useUnread()
   const waiting = useMutationState({ filters: { status: 'pending' }, select: (m) => m.state.isPaused }).filter(Boolean).length
   const { pathname } = useLocation()
+  useScreenUsage(farm?.id, pathname, previewingWorker)
   const [adding, setAdding] = useState(false)
   const tourNeeded = useTourNeeded()
   const [tourClosed, setTourClosed] = useState(false)

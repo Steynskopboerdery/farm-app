@@ -5,7 +5,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import type { MultiPolygon, Polygon } from 'geojson'
 import 'leaflet/dist/leaflet.css'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ErrorText, SampleBadge } from '../../components/ui'
 import { useFarm, useFarmId } from '../../farm/FarmProvider'
 import { hectaresFromBoundary, type Boundary } from '../../lib/calc/area'
@@ -25,6 +25,8 @@ import { thinRing, type Pt } from './thinDots'
 import { addHole } from './holes'
 import { buildLayer, LEGEND, loadShownLayers, saveShownLayers, useMapLayers } from './mapLayers'
 import { makeFarmLayers, type Progress } from '../../lib/terrain/makeLayers'
+import { useLatestChecks, useWaterPipes, useWaterPoints } from '../../lib/water'
+import { buildWaterLayer, WATER_LAYER } from '../water/waterLayer'
 
 type Kind = 'field' | 'camp'
 interface Area { kind: Kind; id: string; name: string; hectares: number | null; boundary: Boundary | null; isSample: boolean; crop: string | null; grazing?: boolean }
@@ -161,6 +163,22 @@ export function MapPage() {
       extraRef.current.set(row.key, layer)
     }
   }, [mapLayers.data, shownLayers, lang])
+
+  // The farm's water network (from the Water page) as its own layer.
+  const navigate = useNavigate()
+  const wPoints = useWaterPoints()
+  const wPipes = useWaterPipes()
+  const wChecks = useLatestChecks()
+  const hasWater = !!(wPoints.data?.length || wPipes.data?.length)
+  const waterRef = useRef<L.LayerGroup | null>(null)
+  useEffect(() => {
+    const map = mapRef.current
+    waterRef.current?.remove()
+    waterRef.current = null
+    if (!map || !shownLayers.includes(WATER_LAYER) || !hasWater) return
+    waterRef.current = buildWaterLayer(wPoints.data ?? [], wPipes.data ?? [], wChecks.data?.latest ?? new Map(), (id) => navigate(`/water?point=${id}`), (k) => t(k as never)).addTo(map)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shownLayers, wPoints.data, wPipes.data, wChecks.data, hasWater])
 
   async function makeGeoLayers() {
     const drawn = areas.filter((a) => a.boundary && !a.isSample).map((a) => ({ name: a.name, hectares: a.hectares, boundary: a.boundary as never }))
@@ -545,6 +563,13 @@ export function MapPage() {
               </span>
             </label>
           ))}
+          {hasWater && (
+            <label className="layer-row">
+              <input type="checkbox" checked={shownLayers.includes(WATER_LAYER)} onChange={() => toggleLayer(WATER_LAYER)} />
+              <span className="layer-swatches"><i style={{ background: '#1565c0' }} /><i style={{ background: '#29b6f6' }} /></span>
+              <span><strong>💧 {t('w_layer')}</strong><span className="tiny muted block">{t('w_layerNote')}</span></span>
+            </label>
+          )}
           {mapLayers.data?.[0]?.source && <p className="tiny muted">{t('mapLayersSource')}: {mapLayers.data[0].source}</p>}
           {isOwner && (
             <div className="geo-make">

@@ -32,6 +32,7 @@ export function SettingsPage() {
       </section>
       <Section title={t('language')}><LanguageSwitch /></Section>
       <Section title={t('df_title')}><DateFormatSwitch /></Section>
+      <Section title={t('priv_title')}><p className="small muted">{t('priv_text')}</p></Section>
       <NotificationsSection />
       {!isOwner && !previewingWorker && <p className="notice">{t('workerNote')}</p>}
       {realRole === 'owner' && (

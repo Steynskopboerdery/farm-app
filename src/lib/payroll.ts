@@ -1,5 +1,6 @@
 // Payroll, payees and bank statement lines (owners only).
 import { useQuery } from '@tanstack/react-query'
+import { logUsage, openFarmId, screenName } from './usage'
 import { useFarmId } from '../farm/FarmProvider'
 import { supabase, type Tables } from './supabase'
 
@@ -60,6 +61,7 @@ export function useDiaryBetween(from: string, to: string) {
 
 /** Saves text as a file on the phone or computer. */
 export function downloadText(name: string, text: string, type = 'text/csv') {
+  logUsage(openFarmId(), screenName(location.pathname), 'export')
   const url = URL.createObjectURL(new Blob([text], { type }))
   const a = document.createElement('a')
   a.href = url; a.download = name

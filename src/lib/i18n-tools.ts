@@ -42,6 +42,15 @@ export const enTools = {
   tot_none: 'Nothing recorded for this season yet.',
   tot_times: 'used {n}× on {f} field(s)',
   tot_last: 'Last {date}',
+  use_title: '📈 Which screens are used',
+  use_intro: 'Screens opened per farm (only the screen names, never what was typed). Exports, invoice PDFs and receipt scans are counted too.',
+  use_days: 'Last {n} days',
+  use_none: 'Nothing recorded yet. Counting started on 9 Dec 2026.',
+  use_opens: '{n} opens',
+  use_people: '{n} people',
+  use_last: 'last {date}',
+  priv_title: 'About your data',
+  priv_text: 'To make the app better we count which screens are opened (only the screen name, never what you type or see). Your farm records are only seen by people on your farm.',
 }
 
 export const afTools: Record<keyof typeof enTools, string> = {
@@ -86,4 +95,13 @@ export const afTools: Record<keyof typeof enTools, string> = {
   tot_none: 'Nog niks vir hierdie seisoen aangeteken nie.',
   tot_times: '{n}× gebruik op {f} land(e)',
   tot_last: 'Laas {date}',
+  use_title: '📈 Watter skerms word gebruik',
+  use_intro: "Skerms per plaas oopgemaak (net die skermname, nooit wat ingetik is nie). Uitvoere, faktuur-PDF's en kwitansie-lesings word ook getel.",
+  use_days: 'Laaste {n} dae',
+  use_none: 'Nog niks aangeteken nie. Tel het op 9 Des 2026 begin.',
+  use_opens: '{n} keer oopgemaak',
+  use_people: '{n} mense',
+  use_last: 'laas {date}',
+  priv_title: 'Oor jou data',
+  priv_text: 'Om die app beter te maak tel ons watter skerms oopgemaak word (net die skermnaam, nooit wat jy intik of sien nie). Jou plaasrekords word net deur mense op jou plaas gesien.',
 }

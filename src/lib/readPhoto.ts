@@ -1,4 +1,5 @@
 import { FunctionsHttpError } from '@supabase/supabase-js'
+import { logUsage } from './usage'
 import { shrink } from '../features/dashboard/HeroPhoto'
 import { supabase } from './supabase'
 
@@ -32,6 +33,7 @@ async function toBase64(blob: Blob): Promise<string> {
 export async function readReceiptCloudflare(farmId: string, file: File, extra: Record<string, unknown> = {}): Promise<ReceiptReading> {
   const { data: { session } } = await supabase.auth.getSession()
   if (!session) throw new Error('Please sign in')
+  logUsage(farmId, 'receipt', 'scan')
   const blob = await shrink(file)
   const res = await fetch('/api/read-photo', {
     method: 'POST',

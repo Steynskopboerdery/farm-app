@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { logUsage, openFarmId } from '../../lib/usage'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ErrorText, Loading, numOrNull, Section, textOrNull } from '../../components/ui'
@@ -38,6 +39,7 @@ export function InvoicePage() {
   }) : null
 
   async function makePdf() {
+    logUsage(openFarmId(), 'invoice', 'pdf')
     const { invoicePdfBlob } = await import('./invoicePdf')
     const blob = await invoicePdfBlob(view!, t, lang)
     // Keep a copy in the farm's private storage.

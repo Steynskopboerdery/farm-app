@@ -5,10 +5,10 @@ import 'leaflet/dist/leaflet.css'
 import { useQueryClient } from '@tanstack/react-query'
 import type { LineString } from 'geojson'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ErrorText, Loading, numOrNull, textOrNull } from '../../components/ui'
 import { VoiceTextarea } from '../../components/VoiceTextarea'
-import { useFarmId } from '../../farm/FarmProvider'
+import { useFarm, useFarmId } from '../../farm/FarmProvider'
 import { formatDateShort } from '../../lib/format'
 import { useI18n, type DictKey } from '../../lib/i18n'
 import { useCamps, useFields } from '../../lib/queries'
@@ -17,6 +17,7 @@ import {
   FITTINGS, lineLength, PIPE_COLOUR, PIPE_KINDS, POINT_EMOJI, POINT_KINDS, SENSOR_KINDS, SOURCES, STORAGE, litresAt,
   useLatestChecks, useWaterPipes, useWaterPoints, type PointKind, type WaterPipe, type WaterPoint,
 } from '../../lib/water'
+import { SensorKey } from './SensorKey'
 import { HeightCheck } from './HeightCheck'
 
 const ESRI_IMAGERY = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
@@ -48,7 +49,8 @@ export function WaterPage() {
   const fittedRef = useRef(false)
   const [mode, setMode] = useState<Mode>({ k: 'view' })
   const modeRef = useRef(mode); modeRef.current = mode
-  const [sheet, setSheet] = useState<Sheet>({ k: 'none' })
+  const [params] = useSearchParams()
+  const [sheet, setSheet] = useState<Sheet>(() => params.get('point') ? { k: 'point', id: params.get('point')! } : { k: 'none' })
   const sheetRef = useRef<HTMLDivElement>(null)
 
   const refresh = () => { for (const k of ['water_points', 'water_pipes', 'water_checks']) void qc.invalidateQueries({ queryKey: [k, farmId] }) }
@@ -360,6 +362,7 @@ function PipeForm({ line, pipe, points, onDone, onCancel }: { line: LineString; 
 function PointDetails({ p, onEdit, onClose, onChanged }: { p: WaterPoint; onEdit: () => void; onClose: () => void; onChanged: () => void }) {
   const { t, lang } = useI18n()
   const farmId = useFarmId()
+  const { isOwner } = useFarm()
   const checks = useLatestChecks()
   const kind = p.kind as PointKind
   const mine = (checks.data?.all ?? []).filter((c) => c.water_point_id === p.id).slice(0, 5)
@@ -412,6 +415,7 @@ function PointDetails({ p, onEdit, onClose, onChanged }: { p: WaterPoint; onEdit
           {mine.slice(1).map((x) => <li key={x.id}>{formatDateShort(x.date, lang)}: {t(`w_st_${x.status}` as DictKey)}{x.level_pct != null ? ` · ${x.level_pct}%` : ''}{x.reading != null ? ` · ${x.reading}` : ''}{x.notes ? ` · ${x.notes}` : ''}</li>)}
         </ul>
       )}
+      {isStore && isOwner && <SensorKey point={p} onChanged={onChanged} />}
       <div className="btn-row">
         <button className="btn" onClick={onEdit}>{t('w_edit')}</button>
         <button className="btn danger" onClick={async () => { if (!confirm(t('w_deleteAsk'))) return; await updateRow('water_points', p.id, { deleted_at: new Date().toISOString() }); onChanged(); onClose() }}>{t('w_delete')}</button>

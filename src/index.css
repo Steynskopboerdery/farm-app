@@ -846,3 +846,7 @@ label.count-box { display: flex; flex-direction: row; align-items: center; gap: 
 .total-card summary { display: flex; align-items: baseline; gap: 6px; cursor: pointer; list-style: none; flex-wrap: wrap; }
 .total-card summary::-webkit-details-marker { display: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sensor-key { border-top: 1px solid var(--line, #e2e7df); padding-top: 8px; }
+.sensor-key summary { cursor: pointer; font-weight: 700; min-height: 40px; display: flex; align-items: center; }
+.code-block { display: block; white-space: pre-wrap; word-break: break-all; background: #f1f4ef; border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+.water-pin.small span { font-size: 16px; }

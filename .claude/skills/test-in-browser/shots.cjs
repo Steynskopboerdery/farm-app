@@ -129,6 +129,16 @@ const T = { animal_events, seasons, inventory_items, inventory_movements, field_
       console.log('saved layers:', global.SAVED.join(', '));
       await page.screenshot({ path: name + '.png' }); continue;
     }
+    if (full === 'waterlayer') {
+      await page.locator('.map-tools button', { hasText: /Layers|Lae/ }).click(); await page.waitForTimeout(400);
+      await page.locator('.layer-row', { hasText: /Water:/ }).locator('input').check(); await page.waitForTimeout(800);
+      console.log('pins on main map:', await page.locator('.water-pin').count());
+      await page.locator('.layer-sheet button[aria-label]').first().click(); await page.waitForTimeout(400);
+      await page.screenshot({ path: name + '.png' });
+      await page.locator('.water-pin').first().click(); await page.waitForTimeout(1200);
+      console.log('after tap:', page.url(), await page.locator('.sensor-key, .card-head h2').first().innerText().catch(() => '-'));
+      await page.screenshot({ path: name + '_open.png', fullPage: false }); continue;
+    }
     if (full === 'water') {
       await page.waitForTimeout(1500);
       console.log('pins on map:', await page.locator('.water-pin').count(), 'pipes:', await page.locator('path.leaflet-interactive').count());
