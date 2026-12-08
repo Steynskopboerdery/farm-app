@@ -850,3 +850,11 @@ label.count-box { display: flex; flex-direction: row; align-items: center; gap: 
 .sensor-key summary { cursor: pointer; font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .code-block { display: block; white-space: pre-wrap; word-break: break-all; background: #f1f4ef; border-radius: 8px; padding: 8px 10px; font-size: 13px; }
 .water-pin.small span { font-size: 16px; }
+.soil-values { display: flex; flex-wrap: wrap; gap: 8px; }
+.soil-val { display: grid; justify-items: center; min-width: 64px; padding: 6px 10px; border-radius: 10px; background: var(--soft); }
+.soil-val small { font-size: 12px; color: var(--muted, #5b6b5d); }
+.soil-values.result .soil-val strong { font-size: 22px; }
+.advice-box { border: 1px solid var(--line, #dfe6db); border-radius: 12px; padding: 12px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 420px) { .grid3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.soil-values.result { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 0; padding: 0; background: none; box-shadow: none; }

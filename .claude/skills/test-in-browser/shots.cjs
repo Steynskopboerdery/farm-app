@@ -48,7 +48,9 @@ const inventory_movements = [
 const op = (id, field_id, type, product, total_amount, unit, date) => ({ ...base, id, field_id, season_id: 's26', type, product, rate: null, rate_unit: null, total_amount, unit, cost: 900, date, withholding_period_days: null, inventory_item_id: null, notes: null });
 const field_operations = [op('o1', F0, 'spray', 'Roundup', 40, 'L', '2026-06-01'), op('o2', F1, 'spray', 'Roundup', 20, 'L', '2026-06-02'), op('o3', F0, 'spray', 'Lontrel', 3, 'L', '2026-07-10'), op('o4', F0, 'fertiliser', 'Urea', 1500, 'kg', '2026-05-01')];
 const record_templates = [{ ...base, id: 't1', kind: 'spray', name: 'Canola voor-plant', data: { product: 'Roundup', rate: '2', rateUnit: 'L/ha' } }];
-const T = { animal_events, seasons, inventory_items, inventory_movements, field_operations, record_templates, water_points, water_checks, water_pipes, breeding_plans, shearing_plans, app_feedback: process.env.ADMIN === '1' ? FB : [], fields: fx.fields, farms: [FARM], livestock_groups: groups, tasks };
+const soil_tests = [{ ...base, id: 'st1', field_id: F0, date: '2026-02-10', lab: 'Bemlab', depth_cm: 15, ph_kcl: 4.6, ph_water: null, p_mg_kg: 18, k_mg_kg: 70, ca_mg_kg: null, mg_mg_kg: null, na_mg_kg: null, s_mg_kg: null, zn_mg_kg: null, cu_mg_kg: null, b_mg_kg: null, organic_c_pct: 1.1, clay_pct: 15, acid_sat_pct: 4, resistance_ohm: null, notes: null }];
+const plantings = [{ ...base, id: 'pl1', field_id: F0, season_id: 's26', crop: 'barley', planting_date: '2026-04-20' }, { ...base, id: 'pl0', field_id: F0, season_id: 's25', crop: 'lucerne', planting_date: '2021-04-20' }];
+const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inventory_movements, field_operations, record_templates, water_points, water_checks, water_pipes, breeding_plans, shearing_plans, app_feedback: process.env.ADMIN === '1' ? FB : [], fields: fx.fields, farms: [FARM], livestock_groups: groups, tasks };
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: +(process.env.VW||390), height: +(process.env.VH||844) }, deviceScaleFactor: +(process.env.DSF||2) });
@@ -138,6 +140,10 @@ const T = { animal_events, seasons, inventory_items, inventory_movements, field_
       await page.locator('.water-pin').first().click(); await page.waitForTimeout(1200);
       console.log('after tap:', page.url(), await page.locator('.sensor-key, .card-head h2').first().innerText().catch(() => '-'));
       await page.screenshot({ path: name + '_open.png', fullPage: false }); continue;
+    }
+    if (full.startsWith('el:')) { // screenshot just the card whose heading matches
+      const el = page.locator('section, .card', { has: page.locator('h2', { hasText: new RegExp(full.slice(3)) }) }).first();
+      await el.waitFor({ timeout: 20000 }); await page.waitForTimeout(800); await el.screenshot({ path: name + '.png' }); continue;
     }
     if (full === 'water') {
       await page.waitForTimeout(1500);
