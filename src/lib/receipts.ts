@@ -7,7 +7,7 @@ import { shrink } from '../features/dashboard/HeroPhoto'
 import { classify, looksLikeIncome, rulesToLearn, supplierKey, type Allocation, type Rule } from './calc/classify'
 import { parseReceipt, type PaymentMethod } from './calc/receiptParse'
 import { readText } from './ocr'
-import { photoDataUrl, readPhoto, type ReceiptReading } from './readPhoto'
+import { photoDataUrl, readPhoto, readReceiptCloudflare, type ReceiptReading } from './readPhoto'
 import { ALL_DIVISIONS, categoriesIn, type CustomCategory, type Division } from './receiptCategories'
 import { supabase, type Tables } from './supabase'
 
@@ -129,7 +129,15 @@ export async function readReceipt(file: File, farmId: string, custom: CustomCate
       const categories = ALL_DIVISIONS.flatMap((d) => categoriesIn(d, custom).map((key) => ({
         key, division: d, name: key.startsWith('custom:') ? custom.find((c) => `custom:${c.id}` === key)?.name : t(`rcCat_${key}`),
       })))
-      const r = await readPhoto<ReceiptReading>('receipt', farmId, file, { categories })
+      // Cloudflare's free reader first; the older reader (only if its key is set up) if that is not available.
+      let r: ReceiptReading
+      try {
+        r = await readReceiptCloudflare(farmId, file, { categories })
+      } catch (e) {
+        // Not the owner, or the day's limit is reached: don't try the paid reader; read it on the phone below.
+        if ((e as { status?: number }).status === 403 || (e as { status?: number }).status === 429) throw e
+        r = await readPhoto<ReceiptReading>('receipt', farmId, file, { categories })
+      }
       return {
         supplier: r.supplier, date: r.date && /^\d{4}-\d{2}-\d{2}$/.test(r.date) ? r.date : null, total: r.total_amount, vat: r.vat_amount,
         payment: r.payment_method ?? null, kind: r.kind ?? 'expense', confidence: r.confidence, reader: 'ai', text: r.description,

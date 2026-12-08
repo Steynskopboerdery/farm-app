@@ -1,9 +1,19 @@
-// Cloudflare Workers hosting: serves the built app from dist/ as a single-page app.
+// Cloudflare Workers hosting: serves the built app from dist/ as a single-page app, plus the
+// worker in worker/index.ts for /api/* (receipt reading with Cloudflare Workers AI).
 {
   "name": "farm-app",
   "compatibility_date": "2026-10-01",
+  "main": "worker/index.ts",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "ai": { "binding": "AI" },
+  // Public values (every browser already gets them); not secrets.
+  "vars": {
+    "SUPABASE_URL": "https://eozzivvksyhuhwidoobj.supabase.co",
+    "SUPABASE_KEY": "sb_publishable_G0a-paziIqBHtpm8jY2URQ_RmS8m7XQ"
   }
 }

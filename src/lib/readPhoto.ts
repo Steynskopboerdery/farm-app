@@ -25,6 +25,24 @@ async function toBase64(blob: Blob): Promise<string> {
   return btoa(s)
 }
 
+/**
+ * Reads a receipt photo with Cloudflare Workers AI through the app's own Worker (/api/read-photo): free daily allowance,
+ * no API key. Owners only, with a daily limit per farm. Throws if it is not available, so the caller can fall back.
+ */
+export async function readReceiptCloudflare(farmId: string, file: File, extra: Record<string, unknown> = {}): Promise<ReceiptReading> {
+  const { data: { session } } = await supabase.auth.getSession()
+  if (!session) throw new Error('Please sign in')
+  const blob = await shrink(file)
+  const res = await fetch('/api/read-photo', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
+    body: JSON.stringify({ ...extra, mode: 'receipt', farmId, image: await toBase64(blob), mediaType: 'image/jpeg' }),
+  })
+  const body = await res.json().catch(() => null) as { result?: ReceiptReading & { items: ReceiptReading['items'] }; error?: string } | null
+  if (!res.ok || !body?.result) throw Object.assign(new Error(body?.error ?? `Reader error ${res.status}`), { status: res.status })
+  return { ...body.result, category: body.result.category ?? '' }
+}
+
 /** Sends a (shrunk) photo to the farm's photo reader and returns what it read, for the farmer to check. */
 export async function readPhoto<T = ReceiptReading | FieldMapReading>(mode: 'receipt' | 'fieldmap', farmId: string, file: File, extra: Record<string, unknown> = {}): Promise<T> {
   const blob = await shrink(file)
