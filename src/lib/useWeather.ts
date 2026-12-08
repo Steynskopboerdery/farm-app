@@ -50,7 +50,7 @@ export function useWeather() {
 
 export interface LoggedHour { hour: string; windKmh: number | null; gustKmh: number | null; windDir: number | null; temp: number | null; humidity: number | null }
 
-/** The weather the server saved for the farm closest to a past moment (within 90 minutes), from the hourly weather log. */
+/** The weather the server saved for the farm closest to a past moment (within 90 minutes), from the hourly weather log (the server keeps the last 2 days). */
 export function useLoggedWeather(farmId: string | null | undefined, at: Date | null) {
   const key = at && !Number.isNaN(at.getTime()) ? at.toISOString().slice(0, 16) : null
   return useQuery({
