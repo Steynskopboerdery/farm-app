@@ -187,7 +187,7 @@ nav a:hover{text-decoration:underline}
   <h2>The team on the same page</h2>
   <div class="links">
    <div>
-    <p>Invite family and workers by email. The owner decides what each person can see: one worker might get the map, rain and animals; another vehicles and diesel. Owners can preview the app exactly as a worker sees it.</p>
+    <p>Invite family and workers by email or WhatsApp. The owner decides what each person can see: one worker might get the map, rain and animals; another vehicles and diesel. Owners can preview the app exactly as a worker sees it.</p>
     <p>Staff records keep shifts, leave and documents. The work diary says who did what, where. Jobs on Home have tick boxes, and reminders arrive as phone notifications. Farm chat keeps the messages about the farm in the farm app, not lost in WhatsApp.</p>
    </div>
    <div>
@@ -206,9 +206,10 @@ nav a:hover{text-decoration:underline}
    <div><h3>Spend less where it does nothing</h3><p>Satellite zones point to where nitrogen helps and where it is wasted, as a starting point to discuss with your agronomist.</p></div>
    <div><h3>Less paperwork</h3><p>Slips read themselves, pay runs fill themselves from the diary, and the accountant gets a clean export.</p></div>
    <div><h3>Water where it is needed</h3><p>Everyone knows where the pipes run and which valve does what, levels are checked before a tank runs dry, and a new pipe is checked for fall before it is laid.</p></div>
+   <div><h3>Spray records that stand up</h3><p>Every spray keeps the product, rate, withholding period and the weather at that hour, ready for a buyer's audit or an inspector.</p></div>
    <div><h3>Nothing forgotten</h3><p>Lambing, shearing, harvest dates and jobs come up on Home before they are due, for everyone who needs to know.</p></div>
   </div>
-  <p class="note" style="color:#3a3416">The groundwater spots and crop health zones are guides to discuss with a specialist, not surveys. Satellites cannot see phosphate or potassium; soil tests are still needed for those.</p>
+  <p class="note" style="color:#3a3416">The groundwater spots and crop health zones are guides to discuss with a specialist, not surveys. Satellites cannot see phosphate or potassium; soil tests are still needed for those, and the app takes them in.</p>
  </div>
 </section>
 
@@ -221,12 +222,7 @@ nav a:hover{text-decoration:underline}
    <div><b>John Deere file import</b>Bring planting, spraying and yield records from the tractor or combine straight into the field records.</div>
    <div><b>Sprayer and spreader prescriptions</b>Turn the satellite zones into a variable-rate file the machine can follow.</div>
    <div><b>Crop health history</b>Each field's greenness saved through the season, and shown as a layer on the main map.</div>
-   <div><b>Trace fields from the satellite</b>Let the app suggest field outlines from the photo, for you to check.</div>
-   <div><b>Live water levels</b>Sensors on tanks and dams sending their levels by themselves, with a warning when one runs low.</div>
-   <div><b>Water on the main map</b>Pipes, taps and tanks as a layer next to fields, camps and geology.</div>
-   <div><b>Stock-take</b>Count the store and fix the numbers in one go, with the difference booked.</div>
-   <div><b>Dose reminders</b>The next dose or vaccination for each flock comes up on Home when it is due.</div>
-   <div><b>Spray totals and record templates</b>Season totals per chemical and field, and ready-made forms for jobs you record often.</div>
+   <div><b>Live water levels</b>The app can already take readings from level sensors; next is testing it with a real sensor on a tank or dam, with a warning when one runs low.</div>
   </div>
  </div>
 </section>
@@ -234,16 +230,16 @@ nav a:hover{text-decoration:underline}
 <script>
 {
 const cards=[
- {t:'Map and fields',i:'M4 6l6-2 4 2 6-2v14l-6 2-4-2-6 2z',l:['Every field and camp drawn on the satellite photo, with its true hectares','Cut out trees, vleis and rocks you cannot use, so hectares count only usable land','Line up an old paper farm map by three points to trace it','Layers you switch on: rock types, height lines, streams and wet ground','Pins for gates, kraals and anything else worth finding again']},
- {t:'Crops',i:'M12 21V9m0 0c0-3 2-5 5-5 0 3-2 5-5 5zm0 4c0-3-2-5-5-5 0 3 2 5 5 5z',l:['Planting, spraying, fertiliser and harvest records per field and season','Spray records keep wind, temperature and the withholding period','Products taken from the store automatically','Field profit card on every land']},
+ {t:'Map and fields',i:'M4 6l6-2 4 2 6-2v14l-6 2-4-2-6 2z',l:['Every field and camp drawn on the satellite photo, with its true hectares','Cut out trees, vleis and rocks you cannot use, so hectares count only usable land','Line up an old paper farm map by three points to trace it','Let the satellite find the field edges, for all fields or one, and choose old or new','Layers you switch on: rock types, height lines, streams and wet ground','Pins for gates, kraals and anything else worth finding again']},
+ {t:'Crops',i:'M12 21V9m0 0c0-3 2-5 5-5 0 3-2 5-5 5zm0 4c0-3-2-5-5-5 0 3 2 5 5 5z',l:['Planting, spraying, fertiliser and harvest records per field and season','Spray weather (wind, temperature, humidity) fills in by itself for that hour and stays on the record','Templates for the mixes and doses you use often','Soil tests with starting numbers for nitrogen, phosphorus, potassium and lime','Photo of a sick plant: the likely causes, what to check and what to do','Products taken from the store automatically','Field profit card on every land']},
  {t:'Satellite crop health',i:'M5 19l4-4m3-9l6 6-4 4-6-6zm5-1l3-3m-8 13a6 6 0 0 0 6-6',l:['Free pictures every few days in 10 m squares, no subscription','Shows where a crop is greener or weaker, with cloud skipped','Splits a field into weaker, average and stronger zones','Suggests nitrogen per zone from your planned rate']},
- {t:'Animals and grazing',i:'M6 14c0-4 3-6 6-6s6 2 6 6-3 5-6 5-6-1-6-5zm2-6l-2-3m10 3l2-3',l:['Flocks and herds with a tag mark, description and head count','Lambing or calving windows and shearing plans','Health records: doses, vaccinations and licks','Which camp each flock is in, shown on the map']},
+ {t:'Animals and grazing',i:'M6 14c0-4 3-6 6-6s6 2 6 6-3 5-6 5-6-1-6-5zm2-6l-2-3m10 3l2-3',l:['Flocks and herds with a tag mark, description and head count','Lambing or calving windows and shearing plans','Health records: doses, vaccinations and licks','A doses-due list, so the next dose or vaccination is not missed','Which camp each flock is in, shown on the map']},
  {t:'Rain, weather and predictions',i:'M7 15a4 4 0 0 1 .5-8A6 6 0 0 1 19 9a3 3 0 0 1-1 6zm1 3l-1 2m5-2l-1 2m5-2l-1 2',l:['Rain gauge records for every gauge on the farm','Forecast on Home, so spraying waits for a calm day','Predictions for the season and livestock numbers','Weather and price alerts on Home']},
- {t:'Store, vehicles and diesel',i:'M3 16V9h11v7m0-5h4l3 3v2M7 19a2 2 0 1 0 0-.1M18 19a2 2 0 1 0 0-.1',l:['Stock of seed, fertiliser, chemicals and spares, taken out as they are used','Vehicles and implements with their diesel and services','Everything in the store can be booked to the field or vehicle that used it']},
+ {t:'Store, vehicles and diesel',i:'M3 16V9h11v7m0-5h4l3 3v2M7 19a2 2 0 1 0 0-.1M18 19a2 2 0 1 0 0-.1',l:['Stock of seed, fertiliser, chemicals and spares, taken out as they are used','Stock-take: count the shelf and the app corrects its numbers','Season totals of each product used','Vehicles and implements with their diesel and services','Everything in the store can be booked to the field or vehicle that used it']},
  {t:'Geology and groundwater on your farm',i:'M3 18l5-8 4 5 3-4 6 7z',l:['Map layers over your own fields: rock types, height lines, streams, wet valley floors and ridges','The five spots on your land most likely to hold water, ranked, each with its reason','Made for any farm with one button, from free satellite heights and geological maps','Take it to a geohydrologist before you pay for a site visit or drilling']},
- {t:'Water network',i:'M12 3c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z',l:['Boreholes, windpumps, dams, JoJo tanks, taps and valves on their own map','Pipes drawn where they run, with size and material','A how-it-works note on every valve and tap','Level checks now, sensors later, and a “will water flow?” height check']},
+ {t:'Water network',i:'M12 3c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z',l:['Boreholes, windpumps, dams, JoJo tanks, taps and valves on their own map','Pipes drawn where they run, with size and material','A how-it-works note on every valve and tap','Shown on the main map too, next to fields and camps','Level checks by hand, a ready slot for level sensors, and a “will water flow?” height check']},
  {t:'Everyday ease',i:'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zm-6 9a6 6 0 0 0 12 0m-6 6v3',l:['🎤 voice notes on every note box','Dates shown the South African way, 31/03/2027','Opens fast with the last-seen farm data, even on weak signal','A computer layout with a side menu and map panel']},
- {t:'Getting started',i:'M5 12l4 4 10-10',l:['A first-time wizard: farm name, map position, crops and animals','Welcome tour for new people and a "What’s new" tour after updates','Any farm can sign up and set itself up','A built-in way to send feedback on what should be better']},
+ {t:'Getting started',i:'M5 12l4 4 10-10',l:['A first-time wizard: farm name, map position, crops and animals','Welcome tour for new people and a "What’s new" tour after updates','Any farm can sign up and set itself up','Invite workers on WhatsApp, with the steps to log in','A built-in way to send feedback on what should be better']},
 ];
 document.getElementById('cards').innerHTML=cards.map(c=>`<div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--green)"><path d="${c.i}"/></svg>${c.t}</h3><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 

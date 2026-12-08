@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const fx = require('./fixtures.json');
 const FARM = fx.farm, UID = 'd439c69e-91a6-4922-8964-bdf5a4bc1fa3';
-const user = { id: UID, aud: 'authenticated', role: 'authenticated', email: 'owner@example.com', user_metadata: process.env.TOUR === 'new' ? { full_name: 'Nicholas' } : process.env.TOUR === 'old' ? { tour_seen: true, full_name: 'Nicholas' } : { tour_seen: true, tour_version: 99, full_name: 'Nicholas' }, app_metadata: {}, created_at: '2026-10-01T00:00:00Z' };
+const user = { id: UID, aud: 'authenticated', role: 'authenticated', email: 'owner@example.com', user_metadata: process.env.TOUR === 'new' ? { full_name: 'Nicholas' } : process.env.TOUR === 'old' ? { tour_seen: true, tour_version: +(process.env.TOURV || 1), full_name: 'Nicholas' } : { tour_seen: true, tour_version: 99, full_name: 'Nicholas' }, app_metadata: {}, created_at: '2026-10-01T00:00:00Z' };
 const session = { access_token: 'x', refresh_token: 'y', token_type: 'bearer', expires_in: 360000, expires_at: Math.floor(Date.now()/1000) + 360000, user };
 const groups = [
  ['Dohne Merino ooie','sheep','Dohne Merino','ewes',500],['Dohne Merino ramme','sheep','Dohne Merino','rams',12],

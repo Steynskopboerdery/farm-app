@@ -65,6 +65,12 @@ Keep it short and up to date: add a line when something is built, fixed or decid
 - **Bank (3 Dec):** Menu → Bank. Payment files (CSV) for wages and suppliers, uploaded in the bank's own business
   banking and approved there with the PIN. Bank statement CSV import, matched to receipts, costs and wages.
   Nicholas's banks: Capitec, FNB, ABSA, Nedbank; 1 to 20 people on the payroll.
+- **Added 8 Dec 2026 (details in the dated lines below):** Water section (points, pipes, valve notes, levels, sensor
+  readings slot, "will water flow?" check; also a layer on the main map); record templates and 💉 doses due; store
+  stock-take and season spray totals; soil tests with N/P/K/lime starting points; plant checks from a photo; trace field
+  outlines from the satellite (all or one field); WhatsApp invites; usage tracking; spray conditions filled in by
+  themselves (forecast for today, saved hourly weather for the last 2 days); wide computer layout with form boxes side
+  by side; snapping to other outlines off on the Map. "What's new" tour version 6 lists these for existing users.
 - **Desk study maps (22 Nov, farm map redone 8 Dec):** `maps/` folder: regional geology and Spitskop farm map (PNG + HTML; the farm HTML needs internet for the satellite photo).
 
 - **Skills (3 Dec):** `.claude/skills/` holds six saved routines for Claude (publish, database change, new feature, browser test, loading farm data, handover notes). They work in cloud chats and on a laptop after cloning the repo.
@@ -132,3 +138,4 @@ Keep it short and up to date: add a line when something is built, fixed or decid
 - 2026-12-08: Forms on computer screens fill the width again but put boxes side by side (3 a row, also inside form panels such as spray conditions and a new invoice customer); notes, templates and choice buttons keep a whole row; Save buttons are normal size. Phones unchanged (one box a row).
 - 2026-12-08: Spray conditions fill in by themselves for past sprays too: the server saves each farm's weather every hour (table `weather_log`, cron `farm-weather-log` at :07, notify mode `weather_log`, MET Norway, free). The spray form uses the forecast for today onwards and the saved weather for earlier times (weather_source 'logged'); clears auto-filled numbers if the date moves to a time with nothing saved. Saved weather starts 8 Dec 2026; older sprays are typed in. Gusts are often empty in MET Norway's data for this area.
 - 2026-12-08: Weather log now keeps only the last 2 days (Nicholas: keep only what records need). The hourly cron deletes older hours first; each spray keeps its own copy of the conditions.
+- 2026-12-08: "What's new" tour version 6 (EN/AF): templates and doses due, spray weather, plant check, soil tests (owners), satellite tracing (owners), stock-take (owners), WhatsApp invites (owners). Brochure `docs/farmplans-pitch.html` and its public Claude page updated: these moved out of "Coming soon"; only John Deere import, prescriptions, crop health history and live water levels (sensor test) remain there. Test script: `TOUR=old TOURV=5` shows the What's new for someone on version 5.
