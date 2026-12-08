@@ -724,8 +724,6 @@ details summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
   .page { max-width: 1600px; padding: 24px 40px; }
   .page.home { max-width: 1600px; }
   .page.narrow { max-width: 440px; }
-  /* pages that are a form (add a spray, an animal, a receipt...) stay a comfortable width */
-  .page.form-page, .page:has(> form) { max-width: 860px; }
   .home .hero.hero-photo { min-height: 240px; border-radius: 22px; }
   .home .hero-gear { display: none; }
   .home-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
@@ -892,3 +890,14 @@ fieldset.chips legend { width: 100%; margin-bottom: 4px; padding: 0; }
 .pill.sure-high { background: #2ecc40; color: #062; }
 .pill.sure-medium { background: #ffcc00; color: #5a4300; }
 .pill.sure-low { background: #ff6bd6; color: #5a0047; }
+
+/* Computer screens: forms use the width by putting boxes side by side (3 a row), also inside the panels of a form.
+   Anything that is not a plain box (headings, templates, choice buttons, notes, help text) keeps a whole row;
+   buttons are normal size instead of a bar across the screen. */
+@media (min-width: 1100px) {
+  .page :is(form.stack, form .card.stack, form .subcard.stack, form fieldset.stack, form.card.stack) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 20px; align-items: start; }
+  .page :is(form.stack, form .card.stack, form .subcard.stack, form fieldset.stack) > * { grid-column: 1 / -1; margin: 0; }
+  .page :is(form.stack, form .card.stack, form .subcard.stack, form fieldset.stack) > label:not(.check):not(:has(textarea)) { grid-column: auto; }
+  .page :is(form.stack, form .card.stack, form .subcard.stack, form fieldset.stack) > .grid2 { grid-column: span 2; }
+  .page :is(form.stack, form .card.stack, form .subcard.stack, form fieldset.stack) > button.btn { justify-self: start; min-width: 260px; }
+}
