@@ -614,11 +614,11 @@ export function MapPage() {
               <span><strong>💧 {t('w_layer')}</strong><span className="tiny muted block">{t('w_layerNote')}</span></span>
             </label>
           )}
-          {!!greens.data?.size && (
+          {areas.some((a) => a.boundary && !a.isSample) && (
             <label className="layer-row">
-              <input type="checkbox" checked={shownLayers.includes(GREEN_LAYER)} onChange={() => toggleLayer(GREEN_LAYER)} />
+              <input type="checkbox" disabled={!greens.data?.size} checked={!!greens.data?.size && shownLayers.includes(GREEN_LAYER)} onChange={() => toggleLayer(GREEN_LAYER)} />
               <span className="layer-swatches">{[0.15, 0.4, 0.6, 0.85].map((v) => <i key={v} style={{ background: `rgb(${ndviColour(v).join(',')})` }} />)}</span>
-              <span><strong>🌱 {t('chh_layer')}</strong><span className="tiny muted block">{t('chh_layerNote')}</span></span>
+              <span><strong>🌱 {t('chh_layer')}</strong><span className="tiny muted block">{greens.data?.size ? t('chh_layerNote') : isOwner ? t('chh_layerEmptyOwner') : t('chh_layerEmpty')}</span></span>
             </label>
           )}
           {isOwner && areas.some((a) => a.boundary && !a.isSample) && (

@@ -144,6 +144,12 @@ const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inve
       console.log('jobs visible after', Date.now() - t0, 'ms on very slow signal');
       await page.screenshot({ path: name + '.png' }); global.SLOW = false; continue;
     }
+    if (full === 'layers') {
+      await page.locator('.map-tools button', { hasText: /Layers|Lae/ }).click(); await page.waitForTimeout(600);
+      const row = page.locator('.layer-row', { hasText: /greenness|groenheid/i }); await row.scrollIntoViewIfNeeded();
+      console.log('row:', (await row.innerText()).replace(/\n/g, ' / '), '| disabled:', await row.locator('input').isDisabled());
+      await page.screenshot({ path: name + '.png' }); continue;
+    }
     if (full === 'geo') {
       await page.locator('.map-tools button', { hasText: /Layers|Lae/ }).click(); await page.waitForTimeout(500);
       await page.screenshot({ path: name + '_before.png' });
