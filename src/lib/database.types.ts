@@ -799,6 +799,47 @@ export type Database = {
           },
         ]
       }
+      crop_health: {
+        Row: {
+          area_id: string
+          area_kind: string
+          cloud: number | null
+          created_at: string
+          date: string
+          farm_id: string
+          ndvi: number
+          scene_id: string | null
+        }
+        Insert: {
+          area_id: string
+          area_kind: string
+          cloud?: number | null
+          created_at?: string
+          date: string
+          farm_id: string
+          ndvi: number
+          scene_id?: string | null
+        }
+        Update: {
+          area_id?: string
+          area_kind?: string
+          cloud?: number | null
+          created_at?: string
+          date?: string
+          farm_id?: string
+          ndvi?: number
+          scene_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crop_health_farm_id_fkey"
+            columns: ["farm_id"]
+            isOneToOne: false
+            referencedRelation: "farms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       customers: {
         Row: {
           address: string | null

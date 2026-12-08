@@ -5,7 +5,7 @@ import { insideRing } from './calc/affine'
 import { isCloudy, ndvi } from './calc/cropHealth'
 import type { Stack } from './calc/traceField'
 import { fromUtm, tileFor, toUtm } from './calc/utm'
-import { listPictures, readBand } from './sentinel'
+import { listPictures, readBand, realOffset } from './sentinel'
 
 const STORE = 'https://sentinel-cogs.s3.us-west-2.amazonaws.com'
 const ROOT = 'sentinel-s2-l2a-cogs'
@@ -66,10 +66,11 @@ export async function loadStack(points: LngLat[], opts: { marginM?: number; mont
 
     const meta = await fetch(`${base}/${pic.id}.json`).then((r) => r.json()).catch(() => null) as { assets?: Record<string, { 'raster:bands'?: { scale?: number; offset?: number }[] }> } | null
     const band = meta?.assets?.red?.['raster:bands']?.[0]
-    const offsetDn = -((band?.offset ?? (pic.date >= '2022-01-25' ? -0.1 : 0)) / (band?.scale ?? 0.0001))
-    const refl = (dn: number) => (dn > 0 ? Math.max(0, dn - offsetDn) / 10000 : NaN)
+    const saidDn = -((band?.offset ?? (pic.date >= '2022-01-25' ? -0.1 : 0)) / (band?.scale ?? 0.0001))
 
     const [red, nir] = await Promise.all([readBand(`${base}/B04.tif`, minE, maxE, minN, maxN), readBand(`${base}/B08.tif`, minE, maxE, minN, maxN)])
+    const offsetDn = realOffset(saidDn, [red.data, nir.data])
+    const refl = (dn: number) => (dn > 0 ? Math.max(0, dn - offsetDn) / 10000 : NaN)
     const cols = red.width, rows = red.data.length / red.width
     const g: Grid = { zone: tile.zone, south, west: red.ox + red.c0 * red.res, north: red.oy - red.r0 * red.res, res: red.res, cols, rows }
     if (grid && (grid.cols !== cols || grid.rows !== rows || grid.west !== g.west || grid.north !== g.north)) continue

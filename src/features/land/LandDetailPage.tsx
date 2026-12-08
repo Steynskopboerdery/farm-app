@@ -86,7 +86,7 @@ export function LandDetailPage() {
 
       {!isField && <PlaceAnimals placeKind="camp" placeId={id!} hectares={record.hectares} />}
 
-      <CropHealthCard key={id} boundary={boundary} />
+      <CropHealthCard key={id} boundary={boundary} areaId={id} areaKind={isField ? 'field' : 'camp'} />
 
       {isField && <PlantChecksCard key={`pc-${id}`} fieldId={id!} />}
 

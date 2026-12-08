@@ -47,6 +47,17 @@ export async function listPictures(tile: { zone: number; band: string; square: s
   return out
 }
 
+/**
+ * The brightness shift of a picture's numbers. Newer pictures say their numbers are stored 1000 higher, but in this
+ * store some are not: a real shifted picture can have no value under 1000 (other than 0, "no data"), so if any band
+ * has one, the shift is not there.
+ */
+export function realOffset(saidDn: number, bands: ArrayLike<number>[]): number {
+  if (saidDn <= 0) return 0
+  for (const b of bands) for (let i = 0; i < b.length; i++) if (b[i] > 0 && b[i] < saidDn) return 0
+  return saidDn
+}
+
 export interface Band { data: ArrayLike<number>; width: number; c0: number; r0: number }
 
 export async function readBand(url: string, minE: number, maxE: number, minN: number, maxN: number): Promise<Band & { res: number; ox: number; oy: number }> {
@@ -95,13 +106,14 @@ export async function latestFieldPicture(boundary: Polygon | MultiPolygon, opts:
 
     // Brightness scale and shift of this picture (newer pictures store values 1000 higher).
     const meta = await fetch(`${base}/${pic.id}.json`).then((r) => r.json()).catch(() => null) as { assets?: Record<string, { 'raster:bands'?: { scale?: number; offset?: number }[] }> } | null
-    const offsetDn = -((meta?.assets?.red?.['raster:bands']?.[0]?.offset ?? (pic.date >= '2022-01-25' ? -0.1 : 0)) / (meta?.assets?.red?.['raster:bands']?.[0]?.scale ?? 0.0001))
-    const refl = (dn: number) => (dn > 0 ? Math.max(0, dn + -offsetDn) : NaN)
+    const saidDn = -((meta?.assets?.red?.['raster:bands']?.[0]?.offset ?? (pic.date >= '2022-01-25' ? -0.1 : 0)) / (meta?.assets?.red?.['raster:bands']?.[0]?.scale ?? 0.0001))
 
     const [red, nir, re, nir20] = await Promise.all([
       readBand(`${base}/B04.tif`, minE, maxE, minN, maxN), readBand(`${base}/B08.tif`, minE, maxE, minN, maxN),
       readBand(`${base}/B05.tif`, minE, maxE, minN, maxN), readBand(`${base}/B8A.tif`, minE, maxE, minN, maxN),
     ])
+    const offsetDn = realOffset(saidDn, [red.data, nir.data, re.data, nir20.data])
+    const refl = (dn: number) => (dn > 0 ? Math.max(0, dn - offsetDn) : NaN)
     const cols = red.width, rows = red.data.length / red.width
     const outNdvi = new Float32Array(cols * rows).fill(NaN)
     const outNdre = new Float32Array(cols * rows).fill(NaN)

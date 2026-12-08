@@ -1,7 +1,6 @@
 import L from './leafletGlobal'
 import '@geoman-io/leaflet-geoman-free'
 import '@geoman-io/leaflet-geoman-free/dist/leaflet-geoman.css'
-import { useQueryClient } from '@tanstack/react-query'
 import type { MultiPolygon, Polygon } from 'geojson'
 import 'leaflet/dist/leaflet.css'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -10,7 +9,7 @@ import { ErrorText, SampleBadge } from '../../components/ui'
 import { useFarm, useFarmId } from '../../farm/FarmProvider'
 import { hectaresFromBoundary, type Boundary } from '../../lib/calc/area'
 import { CAMP_COLOUR, cropColour } from '../../lib/crops'
-import { formatHa } from '../../lib/format'
+import { formatDate, formatHa, formatNumber } from '../../lib/format'
 import { useI18n } from '../../lib/i18n'
 import { useCamps, useCurrentPlantings, useFields } from '../../lib/queries'
 import { supabase } from '../../lib/supabase'
@@ -27,6 +26,9 @@ import { buildLayer, LEGEND, loadShownLayers, saveShownLayers, useMapLayers } fr
 import { makeFarmLayers, type Progress } from '../../lib/terrain/makeLayers'
 import { useLatestChecks, useWaterPipes, useWaterPoints } from '../../lib/water'
 import { buildWaterLayer, WATER_LAYER } from '../water/waterLayer'
+import { greennessHistory, saveGreenness, savedKeys, useLatestGreenness } from '../../lib/greenness'
+import { ndviColour } from '../../lib/calc/cropHealth'
+import { useQueryClient } from '@tanstack/react-query'
 
 type Kind = 'field' | 'camp'
 interface Area { kind: Kind; id: string; name: string; hectares: number | null; boundary: Boundary | null; isSample: boolean; crop: string | null; grazing?: boolean }
@@ -180,6 +182,46 @@ export function MapPage() {
     waterRef.current = buildWaterLayer(wPoints.data ?? [], wPipes.data ?? [], wChecks.data?.latest ?? new Map(), (id) => navigate(`/water?point=${id}`), (k) => t(k as never)).addTo(map)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shownLayers, wPoints.data, wPipes.data, wChecks.data, hasWater])
+
+  // Crop greenness: each field and camp coloured by its newest saved greenness (crop health history).
+  const GREEN_LAYER = 'crop_greenness'
+  const greens = useLatestGreenness(farmId)
+  const greenRef = useRef<L.LayerGroup | null>(null)
+  const [greenBusy, setGreenBusy] = useState<string | null>(null)
+  useEffect(() => {
+    const map = mapRef.current
+    greenRef.current?.remove()
+    greenRef.current = null
+    if (!map || !shownLayers.includes(GREEN_LAYER) || !greens.data?.size) return
+    const g = L.layerGroup()
+    for (const a of areas) {
+      const v = greens.data.get(a.id)
+      if (!v || !a.boundary) continue
+      L.geoJSON(a.boundary as never, { interactive: true, pmIgnore: true, snapIgnore: true, style: { color: '#ffffff', weight: 1, fillColor: `rgb(${ndviColour(v.ndvi).join(',')})`, fillOpacity: 0.75 } } as never)
+        .bindTooltip(`${a.name}: ${t('chh_tip', { v: formatNumber(v.ndvi, 2, lang), date: formatDate(v.date, lang) })}`, { sticky: true })
+        .addTo(g)
+    }
+    greenRef.current = g.addTo(map)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shownLayers, greens.data, areas, lang])
+
+  async function updateAllGreenness() {
+    const list = areas.filter((a) => a.boundary && !a.isSample).map((a) => ({ id: a.id, kind: a.kind, boundary: a.boundary as never }))
+    if (!list.length) { setGreenBusy(t('gl_noFields')); return }
+    setGreenBusy(t('chh_looking'))
+    try {
+      const from = new Date(Date.now() - 240 * 86400000).toISOString().slice(0, 10)
+      const have = await savedKeys(farmId, from)
+      const rows = await greennessHistory(list, from, { have, onProgress: (done, total) => setGreenBusy(t('chh_busy', { done, total })) })
+      await saveGreenness(farmId, rows)
+      await qc.invalidateQueries({ queryKey: ['crop_health'] })
+      setGreenBusy(t('chh_updatedAll', { n: rows.length, f: new Set(rows.map((r) => r.area_id)).size }))
+      if (!shownLayers.includes(GREEN_LAYER)) toggleLayer(GREEN_LAYER)
+    } catch (e) {
+      const m = e instanceof Error ? e.message : String(e)
+      setGreenBusy(m === 'too-big' ? t('gl_tooBig') : t('ch_failed', { msg: m }))
+    }
+  }
 
   async function makeGeoLayers() {
     const drawn = areas.filter((a) => a.boundary && !a.isSample).map((a) => ({ name: a.name, hectares: a.hectares, boundary: a.boundary as never }))
@@ -571,6 +613,19 @@ export function MapPage() {
               <span className="layer-swatches"><i style={{ background: '#1565c0' }} /><i style={{ background: '#29b6f6' }} /></span>
               <span><strong>💧 {t('w_layer')}</strong><span className="tiny muted block">{t('w_layerNote')}</span></span>
             </label>
+          )}
+          {!!greens.data?.size && (
+            <label className="layer-row">
+              <input type="checkbox" checked={shownLayers.includes(GREEN_LAYER)} onChange={() => toggleLayer(GREEN_LAYER)} />
+              <span className="layer-swatches">{[0.15, 0.4, 0.6, 0.85].map((v) => <i key={v} style={{ background: `rgb(${ndviColour(v).join(',')})` }} />)}</span>
+              <span><strong>🌱 {t('chh_layer')}</strong><span className="tiny muted block">{t('chh_layerNote')}</span></span>
+            </label>
+          )}
+          {isOwner && areas.some((a) => a.boundary && !a.isSample) && (
+            <div className="geo-make">
+              <button className="btn small" disabled={!!greenBusy && /…$/.test(greenBusy)} onClick={() => void updateAllGreenness()}>🛰 {t('chh_updateAll')}</button>
+              {greenBusy && <p className="tiny">{greenBusy}</p>}
+            </div>
           )}
           {mapLayers.data?.[0]?.source && <p className="tiny muted">{t('mapLayersSource')}: {mapLayers.data[0].source}</p>}
           {isOwner && (

@@ -68,6 +68,7 @@ const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inve
     if (p.startsWith('/rest/v1/rpc/')) return json(p.endsWith('accept_invites') ? 0 : []);
     if (p.startsWith('/rest/v1/')) {
       const table = p.split('/')[3];
+      if (req.method() === 'POST' && table === 'crop_health') { const body = JSON.parse(req.postData() || '[]'); for (const r of [].concat(body)) { T.crop_health = (T.crop_health || []).filter((x) => !(x.area_id === r.area_id && x.date === r.date)).concat(r); } T.crop_health.sort((a, b) => a.date < b.date ? -1 : 1); return json([]); }
       if (req.method() !== 'GET' && req.method() !== 'HEAD') return json([]);
       let rows = T[table] || [];
       if (table === 'farm_members') rows = (url.searchParams.get('select')||'').includes('farm') ? [{ role: 'owner', permissions: {}, farm: FARM, created_at: FARM.created_at }] : [];
@@ -328,6 +329,31 @@ const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inve
         const next = sheet.getByRole('button', { name: /Next/ }); if (!(await next.count())) break; await next.click(); await page.waitForTimeout(200);
       }
       continue;
+    }
+    if (full === 'greenmap') {
+      // All fields' greenness from the real satellite store, then the coloured map layer.
+      await page.locator('.map-tools button', { hasText: /Layers|Lae/ }).click(); await page.waitForTimeout(500);
+      const t0 = Date.now();
+      await page.getByRole('button', { name: /Update greenness for all fields/ }).click();
+      await page.getByText(/^Done: |Could not/).waitFor({ timeout: 590000 });
+      console.log('took', Math.round((Date.now() - t0) / 1000), 's:', await page.locator('.geo-make p.tiny').allInnerTexts());
+      const rows = T.crop_health || []; console.log('rows', rows.length, 'fields', new Set(rows.map((r) => r.area_id)).size);
+      await page.waitForTimeout(1500); await page.screenshot({ path: name + '_sheet.png' });
+      await page.locator('.layer-sheet .btn.small[aria-label]').first().click().catch(() => {}); await page.waitForTimeout(1200);
+      await page.screenshot({ path: name + '.png' }); continue;
+    }
+    if (full === 'greenhist') {
+      // Season history for one field from the real satellite store; saved rows are kept in the mock.
+      const card = page.locator('section, .card', { hasText: 'Crop health' }).last();
+      await card.getByRole('button', { name: /Fill in from the satellite/ }).scrollIntoViewIfNeeded();
+      const t0 = Date.now();
+      await card.getByRole('button', { name: /Fill in from the satellite/ }).click();
+      await card.getByText(/new points added|Could not/).waitFor({ timeout: 280000 });
+      console.log('took', Math.round((Date.now() - t0) / 1000), 's:', await card.locator('.chh p.small').allInnerTexts());
+      console.log('rows:', JSON.stringify((T.crop_health || []).map((r) => [r.date, r.ndvi, r.cloud])));
+      await card.locator('.chh').scrollIntoViewIfNeeded(); await page.waitForTimeout(600);
+      const svg = card.locator('.chh svg'); if (await svg.count()) { const b = await svg.boundingBox(); await page.mouse.move(b.x + b.width * 0.5, b.y + b.height / 2); await page.waitForTimeout(300); }
+      await card.locator('.chh').screenshot({ path: name + '.png' }); continue;
     }
     if (full === 'crophealth') {
       // Real satellite pictures (sentinel-cogs on AWS, reachable from the build machine); Supabase stays mocked.

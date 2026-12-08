@@ -801,6 +801,15 @@ label.job-row { flex-direction: row; gap: 12px; cursor: pointer; align-items: fl
 .ch-legend { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .ch-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 6px; vertical-align: -2px; }
 .ch-table { width: 100%; border-collapse: collapse; }
+.chh { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px; }
+.chh h3 { margin: 0; font-size: 1rem; }
+.chh-chart svg { display: block; width: 100%; max-width: 640px; height: auto; touch-action: pan-y; }
+.chh-grid { stroke: var(--line); stroke-width: 1; }
+.chh-axis { fill: var(--muted); font-size: 10px; }
+.chh-line { fill: none; stroke: var(--brand-2); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chh-dot { fill: var(--brand-2); stroke: var(--card); stroke-width: 2; }
+.chh-cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chh-chart p { margin: 0 0 4px; }
 .ch-table th, .ch-table td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
 .ch-table td:not(:first-child), .ch-table th:not(:first-child) { text-align: right; }
 

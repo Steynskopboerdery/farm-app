@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { MultiPolygon, Polygon } from 'geojson'
 import { Section } from '../../components/ui'
@@ -5,14 +6,16 @@ import { addDays, todayIso } from '../../lib/calc/dates'
 import { daysUntil } from '../../lib/calc/livestock'
 import { ndviColour, nitrogenPlan, vigourWord, ZONE_COLOURS, zoneLimits, zoneOf } from '../../lib/calc/cropHealth'
 import { formatDate, formatNumber } from '../../lib/format'
-import { useI18n, type DictKey } from '../../lib/i18n'
+import { useI18n, type DictKey, type Lang } from '../../lib/i18n'
+import { useFarmId } from '../../farm/FarmProvider'
+import { greennessHistory, saveGreenness, useAreaGreenness, withoutOddReadings, type SavedGreen } from '../../lib/greenness'
 import { latestFieldPicture, listPictures, tileOfBoundary, type FieldPicture } from '../../lib/sentinel'
 
 /**
  * Crop health of one field from free Sentinel-2 satellite pictures, read on the phone (only the field's few kilobytes
  * are downloaded). Shows greenness, three zones within the field and a starting point for nitrogen per zone.
  */
-export function CropHealthCard({ boundary }: { boundary: Polygon | MultiPolygon | null }) {
+export function CropHealthCard({ boundary, areaId, areaKind = 'field' }: { boundary: Polygon | MultiPolygon | null; areaId?: string; areaKind?: 'field' | 'camp' }) {
   const { t, lang } = useI18n()
   const [pic, setPic] = useState<FieldPicture | null>(null)
   const [state, setState] = useState<'idle' | 'loading' | 'none' | 'error'>('idle')
@@ -22,6 +25,28 @@ export function CropHealthCard({ boundary }: { boundary: Polygon | MultiPolygon 
   const [base, setBase] = useState('')
   const [change, setChange] = useState(0.2)
   const today = todayIso()
+  const farmId = useFarmId()
+  const qc = useQueryClient()
+  const history = useAreaGreenness(areaId)
+  const [fill, setFill] = useState<{ done: number; total: number } | null>(null)
+  const [fillMsg, setFillMsg] = useState('')
+
+  // Season history: the field's greenness on every clear picture of the last 8 months, saved as small numbers.
+  async function fillHistory() {
+    if (!boundary || !areaId) return
+    setFill({ done: 0, total: 0 }); setFillMsg('')
+    try {
+      const have = new Set((history.data ?? []).map((r) => `${areaId}|${r.date}`))
+      const rows = await greennessHistory([{ id: areaId, kind: areaKind, boundary }], addDays(today, -240), { have, onProgress: (done, total) => setFill({ done, total }) })
+      await saveGreenness(farmId, rows)
+      await qc.invalidateQueries({ queryKey: ['crop_health'] })
+      setFillMsg(t('chh_added', { n: rows.length }))
+    } catch (e) {
+      setFillMsg(t('ch_failed', { msg: String((e as Error).message ?? e) }))
+    } finally {
+      setFill(null)
+    }
+  }
 
   // The newest clear picture, or the clearest one on or just before a chosen date.
   async function load(until?: string) {
@@ -56,6 +81,13 @@ export function CropHealthCard({ boundary }: { boundary: Polygon | MultiPolygon 
     for (let i = 0; i < src.length; i++) if (Number.isFinite(src[i])) { const z = zoneOf(src[i], lim); zones[i] = z; zoneHa[z] += pxHa }
     return { ndvi: mean(v), ndre: mean(r), zones, zoneHa }
   }, [pic])
+
+  // Every picture someone looks at is added to the field's history.
+  useEffect(() => {
+    if (!pic || !stats || !areaId || !Number.isFinite(stats.ndvi) || pic.cloudFraction > 0.2) return
+    void saveGreenness(farmId, [{ area_id: areaId, area_kind: areaKind, date: pic.date, ndvi: Math.round(stats.ndvi * 1000) / 1000, cloud: Math.round(pic.cloudFraction * 100) / 100, scene_id: pic.sceneId }])
+      .then(() => qc.invalidateQueries({ queryKey: ['crop_health'] })).catch(() => {})
+  }, [pic, stats, areaId]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!boundary) return <Section title={t('ch_title')}><p className="muted">{t('ch_noOutline')}</p></Section>
 
@@ -123,6 +155,19 @@ export function CropHealthCard({ boundary }: { boundary: Polygon | MultiPolygon 
         </>
       )}
 
+      {areaId && (
+        <div className="stack chh">
+          <h3>{t('chh_title')}</h3>
+          {(history.data?.length ?? 0) >= 2
+            ? <GreennessChart rows={history.data!} lang={lang} t={t} />
+            : <p className="small muted">{t('chh_empty')}</p>}
+          {fill
+            ? <p className="muted small">{fill.total ? t('chh_busy', { done: fill.done, total: fill.total }) : t('chh_looking')}</p>
+            : <button type="button" className="btn small" onClick={() => void fillHistory()}>🛰 {t('chh_fill')}</button>}
+          {fillMsg && <p className="small">{fillMsg}</p>}
+        </div>
+      )}
+
       {dates.length > 0 && (
         <label>{t('ch_older')}
           <select value={pic?.date ?? ''} onChange={(e) => void load(e.target.value || undefined)}>
@@ -157,4 +202,56 @@ function FieldCanvas({ pic, zones }: { pic: FieldPicture; zones: Int8Array | nul
     ctx.putImageData(img, 0, 0)
   }, [pic, zones])
   return <canvas ref={ref} className="ch-canvas" style={{ aspectRatio: `${pic.cols} / ${pic.rows}` }} />
+}
+
+/** The field's greenness through the season: one line, a dot per clear picture; tap or hover a dot for its date and value. */
+function GreennessChart({ rows: all, lang, t }: { rows: SavedGreen[]; lang: Lang; t: (k: DictKey, v?: Record<string, string | number>) => string }) {
+  const [hover, setHover] = useState<number | null>(null)
+  const { kept: rows, odd } = withoutOddReadings(all)
+  const W = 320, H = 150, L = 30, R = 10, T = 10, B = 24
+  const days = rows.map((r) => Date.parse(`${r.date}T00:00:00Z`) / 86400000)
+  const d0 = days[0], d1 = Math.max(days[days.length - 1], d0 + 30)
+  const x = (d: number) => L + ((d - d0) / (d1 - d0)) * (W - L - R)
+  const y = (v: number) => T + (1 - Math.max(0, Math.min(1, v))) * (H - T - B)
+  const path = rows.map((r, i) => `${i ? 'L' : 'M'}${x(days[i]).toFixed(1)},${y(r.ndvi).toFixed(1)}`).join('')
+  // a few month labels along the bottom
+  const ticks: { d: number; label: string }[] = []
+  const start = new Date(d0 * 86400000)
+  for (let m = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 1)); m.getTime() / 86400000 <= d1; m.setUTCMonth(m.getUTCMonth() + 1)) {
+    ticks.push({ d: m.getTime() / 86400000, label: m.toLocaleDateString(lang === 'af' ? 'af-ZA' : 'en-ZA', { month: 'short', timeZone: 'UTC' }) })
+  }
+  const step = Math.ceil(ticks.length / 6)
+  const pick = (clientX: number, el: SVGSVGElement) => {
+    const box = el.getBoundingClientRect()
+    const px = ((clientX - box.left) / box.width) * W
+    let best = 0
+    rows.forEach((_, i) => { if (Math.abs(x(days[i]) - px) < Math.abs(x(days[best]) - px)) best = i })
+    setHover(best)
+  }
+  const h = hover != null ? rows[hover] : rows[rows.length - 1]
+  return (
+    <div className="chh-chart">
+      <p className="small"><strong>{formatDate(h.date, lang)}</strong>: {t(`ch_v_${vigourWord(h.ndvi)}` as DictKey)} <span className="muted">(NDVI {formatNumber(h.ndvi, 2, lang)})</span></p>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t('chh_title')}
+        onPointerMove={(e) => pick(e.clientX, e.currentTarget)} onPointerDown={(e) => pick(e.clientX, e.currentTarget)} onPointerLeave={() => setHover(null)}>
+        {[0, 0.5, 1].map((v) => (
+          <g key={v}>
+            <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} className="chh-grid" />
+            <text x={L - 6} y={y(v) + 4} textAnchor="end" className="chh-axis">{v === 0.5 ? formatNumber(0.5, 1, lang) : v}</text>
+          </g>
+        ))}
+        {ticks.filter((_, i) => i % step === 0).map((tk) => <text key={tk.d} x={x(tk.d)} y={H - 6} textAnchor="middle" className="chh-axis">{tk.label}</text>)}
+        <path d={path} className="chh-line" />
+        {rows.map((r, i) => <circle key={r.date} cx={x(days[i])} cy={y(r.ndvi)} r={hover === i ? 5.5 : 4} className="chh-dot" />)}
+        {hover != null && <line x1={x(days[hover])} x2={x(days[hover])} y1={T} y2={H - B} className="chh-cross" />}
+      </svg>
+      {odd.length > 0 && <p className="tiny muted">{t('chh_odd', { n: odd.length })}</p>}
+      <details className="small">
+        <summary>{t('chh_table')}</summary>
+        <table className="ch-table"><thead><tr><th>{t('date')}</th><th>NDVI</th><th>{t('ch_vigour')}</th></tr></thead>
+          <tbody>{[...all].reverse().map((r) => <tr key={r.date} className={odd.includes(r) ? 'muted' : ''}><td>{formatDate(r.date, lang)}</td><td>{formatNumber(r.ndvi, 2, lang)}</td><td>{t(`ch_v_${vigourWord(r.ndvi)}` as DictKey)}</td></tr>)}</tbody>
+        </table>
+      </details>
+    </div>
+  )
 }
