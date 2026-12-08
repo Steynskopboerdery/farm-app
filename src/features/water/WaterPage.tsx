@@ -86,7 +86,7 @@ export function WaterPage() {
     if (!g) return
     g.clearLayers()
     const outlines = [...(fields.data ?? []), ...(camps.data ?? [])].filter((a) => a.boundary_geojson)
-    for (const a of outlines) L.geoJSON(a.boundary_geojson as never, { interactive: false, style: { color: '#ffffff', weight: 1.5, opacity: 0.7, fill: false } }).addTo(g)
+    for (const a of outlines) L.geoJSON(a.boundary_geojson as never, { interactive: false, snapIgnore: true, pmIgnore: true, style: { color: '#ffffff', weight: 1.5, opacity: 0.7, fill: false } }).addTo(g)
     for (const p of pipes.data ?? []) {
       L.geoJSON(p.line as never, { style: { color: PIPE_COLOUR[p.kind] ?? '#1565c0', weight: Math.min(8, 3 + (p.diameter_mm ?? 25) / 25), opacity: 0.95 } })
         .on('click', (e) => { L.DomEvent.stopPropagation(e); if (modeRef.current.k === 'view') setSheet({ k: 'pipe', id: p.id }) })

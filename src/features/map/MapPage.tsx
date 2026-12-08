@@ -123,7 +123,8 @@ export function MapPage() {
     groupRef.current = L.featureGroup().addTo(map)
     pinGroupRef.current = L.layerGroup().addTo(map)
     // Our own help text replaces Geoman's English-only hints.
-    map.pm.setGlobalOptions({ allowSelfIntersection: false, snappable: true, tooltips: false })
+    // no snapping: a new or edited outline must not jump onto a neighbouring field's line (Nicholas, 8 Dec 2026)
+    map.pm.setGlobalOptions({ allowSelfIntersection: false, snappable: false, tooltips: false })
     mapRef.current = map
     return () => {
       map.remove()
@@ -348,7 +349,7 @@ export function MapPage() {
       setPending({ geometry, ha: hectaresFromBoundary(geometry) })
       setMode('assign')
     })
-    map.pm.enableDraw('Polygon', { templineStyle: { color: '#ffdd00' }, hintlineStyle: { color: '#ffdd00', dashArray: '5 5' }, pathOptions: { color: '#ffdd00' } })
+    map.pm.enableDraw('Polygon', { snappable: false, templineStyle: { color: '#ffdd00' }, hintlineStyle: { color: '#ffdd00', dashArray: '5 5' }, pathOptions: { color: '#ffdd00' } })
   }
 
   function cancelDrawing() {
@@ -410,7 +411,7 @@ export function MapPage() {
     const layer = layersRef.current.get(`${selected.kind}:${selected.id}`)
     if (!layer) return
     layer.closeTooltip()
-    layer.pm.enable({ allowSelfIntersection: false })
+    layer.pm.enable({ allowSelfIntersection: false, snappable: false })
     setRemoveDots(false)
     setCutting(false)
     setCutProblem(false)
@@ -426,11 +427,11 @@ export function MapPage() {
     if (!layer) return
     const on = !removeDots
     layer.pm.disable()
-    layer.pm.enable({ allowSelfIntersection: false, removeVertexOn: on ? 'click' : 'contextmenu', draggable: !on } as L.PM.EditModeOptions)
+    layer.pm.enable({ allowSelfIntersection: false, snappable: false, removeVertexOn: on ? 'click' : 'contextmenu', draggable: !on } as L.PM.EditModeOptions)
     setRemoveDots(on)
   }
 
-  const editOptions = () => ({ allowSelfIntersection: false, removeVertexOn: removeDots ? 'click' : 'contextmenu', draggable: !removeDots } as L.PM.EditModeOptions)
+  const editOptions = () => ({ allowSelfIntersection: false, snappable: false, removeVertexOn: removeDots ? 'click' : 'contextmenu', draggable: !removeDots } as L.PM.EditModeOptions)
 
   /** Draw an area inside the field that cannot be used; it becomes a hole, so the hectares only count usable land. */
   function startCut() {
@@ -449,7 +450,7 @@ export function MapPage() {
       setCutting(false)
       layer.pm.enable(editOptions())
     })
-    map.pm.enableDraw('Polygon', { templineStyle: { color: '#ff7a00' }, hintlineStyle: { color: '#ff7a00', dashArray: '5 5' }, pathOptions: { color: '#ff7a00' } })
+    map.pm.enableDraw('Polygon', { snappable: false, templineStyle: { color: '#ff7a00' }, hintlineStyle: { color: '#ff7a00', dashArray: '5 5' }, pathOptions: { color: '#ff7a00' } })
   }
 
   function cancelCut() {
@@ -471,7 +472,7 @@ export function MapPage() {
     layer.pm.disable()
     layer.setLatLngs(thin(layer.getLatLngs() as Nested) as L.LatLng[][])
     thinTol.current = Math.min(thinTol.current * 2, 24)
-    layer.pm.enable({ allowSelfIntersection: false, removeVertexOn: removeDots ? 'click' : 'contextmenu', draggable: !removeDots } as L.PM.EditModeOptions)
+    layer.pm.enable({ allowSelfIntersection: false, snappable: false, removeVertexOn: removeDots ? 'click' : 'contextmenu', draggable: !removeDots } as L.PM.EditModeOptions)
   }
 
   async function saveEditing() {
