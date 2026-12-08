@@ -28,6 +28,7 @@ import { InventoryPage } from './features/inventory/InventoryPage'
 import { ItemPage } from './features/inventory/ItemPage'
 import { VehiclePage, VehiclesPage } from './features/vehicles/VehiclesPage'
 import { PinsPage } from './features/map/PinsPage'
+import { WaterPage } from './features/water/WaterPage'
 import { ExportPage } from './features/export/ExportPage'
 import { TeamPage } from './features/team/TeamPage'
 import { StaffPage } from './features/team/StaffPage'
@@ -97,6 +98,7 @@ export default function App() {
           <Route path="vehicles" element={<VehiclesPage />} />
           <Route path="vehicles/:id" element={<VehiclePage />} />
           <Route path="pins" element={<PinsPage />} />
+          <Route path="water" element={<WaterPage />} />
           <Route path="export" element={<ExportPage />} />
           <Route path="team" element={<TeamPage />} />
           <Route path="team/staff/:id" element={<StaffPage />} />

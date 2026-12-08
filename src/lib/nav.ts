@@ -12,6 +12,7 @@ export const NAV_GROUPS: NavGroup[] = [
   { title: 'nav_g_farm', items: [
     { to: '/', label: 'navHome', emoji: '🏠' },
     { to: '/map', label: 'navMap', emoji: '🗺️', area: 'map' },
+    { to: '/water', label: 'area_water', emoji: '💧', area: 'water' },
     { to: '/land', label: 'nav_fields', emoji: '🌾', area: 'fields' },
     { to: '/rain', label: 'rainTitle', emoji: '🌧️', area: 'rain' },
     { to: '/weather', label: 'weather', emoji: '⛅', area: 'weather' },

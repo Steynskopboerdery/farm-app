@@ -9,6 +9,7 @@ import { afPay, enPay } from './i18n-pay'
 import { afFeedback, enFeedback } from './i18n-feedback'
 import { afNav, enNav } from './i18n-nav'
 import { afCropHealth, enCropHealth } from './i18n-crophealth'
+import { afWater, enWater } from './i18n-water'
 
 export type Lang = 'en' | 'af'
 
@@ -264,6 +265,7 @@ const en = {
   area_inventory: 'Store',
   area_vehicles: 'Tractors & fuel',
   area_pins: 'Map pins',
+  area_water: 'Water',
   area_grazing: 'Grazing & pasture',
   area_team: 'Team & leave',
   area_chat: 'Messages',
@@ -762,6 +764,7 @@ const en = {
   ...enFeedback,
   ...enNav,
   ...enCropHealth,
+  ...enWater,
   ...enTeam,
   ...enOutlook,
   ...enBudget,
@@ -1014,6 +1017,7 @@ const af: Record<DictKey, string> = {
   area_inventory: 'Stoor',
   area_vehicles: 'Trekkers & brandstof',
   area_pins: 'Kaartspelde',
+  area_water: 'Water',
   area_grazing: 'Weiding',
   area_team: 'Span & verlof',
   area_chat: 'Boodskappe',
@@ -1510,6 +1514,7 @@ const af: Record<DictKey, string> = {
   ...afFeedback,
   ...afNav,
   ...afCropHealth,
+  ...afWater,
   ...afTeam,
   ...afOutlook,
   ...afBudget,

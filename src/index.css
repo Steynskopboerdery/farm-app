@@ -795,3 +795,36 @@ label.job-row { flex-direction: row; gap: 12px; cursor: pointer; align-items: fl
 .ch-table { width: 100%; border-collapse: collapse; }
 .ch-table th, .ch-table td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
 .ch-table td:not(:first-child), .ch-table th:not(:first-child) { text-align: right; }
+
+/* Water page */
+.water-map-wrap { position: relative; }
+.water-map { height: min(58vh, 520px); border-radius: 14px; overflow: hidden; }
+.water-hint { position: absolute; left: 8px; right: 8px; top: 8px; z-index: 500; background: #fff; border-radius: 12px; padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+.water-hint span { flex: 1 1 180px; font-weight: 600; }
+.water-pin span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 2.5px solid #1565c0; font-size: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.water-pin.warn span { border-color: #d84315; background: #fff3e0; }
+.water-page .chips { flex-wrap: wrap; overflow: visible; }
+.btn-row.wrap { flex-wrap: wrap; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.level-bar { position: relative; height: 18px; margin-top: 6px; border-radius: 9px; background: #e3eef8; overflow: hidden; }
+.level-bar.big { height: 26px; }
+.level-bar i { position: absolute; inset: 0 auto 0 0; background: #42a5f5; }
+.level-bar span { position: relative; padding-left: 8px; font-size: 13px; font-weight: 700; line-height: 18px; }
+.level-bar.big span { line-height: 26px; }
+.pipe-swatch { display: inline-block; width: 22px; height: 6px; border-radius: 3px; flex: none; vertical-align: middle; }
+.how-it-works { background: #e8f4fd; border-radius: 10px; padding: 10px 12px; }
+.water-total { margin: 0; }
+.flow-verdict { border-radius: 12px; padding: 10px 12px; font-weight: 650; }
+.flow-verdict.gravity { background: #e8f5e9; }
+.flow-verdict.hump { background: #fff8e1; }
+.flow-verdict.pump { background: #ffebee; }
+svg.profile { width: 100%; height: 170px; display: block; }
+svg.profile text { font-size: 12px; fill: var(--muted, #666); }
+svg.profile .grid { stroke: #ddd; }
+svg.profile .ground { fill: #c8b27d; opacity: .55; }
+svg.profile .ground-line { fill: none; stroke: #7a5c2e; stroke-width: 2; }
+svg.profile .water-level { stroke: #1e88e5; stroke-dasharray: 6 4; stroke-width: 1.5; }
+svg.profile .start { fill: #1e88e5; }
+svg.profile .end { fill: #d84315; }
+.phone-heights summary { cursor: pointer; font-weight: 650; min-height: 44px; display: flex; align-items: center; }
+.plain-list { margin: 0; padding-left: 18px; }

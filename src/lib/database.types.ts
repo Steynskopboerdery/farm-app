@@ -3423,6 +3423,168 @@ export type Database = {
           },
         ]
       }
+      water_checks: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          date: string
+          deleted_at: string | null
+          farm_id: string
+          id: string
+          level_pct: number | null
+          notes: string | null
+          reading: number | null
+          source: string
+          status: string
+          updated_at: string
+          water_point_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          date?: string
+          deleted_at?: string | null
+          farm_id: string
+          id?: string
+          level_pct?: number | null
+          notes?: string | null
+          reading?: number | null
+          source?: string
+          status?: string
+          updated_at?: string
+          water_point_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          date?: string
+          deleted_at?: string | null
+          farm_id?: string
+          id?: string
+          level_pct?: number | null
+          notes?: string | null
+          reading?: number | null
+          source?: string
+          status?: string
+          updated_at?: string
+          water_point_id?: string
+        }
+        Relationships: []
+      }
+      water_pipes: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          diameter_mm: number | null
+          farm_id: string
+          from_point_id: string | null
+          id: string
+          kind: string
+          line: Json
+          material: string | null
+          name: string
+          notes: string | null
+          to_point_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          diameter_mm?: number | null
+          farm_id: string
+          from_point_id?: string | null
+          id?: string
+          kind?: string
+          line: Json
+          material?: string | null
+          name: string
+          notes?: string | null
+          to_point_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          diameter_mm?: number | null
+          farm_id?: string
+          from_point_id?: string | null
+          id?: string
+          kind?: string
+          line?: Json
+          material?: string | null
+          name?: string
+          notes?: string | null
+          to_point_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      water_points: {
+        Row: {
+          capacity_litres: number | null
+          check_every_days: number | null
+          created_at: string
+          created_by: string | null
+          deleted_at: string | null
+          depth_m: number | null
+          farm_id: string
+          height_m: number | null
+          id: string
+          kind: string
+          lat: number
+          lng: number
+          name: string
+          notes: string | null
+          sensor_id: string | null
+          sensor_kind: string | null
+          stand_m: number | null
+          updated_at: string
+        }
+        Insert: {
+          capacity_litres?: number | null
+          check_every_days?: number | null
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          depth_m?: number | null
+          farm_id: string
+          height_m?: number | null
+          id?: string
+          kind?: string
+          lat: number
+          lng: number
+          name: string
+          notes?: string | null
+          sensor_id?: string | null
+          sensor_kind?: string | null
+          stand_m?: number | null
+          updated_at?: string
+        }
+        Update: {
+          capacity_litres?: number | null
+          check_every_days?: number | null
+          created_at?: string
+          created_by?: string | null
+          deleted_at?: string | null
+          depth_m?: number | null
+          farm_id?: string
+          height_m?: number | null
+          id?: string
+          kind?: string
+          lat?: number
+          lng?: number
+          name?: string
+          notes?: string | null
+          sensor_id?: string | null
+          sensor_kind?: string | null
+          stand_m?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       work_diary: {
         Row: {
           created_at: string

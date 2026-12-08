@@ -18,7 +18,18 @@ const FB = [
 groups[0].field_id = '003696e8-863a-4941-a880-c61e33274d08'; groups[0].tag = 'Rooi oorplaatjie'; groups[0].notes = 'Ou ooie, 4-6 jaar. Skeer voor lam.';
 const breeding_plans = [{ id: 'b1', farm_id: FARM.id, group_id: 'g0', joining_start_date: '2026-11-01', joining_end_date: '2026-12-15', expected_birth_start: '2027-03-31', expected_birth_end: '2027-05-14', group: { name: 'Dohne Merino ooie', species: 'sheep' }, deleted_at: null }];
 const shearing_plans = [{ id: 's1', farm_id: FARM.id, group_id: 'g0', planned_date: '2027-02-15', done_date: null, group: { name: 'Dohne Merino ooie' }, deleted_at: null }];
-const T = { breeding_plans, shearing_plans, app_feedback: process.env.ADMIN === '1' ? FB : [], fields: fx.fields, farms: [FARM], livestock_groups: groups, tasks };
+const wp = (id, kind, name, lat, lng, extra = {}) => ({ id, farm_id: FARM.id, kind, name, lat, lng, notes: null, check_every_days: null, capacity_litres: null, height_m: null, stand_m: null, depth_m: null, sensor_kind: null, sensor_id: null, created_at: '2026-12-08T08:00:00Z', updated_at: '2026-12-08T08:00:00Z', created_by: null, deleted_at: null, ...extra });
+const water_points = [
+  wp('w1', 'borehole', 'Boorgat by die huis', -34.3105, 20.3858, { depth_m: 80, sensor_kind: 'pressure', sensor_id: 'BG-1' }),
+  wp('w2', 'tank', 'JoJo op die bult', -34.3080, 20.3832, { capacity_litres: 10000, stand_m: 3, height_m: 196 }),
+  wp('w3', 'windpump', 'Windpomp Land 9', -34.3010, 20.3920, { depth_m: 45 }),
+  wp('w4', 'dam', 'Groot dam', -34.2960, 20.3950, { capacity_litres: 2500000 }),
+  wp('w5', 'valve', 'Klep by kraal', -34.3060, 20.3860, { notes: 'Draai die linkerhandvatsel toe om water na kamp 3 te stuur; maak albei oop vir die krippe by die kraal.' }),
+  wp('w6', 'trough', 'Krip kamp 3', -34.3030, 20.3890, { capacity_litres: 1500 }),
+];
+const water_checks = [['w2', 70, 'ok'], ['w4', 35, 'low'], ['w6', 90, 'ok']].map(([id, level_pct, status], i) => ({ id: 'c' + i, farm_id: FARM.id, water_point_id: id, date: '2026-12-07', status, level_pct, reading: null, notes: null, source: i === 0 ? 'sensor' : 'manual', created_at: '2026-12-07T08:00:00Z', updated_at: '2026-12-07T08:00:00Z', created_by: null, deleted_at: null }));
+const water_pipes = [{ id: 'p1', farm_id: FARM.id, name: 'Hooflyn na kraal', kind: 'main', diameter_mm: 50, material: '50 mm HDPE', line: { type: 'LineString', coordinates: [[20.3832, -34.3080], [20.3860, -34.3060], [20.3890, -34.3030]] }, from_point_id: 'w2', to_point_id: 'w6', notes: null, created_at: '2026-12-08T08:00:00Z', updated_at: '2026-12-08T08:00:00Z', created_by: null, deleted_at: null }];
+const T = { water_points, water_checks, water_pipes, breeding_plans, shearing_plans, app_feedback: process.env.ADMIN === '1' ? FB : [], fields: fx.fields, farms: [FARM], livestock_groups: groups, tasks };
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: +(process.env.VW||390), height: +(process.env.VH||844) }, deviceScaleFactor: +(process.env.DSF||2) });
@@ -98,6 +109,19 @@ const T = { breeding_plans, shearing_plans, app_feedback: process.env.ADMIN === 
       console.log('message:', await page.locator('.geo-make').innerText());
       console.log('saved layers:', global.SAVED.join(', '));
       await page.screenshot({ path: name + '.png' }); continue;
+    }
+    if (full === 'water') {
+      await page.waitForTimeout(1500);
+      console.log('pins on map:', await page.locator('.water-pin').count(), 'pipes:', await page.locator('path.leaflet-interactive').count());
+      await page.screenshot({ path: name + '_top.png' });
+      await page.screenshot({ path: name + '.png', fullPage: true });
+      await page.getByText('Klep by kraal').first().click(); await page.waitForTimeout(600);
+      await page.screenshot({ path: name + '_valve.png' });
+      await page.getByText('Hooflyn na kraal').last().click(); await page.waitForTimeout(400);
+      await page.locator('button', { hasText: /Height check|Hoogtetoets/ }).click();
+      await page.locator('.flow-verdict').waitFor({ timeout: 60000 });
+      console.log('verdict:', await page.locator('.flow-verdict').innerText());
+      await page.locator('.height-check').screenshot({ path: name + '_check.png' }); continue;
     }
     if (full === 'dots') {
       await page.locator('.map-panel-list button', { hasText: 'Land 7 ' }).first().click(); await page.waitForTimeout(1500);

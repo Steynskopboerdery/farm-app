@@ -7,12 +7,12 @@ export type Role = 'owner' | 'worker'
 export type Permission = 'field_records' | 'animal_records' | 'tasks' | 'pasture'
 export const PERMISSIONS: Permission[] = ['field_records', 'animal_records', 'tasks', 'pasture']
 /** Parts of the app an owner can show or hide for each worker. Money and staff details are never shown to workers. */
-export type Area = 'fields' | 'animals' | 'map' | 'weather' | 'outlook' | 'rain' | 'inventory' | 'vehicles' | 'pins' | 'grazing' | 'team' | 'chat'
-export const AREAS: Area[] = ['fields', 'animals', 'map', 'weather', 'outlook', 'rain', 'inventory', 'vehicles', 'pins', 'grazing', 'team', 'chat']
+export type Area = 'fields' | 'animals' | 'map' | 'weather' | 'outlook' | 'rain' | 'inventory' | 'vehicles' | 'pins' | 'grazing' | 'team' | 'chat' | 'water'
+export const AREAS: Area[] = ['fields', 'animals', 'map', 'weather', 'outlook', 'rain', 'inventory', 'vehicles', 'pins', 'grazing', 'team', 'chat', 'water']
 /** Which area a page belongs to, by the start of its address. */
 export const AREA_OF_PATH: [string, Area][] = [
   ['/land', 'fields'], ['/livestock', 'animals'], ['/map', 'map'], ['/weather', 'weather'], ['/outlook', 'outlook'], ['/rain', 'rain'],
-  ['/inventory', 'inventory'], ['/vehicles', 'vehicles'], ['/pins', 'pins'], ['/grazing', 'grazing'], ['/team', 'team'], ['/chat', 'chat'],
+  ['/inventory', 'inventory'], ['/vehicles', 'vehicles'], ['/pins', 'pins'], ['/grazing', 'grazing'], ['/team', 'team'], ['/chat', 'chat'], ['/water', 'water'],
 ]
 /** Stored in the member's permissions as see_<area>: false when hidden (everything is shown unless switched off). */
 export const seesIn = (permissions: Record<string, boolean | undefined>, area: Area) => permissions[`see_${area}`] !== false
