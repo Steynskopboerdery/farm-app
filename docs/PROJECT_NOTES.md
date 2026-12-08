@@ -46,6 +46,10 @@ Keep it short and up to date: add a line when something is built, fixed or decid
   strips (≈2 ha and 1 ha) though the list says 6.4 ha each.
 - **Map layers (Map → Layers):** geology, drainage, wet valley floors, ridges, 10 m contours, high/low points,
   field numbers and 5 groundwater targets for Spitskop (table `map_layers`, per farm).
+  **Redone 8 Dec 2026 over the drawn field outlines**: the November layers sat about 3.6 km south and 0.9 km west
+  (made from the paper-map position). Contours, drainage, wet floors, ridges, high/low points and the 5 targets were
+  recomputed from Copernicus 30 m elevation; field numbers now sit at the centre of each outline; geology kept
+  (it was already in true position). Old copies kept hidden in `map_layers` as `old_nov_*` (deleted_at set).
 - **Crops, livestock, grazing, rain, vehicles/diesel, map pins, inventory, team (staff, shifts, leave, documents,
   work diary, chat), tasks, push reminders, offline queue.**
 - **Money (owners):** costs, invoices and sales, debtors, yearly budget and cash flow, reports, what-if crop mix,
@@ -61,7 +65,7 @@ Keep it short and up to date: add a line when something is built, fixed or decid
 - **Bank (3 Dec):** Menu → Bank. Payment files (CSV) for wages and suppliers, uploaded in the bank's own business
   banking and approved there with the PIN. Bank statement CSV import, matched to receipts, costs and wages.
   Nicholas's banks: Capitec, FNB, ABSA, Nedbank; 1 to 20 people on the payroll.
-- **Desk study maps (22 Nov):** `maps/` folder: regional geology and Spitskop farm map (PNG + offline HTML).
+- **Desk study maps (22 Nov, farm map redone 8 Dec):** `maps/` folder: regional geology and Spitskop farm map (PNG + HTML; the farm HTML needs internet for the satellite photo).
 
 - **Skills (3 Dec):** `.claude/skills/` holds six saved routines for Claude (publish, database change, new feature, browser test, loading farm data, handover notes). They work in cloud chats and on a laptop after cloning the repo.
 
@@ -79,7 +83,7 @@ Keep it short and up to date: add a line when something is built, fixed or decid
   plain layout, editable under Bank → File layout. **Open: test each bank with one small payment first.**
 - **Fault lines for the geology study:** not in the free data. Check Council for Geoscience 1:250 000 sheets
   3420 Riversdale and 3419 Caledon.
-- **Field positions for the map study:** only about ±200 m, because the fields have no drawn outlines.
+- **Field positions for the map study:** were only about ±200 m and placed too far south; fixed 8 Dec 2026 using the drawn outlines.
 - Bugs found and fixed while testing: a "new category" box nested inside another form (fixed); "Dohne ewe lick"
   sorted as buying sheep (breed names now count less); "Nett proceeds" on wool slips read as a line instead of the
   total (fixed); pay run defaulted to the current month early in a month (now last month until the 10th).
