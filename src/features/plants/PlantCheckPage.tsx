@@ -99,7 +99,7 @@ export function PlantCheckPage() {
   }
 
   return (
-    <div className="page stack">
+    <div className="page stack form-page">
       <Link to={field ? `/land/field/${field}` : '/menu'} className="back">‹ {t('back')}</Link>
       <h1>{t('pc_title')}</h1>
       <p className="muted">{t('pc_intro')}</p>

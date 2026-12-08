@@ -131,7 +131,7 @@ function Review({ file, onAnother }: { file: File; onAnother: (f: File) => void 
   }
 
   return (
-    <div className="page stack rc-page">
+    <div className="page stack rc-page form-page">
       <Link to="/" className="back">‹ {t('back')}</Link>
       <h1>🧾 {t('rcTitle')}</h1>
       <div className="rc-photo">

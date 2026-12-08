@@ -724,6 +724,8 @@ details summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
   .page { max-width: 1600px; padding: 24px 40px; }
   .page.home { max-width: 1600px; }
   .page.narrow { max-width: 440px; }
+  /* pages that are a form (add a spray, an animal, a receipt...) stay a comfortable width */
+  .page.form-page, .page:has(> form) { max-width: 860px; }
   .home .hero.hero-photo { min-height: 240px; border-radius: 22px; }
   .home .hero-gear { display: none; }
   .home-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
