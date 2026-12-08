@@ -720,8 +720,10 @@ details summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
   .side-link.active { background: rgba(181,229,80,.2); color: #fff; }
   .topbar, .tabbar { display: none; }
   .content { padding-bottom: 32px; }
-  .page { max-width: 980px; padding: 24px 32px; }
-  .page.home { max-width: 1280px; }
+  /* computer screens: use most of the width, keeping a small margin; very wide screens stop at 1600 px */
+  .page { max-width: 1600px; padding: 24px 40px; }
+  .page.home { max-width: 1600px; }
+  .page.narrow { max-width: 440px; }
   .home .hero.hero-photo { min-height: 240px; border-radius: 22px; }
   .home .hero-gear { display: none; }
   .home-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
@@ -878,7 +880,6 @@ label.count-box { display: flex; flex-direction: row; align-items: center; gap: 
 .pc-thumb.empty { display: grid; place-items: center; background: var(--soft); font-size: 22px; }
 fieldset.chips { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; border: 0; padding: 0; margin: 0; }
 fieldset.chips legend { width: 100%; margin-bottom: 4px; padding: 0; }
-.chip.on { border-color: var(--green, #1f5a2e); background: #e6f2e1; }
 
 /* satellite field tracing */
 .trace-map { height: 52vh; min-height: 300px; border-radius: 12px; overflow: hidden; }
