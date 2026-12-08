@@ -76,6 +76,7 @@ const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inve
       if (one) return rows.length ? json(rows[0]) : json({ code: 'PGRST116', message: 'none' }, 406);
       return json(rows, 200, { 'content-range': `0-${Math.max(rows.length-1,0)}/${rows.length}` });
     }
+    if (p.startsWith('/storage/') && req.method() === 'POST') return json({ Key: 'x', Id: 'x' });
     if (p.startsWith('/storage/')) return route.fulfill({ status: 404, body: '' });
     return json({});
   });
@@ -94,9 +95,14 @@ const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inve
   });
   ctx.on('request', (req) => { if (req.url().includes('/rest/v1/map_layers') && req.method() === 'POST') global.SAVED.push(JSON.parse(req.postData() || '{}').key); });
   const page = await ctx.newPage();
+  if (process.env.LOGW === '1') page.on('request', (r) => { const u = r.url(); if (r.method() !== 'GET' && r.method() !== 'HEAD' && /\/(rest|storage)\/v1\//.test(u) && !u.includes('usage_events')) { let body = ''; try { body = JSON.stringify(JSON.parse(r.postData() || 'null')) } catch { body = '(file)' } console.log('[WRITE]', r.method(), u.split('/v1/')[1].split('?')[0], body.slice(0, 260)); } });
+  // every crash or console error is printed with the screen it happened on
+  page.on('pageerror', (e) => console.log('[PAGE ERROR', global.CUR, ']', e.message.slice(0, 300)));
+  page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|tile|arcgisonline|net::ERR/.test(m.text())) console.log('[CONSOLE', global.CUR, ']', m.text().slice(0, 300)); });
   const shots = process.argv.slice(2);
   for (const s of shots) {
     const [path, name, full] = s.split('|');
+    global.CUR = path;
     await page.goto('http://localhost:4192' + path); await page.waitForTimeout(+(process.env.WAIT||3500));
     if (full === 'zoom') {
       await page.screenshot({ path: name + '_fit.png' });
@@ -130,6 +136,58 @@ const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inve
       await page.locator('.geo-make p', { hasText: /Done|Klaar|Could not|Kon nie|Draw|Teken/ }).waitFor({ timeout: 60000 });
       console.log('message:', await page.locator('.geo-make').innerText());
       console.log('saved layers:', global.SAVED.join(', '));
+      await page.screenshot({ path: name + '.png' }); continue;
+    }
+    if (full === 'flows') {
+      const F = process.env.F;
+      const step = async (label, fn) => { try { await fn(); console.log('STEP OK:', label); } catch (e) { console.log('STEP FAILED:', label, e.message.split('\n')[0]); await page.screenshot({ path: name + '_fail_' + label.replace(/\W+/g, '_') + '.png' }); } };
+      await step('plant check save', async () => {
+        global.PLANT = true;
+        await page.goto('http://localhost:4192/plant-check?field=' + F); await page.waitForTimeout(2500);
+        await page.locator('input[type=file]').setInputFiles(__dirname + '/sample-receipt.png'); await page.waitForTimeout(800);
+        await page.locator('select').nth(1).selectOption('barley');
+        await page.locator('button', { hasText: /What could it be/ }).click();
+        await page.locator('.cause-card').first().waitFor({ timeout: 10000 }); await page.locator('.cause-card').first().click();
+        await page.locator('button.chip', { hasText: 'Medium' }).click();
+        await page.locator('button', { hasText: 'Save on the field' }).click(); await page.waitForTimeout(2500);
+        console.log('  after save at:', page.url().replace('http://localhost:4192', ''));
+      });
+      await step('stock-take save', async () => {
+        await page.goto('http://localhost:4192/inventory/stock-take'); await page.waitForTimeout(2500);
+        await page.locator('label.count-box input').first().fill('100');
+        await page.locator('button', { hasText: /Check the differences/ }).click(); await page.waitForTimeout(500);
+        await page.screenshot({ path: name + '_stock.png' });
+        await page.locator('button', { hasText: /Save the corrections/ }).click(); await page.waitForTimeout(2000);
+        console.log('  after save at:', page.url().replace('http://localhost:4192', ''));
+      });
+      await step('soil test save', async () => {
+        await page.goto('http://localhost:4192/land/field/' + F); await page.waitForTimeout(2500);
+        await page.locator('button', { hasText: 'Add soil test' }).click(); await page.waitForTimeout(400);
+        const form = page.locator('form', { has: page.locator('input[placeholder^="Bemlab"]') });
+        await form.locator('input[inputmode=decimal]').first().fill('4.9');
+        await form.locator('button.primary').click(); await page.waitForTimeout(1500);
+      });
+      await step('spray template fills form', async () => {
+        await page.goto('http://localhost:4192/land/field/' + F + '/record/spray'); await page.waitForTimeout(2500);
+        await page.locator('.template-bar button.chip', { hasText: 'Canola voor-plant' }).click(); await page.waitForTimeout(400);
+        const vals = await page.locator('form input').evaluateAll((els) => els.map((e) => e.value).filter(Boolean));
+        console.log('  form now has:', vals.join(' | '));
+      });
+      await step('dosing event with next dose', async () => {
+        await page.goto('http://localhost:4192/livestock/group/g0/event'); await page.waitForTimeout(2500);
+        await page.screenshot({ path: name + '_event.png', fullPage: true });
+      });
+      await step('doses due on Animals', async () => {
+        await page.goto('http://localhost:4192/livestock'); await page.waitForTimeout(2500);
+        const txt = await page.locator('body').innerText();
+        console.log('  doses list shows Ivomec?', /Ivomec/.test(txt), '| Multivax?', /Multivax/.test(txt));
+      });
+      continue;
+    }
+    if (full === 'check') {
+      const text = await page.locator('body').innerText();
+      const bad = /Something went wrong|Iets het verkeerd|is not defined|Cannot read|undefined is not|\bNaN\b|\{[a-z]+\}/.exec(text);
+      console.log('OK?', path, bad ? 'PROBLEM: ' + bad[0] + ' … ' + text.slice(Math.max(0, bad.index - 80), bad.index + 80).replace(/\n/g, ' / ') : 'fine', '|', text.slice(0, 70).replace(/\n/g, ' / '));
       await page.screenshot({ path: name + '.png' }); continue;
     }
     if (full === 'trace') {
