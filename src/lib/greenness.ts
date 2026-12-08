@@ -4,7 +4,7 @@
 import { useQuery } from '@tanstack/react-query'
 import type { MultiPolygon, Polygon } from 'geojson'
 import { insideRing } from './calc/affine'
-import { isCloudy, ndvi } from './calc/cropHealth'
+import { isCloudy, ndvi, ndviColour } from './calc/cropHealth'
 import { tileFor, toUtm } from './calc/utm'
 import { listPictures, readBand, realOffset } from './sentinel'
 import { supabase } from './supabase'
@@ -123,6 +123,123 @@ export async function greennessHistory(areas: GreenArea[], from: string, opts: {
   }
   opts.onProgress?.(todo.length, todo.length)
   return out
+}
+
+/** Colours for a spot compared with the rest of its own field. */
+export const PATCH_COLOURS: Record<'weaker' | 'same' | 'stronger', [number, number, number]> = { weaker: [214, 96, 40], same: [236, 222, 150], stronger: [30, 120, 50] }
+/** How far (NDVI) a spot must be from its field's middle value to count as weaker or stronger. */
+export const PATCH_STEP = 0.07
+
+export interface FarmPicture {
+  date: string
+  /** Map corners [[south, west], [north, east]]. */
+  bounds: [[number, number], [number, number]]
+  /** Pictures for the map: greenness, and spots weaker / stronger than the rest of their field. */
+  greenUrl: string
+  patchUrl: string
+  cloud: number
+}
+
+/**
+ * The newest clear picture over all the fields, drawn on a map-aligned grid (about 10 m) with only the inside of the
+ * fields coloured. Cloudy spots are left grey. Runs on the phone; takes a few seconds.
+ */
+export async function latestFarmPicture(areas: GreenArea[], opts: { days?: number; maxCloud?: number } = {}): Promise<FarmPicture | null> {
+  if (!areas.length) return null
+  const pts = areas.flatMap((a) => (a.boundary.type === 'Polygon' ? [a.boundary.coordinates] : a.boundary.coordinates).flatMap((p) => p[0]).map(([lng, lat]) => ({ lat, lng })))
+  const tile = tileFor(pts)
+  if (!tile) throw new Error('too-big')
+  const polys = areas.map((a) => ringsOf(a.boundary, tile.zone))
+  const all = polys.flatMap((pp) => pp.flatMap((poly) => poly[0]))
+  const minE = Math.min(...all.map((p) => p[0])) - 30, maxE = Math.max(...all.map((p) => p[0])) + 30
+  const minN = Math.min(...all.map((p) => p[1])) - 30, maxN = Math.max(...all.map((p) => p[1])) + 30
+  const from = new Date(Date.now() - (opts.days ?? 45) * 86400000).toISOString().slice(0, 10)
+  const pictures = await listPictures(tile, from)
+
+  // Map-aligned output grid (about 10 m) and which field each cell belongs to.
+  const lats = pts.map((p) => p.lat), lngs = pts.map((p) => p.lng)
+  const south = Math.min(...lats), north = Math.max(...lats), west = Math.min(...lngs), east = Math.max(...lngs)
+  const dLat = 10 / 111320, dLng = 10 / (111320 * Math.cos((((south + north) / 2) * Math.PI) / 180))
+  const cols = Math.ceil((east - west) / dLng), rows = Math.ceil((north - south) / dLat)
+  const fieldOf = new Int16Array(cols * rows).fill(-1)
+  const utmE = new Float64Array(cols * rows), utmN = new Float64Array(cols * rows)
+  const lonLat = areas.map((a) => (a.boundary.type === 'Polygon' ? [a.boundary.coordinates] : a.boundary.coordinates) as [number, number][][][])
+  const boxes = lonLat.map((pp) => { const q = pp.flatMap((p) => p[0]); return [Math.min(...q.map((x) => x[0])), Math.max(...q.map((x) => x[0])), Math.min(...q.map((x) => x[1])), Math.max(...q.map((x) => x[1]))] })
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const lng = west + (c + 0.5) * dLng, lat = north - (r + 0.5) * dLat
+    const i = r * cols + c
+    for (let k = 0; k < areas.length; k++) {
+      const b = boxes[k]
+      if (lng < b[0] || lng > b[1] || lat < b[2] || lat > b[3]) continue
+      if (lonLat[k].some(([outer, ...holes]) => insideRing([lng, lat], outer) && !holes.some((h) => insideRing([lng, lat], h)))) { fieldOf[i] = k; break }
+    }
+    if (fieldOf[i] >= 0) { const u = toUtm(lat, lng, tile.zone); utmE[i] = u.e; utmN[i] = u.n }
+  }
+  const inside = [...fieldOf.keys()].filter((i) => fieldOf[i] >= 0)
+
+  for (const pic of pictures.slice(0, 12)) {
+    const base = `${STORE}/${ROOT}/${tile.zone}/${tile.band}/${tile.square}/${pic.date.slice(0, 4)}/${Number(pic.date.slice(5, 7))}/${pic.id}`
+    let scl
+    try { scl = await readBand(`${base}/SCL.tif`, minE, maxE, minN, maxN) } catch { continue }
+    const sAt = (e: number, n: number) => { const c = Math.floor((e - scl.ox) / scl.res) - scl.c0, r = Math.floor((scl.oy - n) / scl.res) - scl.r0; return c < 0 || r < 0 || c >= scl.width ? 0 : scl.data[r * scl.width + c] ?? 0 }
+    let cloudy = 0
+    for (const i of inside) if (isCloudy(sAt(utmE[i], utmN[i]))) cloudy++
+    const cloud = inside.length ? cloudy / inside.length : 1
+    if (cloud > (opts.maxCloud ?? 0.15)) continue
+    const meta = await fetch(`${base}/${pic.id}.json`).then((r) => r.json()).catch(() => null) as { assets?: Record<string, { 'raster:bands'?: { scale?: number; offset?: number }[] }> } | null
+    const band = meta?.assets?.red?.['raster:bands']?.[0]
+    const saidDn = -((band?.offset ?? (pic.date >= '2022-01-25' ? -0.1 : 0)) / (band?.scale ?? 0.0001))
+    let red, nir
+    try { [red, nir] = await Promise.all([readBand(`${base}/B04.tif`, minE, maxE, minN, maxN), readBand(`${base}/B08.tif`, minE, maxE, minN, maxN)]) } catch { continue }
+    const offsetDn = realOffset(saidDn, [red.data, nir.data])
+    const refl = (dn: number) => (dn > 0 ? Math.max(0, dn - offsetDn) : NaN)
+    const at = (b: typeof red, e: number, n: number) => { const c = Math.floor((e - b.ox) / b.res) - b.c0, r = Math.floor((b.oy - n) / b.res) - b.r0; return c < 0 || r < 0 || c >= b.width ? 0 : b.data[r * b.width + c] ?? 0 }
+    const v = new Float32Array(cols * rows).fill(NaN)
+    const perField: number[][] = areas.map(() => [])
+    for (const i of inside) {
+      if (isCloudy(sAt(utmE[i], utmN[i]))) continue
+      const x = ndvi(refl(at(red, utmE[i], utmN[i])), refl(at(nir, utmE[i], utmN[i])))
+      if (Number.isFinite(x)) { v[i] = x; perField[fieldOf[i]].push(x) }
+    }
+    const middle = perField.map((list) => { if (!list.length) return NaN; const q = [...list].sort((a, b) => a - b); return q[Math.floor(q.length / 2)] })
+    const draw = (colour: (i: number) => [number, number, number] | null) => {
+      const canvas = document.createElement('canvas'); canvas.width = cols; canvas.height = rows
+      const ctx = canvas.getContext('2d')!; const img = ctx.createImageData(cols, rows)
+      for (const i of inside) { const c = colour(i); img.data.set(c ? [...c, 235] : [200, 200, 200, 140], i * 4) }
+      ctx.putImageData(img, 0, 0); return canvas.toDataURL('image/png')
+    }
+    const greenUrl = draw((i) => (Number.isFinite(v[i]) ? ndviColour(v[i]) : null))
+    // The outer 10–20 m of a field mixes with trees, roads and fences next to it: it is not judged as a spot.
+    const edge = (i: number) => {
+      const c = i % cols, r = (i - c) / cols, f = fieldOf[i]
+      for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
+        const cc = c + dc, rr = r + dr
+        if (cc < 0 || rr < 0 || cc >= cols || rr >= rows || fieldOf[rr * cols + cc] !== f) return true
+      }
+      return false
+    }
+    const patchUrl = draw((i) => {
+      if (!Number.isFinite(v[i])) return null
+      if (edge(i)) return PATCH_COLOURS.same
+      const d = v[i] - middle[fieldOf[i]]
+      return PATCH_COLOURS[d < -PATCH_STEP ? 'weaker' : d > PATCH_STEP ? 'stronger' : 'same']
+    })
+    return { date: pic.date, bounds: [[north - rows * dLat, west], [north, west + cols * dLng]], greenUrl, patchUrl, cloud }
+  }
+  return null
+}
+
+/** The newest clear picture of the farm's fields for the map (kept for a few hours, not stored on the phone). */
+export function useFarmPicture(farmId: string | undefined, areas: GreenArea[], enabled: boolean) {
+  const key = areas.map((a) => a.id).sort().join(',')
+  return useQuery({
+    queryKey: ['farm-picture', farmId, key],
+    enabled: enabled && !!farmId && areas.length > 0,
+    staleTime: 6 * 3600_000,
+    gcTime: 12 * 3600_000,
+    retry: 1,
+    queryFn: () => latestFarmPicture(areas),
+  })
 }
 
 // ---- saved history (table crop_health) ----

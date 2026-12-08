@@ -30,7 +30,7 @@ const persistOptions = {
   dehydrateOptions: {
     // Only finished, successful reads; not the photo links or anything that only makes sense right now.
     shouldDehydrateQuery: (q: { state: { status: string; data: unknown }; queryKey: readonly unknown[] }) =>
-      q.state.status === 'success' && !['hero-photo', 'accept-invites'].includes(String(q.queryKey[0])) && jsonSafe(q.state.data),
+      q.state.status === 'success' && !['hero-photo', 'accept-invites', 'farm-picture'].includes(String(q.queryKey[0])) && jsonSafe(q.state.data),
   },
 }
 

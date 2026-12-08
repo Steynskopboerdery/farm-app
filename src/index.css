@@ -741,6 +741,7 @@ details summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 p.hero-weather { flex: 0 1 auto; max-width: 48%; text-align: center; font-size: .8rem; }
 .hero-top > div:first-child { min-width: 0; }
 .nowrap { white-space: nowrap; }
+.green-legend { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; }
 /* Map side panel: only on a computer. */
 .map-panel { display: none; }
 @media (min-width: 1024px) {
@@ -910,3 +911,12 @@ fieldset.chips legend { width: 100%; margin-bottom: 4px; padding: 0; }
   .page :is(form.stack, form .card.stack, form .subcard.stack, form fieldset.stack) > .grid2 { grid-column: span 2; }
   .page :is(form.stack, form .card.stack, form .subcard.stack, form fieldset.stack) > button.btn { justify-self: start; min-width: 260px; }
 }
+
+/* Crop greenness on the map: small card with the view choice and legend */
+.green-card { position: absolute; left: 12px; bottom: 118px; z-index: 900; background: var(--card); border-radius: var(--radius-sm); box-shadow: var(--shadow); padding: 10px 12px; max-width: min(340px, calc(100% - 24px)); display: grid; gap: 6px; }
+.green-card p { margin: 0; }
+.green-card .ch-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+.green-img { image-rendering: pixelated; }
+.green-card .segmented button { padding: 6px 12px; font-size: .9rem; min-height: 0; }
+@media (min-width: 700px) { .green-card { bottom: auto; top: 12px; left: 64px; } }
+.nowrap { white-space: nowrap; }

@@ -26,7 +26,7 @@ import { buildLayer, LEGEND, loadShownLayers, saveShownLayers, useMapLayers } fr
 import { makeFarmLayers, type Progress } from '../../lib/terrain/makeLayers'
 import { useLatestChecks, useWaterPipes, useWaterPoints } from '../../lib/water'
 import { buildWaterLayer, WATER_LAYER } from '../water/waterLayer'
-import { greennessHistory, saveGreenness, savedKeys, useLatestGreenness } from '../../lib/greenness'
+import { greennessHistory, PATCH_COLOURS, saveGreenness, savedKeys, useFarmPicture, useLatestGreenness } from '../../lib/greenness'
 import { ndviColour } from '../../lib/calc/cropHealth'
 import { useQueryClient } from '@tanstack/react-query'
 
@@ -122,6 +122,8 @@ export function MapPage() {
     L.tileLayer(ESRI_LABELS, { maxNativeZoom: 18, maxZoom: 20, opacity: 0.8 }).addTo(map)
     // Extra layers sit under the field outlines so fields stay easy to tap.
     map.createPane('geo').style.zIndex = '350'
+    // The greenness picture lies over the fields but lets taps through to them.
+    const gp = map.createPane('green'); gp.style.zIndex = '450'; gp.style.pointerEvents = 'none'
     groupRef.current = L.featureGroup().addTo(map)
     pinGroupRef.current = L.layerGroup().addTo(map)
     // Our own help text replaces Geoman's English-only hints.
@@ -183,32 +185,40 @@ export function MapPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shownLayers, wPoints.data, wPipes.data, wChecks.data, hasWater])
 
-  // Crop greenness: each field and camp coloured by its newest saved greenness (crop health history).
+  // Crop greenness: the newest clear satellite picture drawn inside every field (patches show), as greenness or as
+  // spots weaker / stronger than the rest of the same field. Taps go through to the fields underneath.
   const GREEN_LAYER = 'crop_greenness'
   const greens = useLatestGreenness(farmId)
-  const greenRef = useRef<L.LayerGroup | null>(null)
+  const greenRef = useRef<L.ImageOverlay | null>(null)
   const [greenBusy, setGreenBusy] = useState<string | null>(null)
+  const [greenView, setGreenView] = useState<'green' | 'patch'>(() => (localStorage.getItem('farm.greenView') === 'patch' ? 'patch' : 'green'))
+  const greenAreas = useMemo(() => areas.filter((a) => a.boundary && !a.isSample).map((a) => ({ id: a.id, kind: a.kind, boundary: a.boundary as never })), [areas])
+  const greenOn = shownLayers.includes(GREEN_LAYER) && mode === 'view'
+  const farmPic = useFarmPicture(farmId, greenAreas, greenOn)
   useEffect(() => {
     const map = mapRef.current
     greenRef.current?.remove()
     greenRef.current = null
-    if (!map || !shownLayers.includes(GREEN_LAYER) || !greens.data?.size) return
-    const g = L.layerGroup()
-    for (const a of areas) {
-      const v = greens.data.get(a.id)
-      if (!v || !a.boundary) continue
-      L.geoJSON(a.boundary as never, { interactive: true, pmIgnore: true, snapIgnore: true, style: { color: '#ffffff', weight: 1, fillColor: `rgb(${ndviColour(v.ndvi).join(',')})`, fillOpacity: 0.75 } } as never)
-        .bindTooltip(`${a.name}: ${t('chh_tip', { v: formatNumber(v.ndvi, 2, lang), date: formatDate(v.date, lang) })}`, { sticky: true })
-        .addTo(g)
-    }
-    greenRef.current = g.addTo(map)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shownLayers, greens.data, areas, lang])
+    if (!map || !greenOn || !farmPic.data) return
+    greenRef.current = L.imageOverlay(greenView === 'patch' ? farmPic.data.patchUrl : farmPic.data.greenUrl, farmPic.data.bounds, { pane: 'green', interactive: false, className: 'green-img' }).addTo(map)
+  }, [greenOn, farmPic.data, greenView])
+  const setView = (v: 'green' | 'patch') => { setGreenView(v); localStorage.setItem('farm.greenView', v) }
 
-  async function updateAllGreenness() {
-    const list = areas.filter((a) => a.boundary && !a.isSample).map((a) => ({ id: a.id, kind: a.kind, boundary: a.boundary as never }))
+  // Once a week the saved greenness brings itself up to date when the map is opened (only new pictures are read).
+  useEffect(() => {
+    if (!greens.data || !greenAreas.length || greenBusy) return
+    const newest = [...greens.data.values()].reduce((m, v) => (v.date > m ? v.date : m), '')
+    const tried = Number(localStorage.getItem(`farm.greenAuto.${farmId}`) ?? 0)
+    if ((newest && Date.now() - Date.parse(newest) < 7 * 86400000) || Date.now() - tried < 86400000) return
+    localStorage.setItem(`farm.greenAuto.${farmId}`, String(Date.now()))
+    void updateAllGreenness(true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [greens.data, greenAreas.length])
+
+  async function updateAllGreenness(quiet = false) {
+    const list = greenAreas
     if (!list.length) { setGreenBusy(t('gl_noFields')); return }
-    setGreenBusy(t('chh_looking'))
+    setGreenBusy(t(quiet ? 'chh_auto' : 'chh_looking'))
     try {
       const from = new Date(Date.now() - 240 * 86400000).toISOString().slice(0, 10)
       const have = await savedKeys(farmId, from)
@@ -216,7 +226,8 @@ export function MapPage() {
       await saveGreenness(farmId, rows)
       await qc.invalidateQueries({ queryKey: ['crop_health'] })
       setGreenBusy(t('chh_updatedAll', { n: rows.length, f: new Set(rows.map((r) => r.area_id)).size }))
-      if (!shownLayers.includes(GREEN_LAYER)) toggleLayer(GREEN_LAYER)
+      if (!quiet && !shownLayers.includes(GREEN_LAYER)) toggleLayer(GREEN_LAYER)
+      if (quiet) setGreenBusy(null)
     } catch (e) {
       const m = e instanceof Error ? e.message : String(e)
       setGreenBusy(m === 'too-big' ? t('gl_tooBig') : t('ch_failed', { msg: m }))
@@ -616,9 +627,9 @@ export function MapPage() {
           )}
           {areas.some((a) => a.boundary && !a.isSample) && (
             <label className="layer-row">
-              <input type="checkbox" disabled={!greens.data?.size} checked={!!greens.data?.size && shownLayers.includes(GREEN_LAYER)} onChange={() => toggleLayer(GREEN_LAYER)} />
+              <input type="checkbox" checked={shownLayers.includes(GREEN_LAYER)} onChange={() => toggleLayer(GREEN_LAYER)} />
               <span className="layer-swatches">{[0.15, 0.4, 0.6, 0.85].map((v) => <i key={v} style={{ background: `rgb(${ndviColour(v).join(',')})` }} />)}</span>
-              <span><strong>🌱 {t('chh_layer')}</strong><span className="tiny muted block">{greens.data?.size ? t('chh_layerNote') : isOwner ? t('chh_layerEmptyOwner') : t('chh_layerEmpty')}</span></span>
+              <span><strong>🌱 {t('chh_layer')}</strong><span className="tiny muted block">{t('chh_layerNote')}</span></span>
             </label>
           )}
           {isOwner && areas.some((a) => a.boundary && !a.isSample) && (
@@ -733,6 +744,9 @@ export function MapPage() {
               {selectedArea.boundary && (
                 <div className="small muted">{t('mapAreaFromOutline')}: {formatHa(hectaresFromBoundary(selectedArea.boundary), lang)}</div>
               )}
+              {greens.data?.get(selectedArea.id) && (
+                <div className="small muted">🌱 {t('chh_tip', { v: formatNumber(greens.data.get(selectedArea.id)!.ndvi, 2, lang), date: formatDate(greens.data.get(selectedArea.id)!.date, lang) })}</div>
+              )}
             </div>
             <button className="btn small" onClick={() => setSelected(null)} aria-label={t('close')}>✕</button>
           </div>
@@ -741,6 +755,27 @@ export function MapPage() {
             {isOwner && <button className="btn" onClick={startEditing}>{t('mapEditOutline')}</button>}
             {isOwner && <button className="btn danger" onClick={removeOutline}>{t('mapDeleteOutline')}</button>}
           </div>
+        </div>
+      )}
+      {greenOn && !selectedArea && !layersOpen && (
+        <div className="green-card">
+          {farmPic.isFetching && !farmPic.data && <p className="tiny">🛰 {t('chh_picLoading')}</p>}
+          {farmPic.isError && <p className="tiny">{t('ch_failed', { msg: String((farmPic.error as Error)?.message ?? '') })}</p>}
+          {farmPic.data === null && <p className="tiny">{t('ch_none')}</p>}
+          {farmPic.data && (
+            <>
+              <div className="segmented" role="group">
+                <button type="button" className={greenView === 'green' ? 'on' : ''} onClick={() => setView('green')}>{t('chh_viewGreen')}</button>
+                <button type="button" className={greenView === 'patch' ? 'on' : ''} onClick={() => setView('patch')}>{t('chh_viewPatch')}</button>
+              </div>
+              <p className="tiny green-legend">
+                {greenView === 'green'
+                  ? <>{[0.15, 0.4, 0.6, 0.85].map((v) => <i key={v} className="ch-swatch" style={{ background: `rgb(${ndviColour(v).join(',')})` }} />)} {t('chh_legendGreen')}</>
+                  : (['weaker', 'same', 'stronger'] as const).map((k) => <span key={k} className="nowrap"><i className="ch-swatch" style={{ background: `rgb(${PATCH_COLOURS[k].join(',')})` }} />{t(`chh_p_${k}`)} </span>)}
+              </p>
+              <p className="tiny muted">{t('chh_picDate', { date: formatDate(farmPic.data.date, lang) })}</p>
+            </>
+          )}
         </div>
       )}
       {error != null && <div className="map-error"><ErrorText error={error} /></div>}

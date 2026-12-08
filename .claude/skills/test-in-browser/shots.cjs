@@ -336,6 +336,21 @@ const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inve
       }
       continue;
     }
+    if (full === 'greenpix') {
+      await page.locator('.map-tools button', { hasText: /Layers|Lae/ }).click(); await page.waitForTimeout(500);
+      await page.locator('.layer-row', { hasText: /greenness/i }).locator('input').check();
+      await page.locator('.layer-sheet .card-head button').click(); await page.waitForTimeout(300);
+      const t0 = Date.now();
+      await page.locator('.green-card', { hasText: /Satellite picture of/ }).waitFor({ timeout: 180000 });
+      console.log('picture after', Math.round((Date.now() - t0) / 1000), 's:', await page.locator('.green-card').innerText());
+      await page.waitForTimeout(1500); await page.screenshot({ path: name + '_green.png' });
+      await page.locator('.green-card button', { hasText: 'Weak spots' }).click(); await page.waitForTimeout(1200);
+      await page.screenshot({ path: name + '_patch.png' });
+      // tap a field through the picture
+      const vp = page.viewportSize(); await page.mouse.click(vp.width * 0.42, vp.height * 0.45); await page.waitForTimeout(800);
+      console.log('after tap:', (await page.locator('.map-sheet').first().innerText().catch(() => 'no sheet')).slice(0, 200).replace(/\n/g, ' / '));
+      await page.screenshot({ path: name + '_tap.png' }); continue;
+    }
     if (full === 'greenmap') {
       // All fields' greenness from the real satellite store, then the coloured map layer.
       await page.locator('.map-tools button', { hasText: /Layers|Lae/ }).click(); await page.waitForTimeout(500);
