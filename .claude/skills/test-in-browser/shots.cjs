@@ -145,6 +145,23 @@ const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inve
       const el = page.locator('section, .card', { has: page.locator('h2', { hasText: new RegExp(full.slice(3)) }) }).first();
       await el.waitFor({ timeout: 20000 }); await page.waitForTimeout(800); await el.screenshot({ path: name + '.png' }); continue;
     }
+    if (full === 'pipesnap') {
+      await page.waitForTimeout(1500);
+      await page.locator('button', { hasText: /\+ Pipe|\+ Pyp/ }).click(); await page.waitForTimeout(500);
+      const pins = page.locator('.water-pin');
+      const box = async (i) => { const b = await pins.nth(i).boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+      const titles = await pins.evaluateAll((els) => els.map((e) => e.getAttribute('title')));
+      const a = titles.indexOf('JoJo op die bult'), z = titles.indexOf('Krip kamp 3');
+      const [x1, y1] = await box(a), [x2, y2] = await box(z);
+      await page.mouse.click(x1 + 3, y1 + 2); await page.waitForTimeout(300);
+      await page.mouse.click((x1 + x2) / 2 + 20, (y1 + y2) / 2); await page.waitForTimeout(300);
+      await page.mouse.click(x2 - 2, y2 + 3); await page.waitForTimeout(300);
+      await page.mouse.click(x2 - 2, y2 + 3); await page.waitForTimeout(1000);
+      const sel = page.locator('select');
+      const vals = await sel.evaluateAll((els) => els.map((e) => e.options[e.selectedIndex] && e.options[e.selectedIndex].text));
+      console.log('pipe form selects:', vals.join(' | '));
+      await page.screenshot({ path: name + '.png' }); continue;
+    }
     if (full === 'water') {
       await page.waitForTimeout(1500);
       console.log('pins on map:', await page.locator('.water-pin').count(), 'pipes:', await page.locator('path.leaflet-interactive').count());

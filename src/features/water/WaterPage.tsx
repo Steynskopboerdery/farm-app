@@ -61,7 +61,7 @@ export function WaterPage() {
     if (!mapEl.current || mapRef.current) return
     const map = L.map(mapEl.current, { maxZoom: 20 }).setView([-30.5, 24], 5)
     L.tileLayer(ESRI_IMAGERY, { maxNativeZoom: 18, maxZoom: 20, attribution: ESRI_ATTRIBUTION }).addTo(map)
-    map.pm.setGlobalOptions({ snappable: true, tooltips: false })
+    map.pm.setGlobalOptions({ snappable: true, snapDistance: 30, tooltips: false })
     groupRef.current = L.featureGroup().addTo(map)
     map.on('click', (e: L.LeafletMouseEvent) => {
       if (modeRef.current.k !== 'place') return
@@ -139,7 +139,7 @@ export function WaterPage() {
       <p className="muted">{t('w_intro')}</p>
       {cap > 0 && <p className="water-total"><strong>{t('w_totalStored').replace('{n}', fmt(stored)).replace('{pct}', String(Math.round((stored / cap) * 100))).replace('{cap}', fmt(cap))}</strong></p>}
 
-      <div className="water-map-wrap">
+      <div className={`water-map-wrap ${mode.k === 'draw' ? 'drawing' : ''}`}>
         <div ref={mapEl} className="water-map" />
         {mode.k !== 'view' && (
           <div className="water-hint">

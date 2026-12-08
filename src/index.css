@@ -858,3 +858,5 @@ label.count-box { display: flex; flex-direction: row; align-items: center; gap: 
 .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 @media (max-width: 420px) { .grid3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .soil-values.result { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 0; padding: 0; background: none; box-shadow: none; }
+/* While drawing a pipe, taps on a water point or pipe go to the drawing (and snap onto it) instead of opening it. */
+.water-map-wrap.drawing .water-pin, .water-map-wrap.drawing path.leaflet-interactive:not(.leaflet-pm-draggable) { pointer-events: none; }
