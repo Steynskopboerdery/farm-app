@@ -62,6 +62,10 @@ function Store() {
 
   return (
     <>
+      <div className="btn-row wrap">
+        <Link className="btn small" to="/inventory/totals">📊 {t('tot_link')}</Link>
+        {isOwner && items.length > 0 && <Link className="btn small" to="/inventory/stock-take">📝 {t('st_link')}</Link>}
+      </div>
       {low.length > 0 && (
         <div className="warning">
           <strong>⚠ {t('lowStock')}</strong>

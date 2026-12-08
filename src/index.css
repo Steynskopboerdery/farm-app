@@ -828,3 +828,21 @@ svg.profile .start { fill: #1e88e5; }
 svg.profile .end { fill: #d84315; }
 .phone-heights summary { cursor: pointer; font-weight: 650; min-height: 44px; display: flex; align-items: center; }
 .plain-list { margin: 0; padding-left: 18px; }
+
+/* Templates and doses due (9 Dec 2026) */
+.template-bar { display: grid; gap: 6px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--soft); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-wrap { display: inline-flex; align-items: center; }
+.chip { min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line, #d6ddd3); background: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.chip.add { border-style: dashed; color: var(--green, #1f5a2e); }
+.chip.plain { background: transparent; border-color: transparent; text-decoration: underline; font-weight: 500; }
+.chip-x { min-width: 36px; min-height: 36px; margin-left: -6px; border: 0; background: transparent; color: var(--danger); font-size: 16px; cursor: pointer; }
+.pill { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--soft); font-size: 14px; font-weight: 700; white-space: nowrap; }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.bad { background: #fde8ea; color: var(--danger); }
+.count-row { align-items: center; }
+label.count-box { display: flex; flex-direction: row; align-items: center; gap: 6px; }
+.count-box input { width: 96px; text-align: right; }
+.total-card summary { display: flex; align-items: baseline; gap: 6px; cursor: pointer; list-style: none; flex-wrap: wrap; }
+.total-card summary::-webkit-details-marker { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -98,6 +98,7 @@ export type Database = {
       }
       animal_events: {
         Row: {
+          next_due: string | null
           animal_id: string | null
           created_at: string
           created_by: string | null
@@ -118,6 +119,7 @@ export type Database = {
           weight_kg: number | null
         }
         Insert: {
+          next_due?: string | null
           animal_id?: string | null
           created_at?: string
           created_by?: string | null
@@ -138,6 +140,7 @@ export type Database = {
           weight_kg?: number | null
         }
         Update: {
+          next_due?: string | null
           animal_id?: string | null
           created_at?: string
           created_by?: string | null
@@ -1453,6 +1456,7 @@ export type Database = {
       }
       inventory_movements: {
         Row: {
+          stock_take: boolean
           created_at: string
           created_by: string | null
           date: string
@@ -1467,6 +1471,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          stock_take?: boolean
           created_at?: string
           created_by?: string | null
           date: string
@@ -1481,6 +1486,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          stock_take?: boolean
           created_at?: string
           created_by?: string | null
           date?: string
@@ -3471,6 +3477,219 @@ export type Database = {
         }
         Relationships: []
       }
+      plant_checks: {
+        Row: {
+          ai: Json | null
+          confirmed: boolean
+          created_at: string
+          created_by: string | null
+          crop: string | null
+          date: string
+          deleted_at: string | null
+          diagnosis: string | null
+          farm_id: string
+          field_id: string | null
+          growth_stage: string | null
+          id: string
+          lat: number | null
+          lng: number | null
+          notes: string | null
+          photo_paths: string[]
+          severity: string | null
+          updated_at: string
+        }
+        Insert: {
+          ai?: Json | null
+          confirmed?: boolean
+          created_at?: string
+          created_by?: string | null
+          crop?: string | null
+          date?: string
+          deleted_at?: string | null
+          diagnosis?: string | null
+          farm_id: string
+          field_id?: string | null
+          growth_stage?: string | null
+          id?: string
+          lat?: number | null
+          lng?: number | null
+          notes?: string | null
+          photo_paths?: string[]
+          severity?: string | null
+          updated_at?: string
+        }
+        Update: {
+          ai?: Json | null
+          confirmed?: boolean
+          created_at?: string
+          created_by?: string | null
+          crop?: string | null
+          date?: string
+          deleted_at?: string | null
+          diagnosis?: string | null
+          farm_id?: string
+          field_id?: string | null
+          growth_stage?: string | null
+          id?: string
+          lat?: number | null
+          lng?: number | null
+          notes?: string | null
+          photo_paths?: string[]
+          severity?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      record_templates: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          data: Json
+          deleted_at: string | null
+          farm_id: string
+          id: string
+          kind: string
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          data?: Json
+          deleted_at?: string | null
+          farm_id: string
+          id?: string
+          kind: string
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          data?: Json
+          deleted_at?: string | null
+          farm_id?: string
+          id?: string
+          kind?: string
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      soil_tests: {
+        Row: {
+          acid_sat_pct: number | null
+          b_mg_kg: number | null
+          ca_mg_kg: number | null
+          clay_pct: number | null
+          created_at: string
+          created_by: string | null
+          cu_mg_kg: number | null
+          date: string
+          deleted_at: string | null
+          depth_cm: number | null
+          farm_id: string
+          field_id: string
+          id: string
+          k_mg_kg: number | null
+          lab: string | null
+          mg_mg_kg: number | null
+          na_mg_kg: number | null
+          notes: string | null
+          organic_c_pct: number | null
+          p_mg_kg: number | null
+          ph_kcl: number | null
+          ph_water: number | null
+          resistance_ohm: number | null
+          s_mg_kg: number | null
+          updated_at: string
+          zn_mg_kg: number | null
+        }
+        Insert: {
+          acid_sat_pct?: number | null
+          b_mg_kg?: number | null
+          ca_mg_kg?: number | null
+          clay_pct?: number | null
+          created_at?: string
+          created_by?: string | null
+          cu_mg_kg?: number | null
+          date?: string
+          deleted_at?: string | null
+          depth_cm?: number | null
+          farm_id: string
+          field_id: string
+          id?: string
+          k_mg_kg?: number | null
+          lab?: string | null
+          mg_mg_kg?: number | null
+          na_mg_kg?: number | null
+          notes?: string | null
+          organic_c_pct?: number | null
+          p_mg_kg?: number | null
+          ph_kcl?: number | null
+          ph_water?: number | null
+          resistance_ohm?: number | null
+          s_mg_kg?: number | null
+          updated_at?: string
+          zn_mg_kg?: number | null
+        }
+        Update: {
+          acid_sat_pct?: number | null
+          b_mg_kg?: number | null
+          ca_mg_kg?: number | null
+          clay_pct?: number | null
+          created_at?: string
+          created_by?: string | null
+          cu_mg_kg?: number | null
+          date?: string
+          deleted_at?: string | null
+          depth_cm?: number | null
+          farm_id?: string
+          field_id?: string
+          id?: string
+          k_mg_kg?: number | null
+          lab?: string | null
+          mg_mg_kg?: number | null
+          na_mg_kg?: number | null
+          notes?: string | null
+          organic_c_pct?: number | null
+          p_mg_kg?: number | null
+          ph_kcl?: number | null
+          ph_water?: number | null
+          resistance_ohm?: number | null
+          s_mg_kg?: number | null
+          updated_at?: string
+          zn_mg_kg?: number | null
+        }
+        Relationships: []
+      }
+      usage_events: {
+        Row: {
+          action: string
+          created_at: string
+          farm_id: string | null
+          id: number
+          screen: string
+          user_id: string
+        }
+        Insert: {
+          action?: string
+          created_at?: string
+          farm_id?: string | null
+          id?: number
+          screen: string
+          user_id?: string
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          farm_id?: string | null
+          id?: number
+          screen?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       water_pipes: {
         Row: {
           created_at: string
@@ -3524,6 +3743,7 @@ export type Database = {
       }
       water_points: {
         Row: {
+          sensor_token: string | null
           capacity_litres: number | null
           check_every_days: number | null
           created_at: string
@@ -3544,6 +3764,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          sensor_token?: string | null
           capacity_litres?: number | null
           check_every_days?: number | null
           created_at?: string
@@ -3564,6 +3785,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          sensor_token?: string | null
           capacity_litres?: number | null
           check_every_days?: number | null
           created_at?: string
@@ -3644,6 +3866,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      usage_summary: {
+        Args: { days?: number }
+        Returns: { farm_id: string | null; farm_name: string | null; screen: string; action: string; opens: number; people: number; last_used: string; last_30_days: number }[]
+      }
+      water_sensor_reading: {
+        Args: { p_token: string; p_level_pct?: number; p_reading?: number }
+        Returns: Json
+      }
       accept_invites: { Args: never; Returns: number }
       is_app_admin: { Args: never; Returns: boolean }
       create_farm: {

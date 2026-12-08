@@ -29,7 +29,26 @@ const water_points = [
 ];
 const water_checks = [['w2', 70, 'ok'], ['w4', 35, 'low'], ['w6', 90, 'ok']].map(([id, level_pct, status], i) => ({ id: 'c' + i, farm_id: FARM.id, water_point_id: id, date: '2026-12-07', status, level_pct, reading: null, notes: null, source: i === 0 ? 'sensor' : 'manual', created_at: '2026-12-07T08:00:00Z', updated_at: '2026-12-07T08:00:00Z', created_by: null, deleted_at: null }));
 const water_pipes = [{ id: 'p1', farm_id: FARM.id, name: 'Hooflyn na kraal', kind: 'main', diameter_mm: 50, material: '50 mm HDPE', line: { type: 'LineString', coordinates: [[20.3832, -34.3080], [20.3860, -34.3060], [20.3890, -34.3030]] }, from_point_id: 'w2', to_point_id: 'w6', notes: null, created_at: '2026-12-08T08:00:00Z', updated_at: '2026-12-08T08:00:00Z', created_by: null, deleted_at: null }];
-const T = { water_points, water_checks, water_pipes, breeding_plans, shearing_plans, app_feedback: process.env.ADMIN === '1' ? FB : [], fields: fx.fields, farms: [FARM], livestock_groups: groups, tasks };
+const G0 = groups[0] && groups[0].id, F0 = fx.fields[0] && fx.fields[0].id, F1 = fx.fields[1] && fx.fields[1].id;
+const base = { farm_id: FARM.id, created_at: '2026-11-01T08:00:00Z', updated_at: '2026-11-01T08:00:00Z', created_by: null, deleted_at: null };
+const animal_events = [
+  { ...base, id: 'e1', group_id: G0, animal_id: null, type: 'dosing', date: '2026-11-08', product: 'Ivomec', quantity: 200, next_due: '2026-12-06', notes: null },
+  { ...base, id: 'e2', group_id: G0, animal_id: null, type: 'vaccination', date: '2026-11-20', product: 'Multivax P', quantity: 200, next_due: '2026-12-15', notes: null },
+];
+const seasons = [{ ...base, id: 's26', year: 2026, label: '2026' }];
+const inventory_items = [
+  { ...base, id: 'i1', category: 'chemical', name: 'Roundup', unit: 'L', reorder_level: 50, notes: null },
+  { ...base, id: 'i2', category: 'fertiliser', name: 'Urea', unit: 'kg', reorder_level: null, notes: null },
+];
+const inventory_movements = [
+  { ...base, id: 'm1', item_id: 'i1', date: '2026-04-01', quantity: 200, unit_cost: 95, field_operation_id: null, notes: null, stock_take: false },
+  { ...base, id: 'm2', item_id: 'i1', date: '2026-06-01', quantity: -60, unit_cost: null, field_operation_id: 'o1', notes: null, stock_take: false },
+  { ...base, id: 'm3', item_id: 'i2', date: '2026-04-01', quantity: 5000, unit_cost: 12, field_operation_id: null, notes: null, stock_take: false },
+];
+const op = (id, field_id, type, product, total_amount, unit, date) => ({ ...base, id, field_id, season_id: 's26', type, product, rate: null, rate_unit: null, total_amount, unit, cost: 900, date, withholding_period_days: null, inventory_item_id: null, notes: null });
+const field_operations = [op('o1', F0, 'spray', 'Roundup', 40, 'L', '2026-06-01'), op('o2', F1, 'spray', 'Roundup', 20, 'L', '2026-06-02'), op('o3', F0, 'spray', 'Lontrel', 3, 'L', '2026-07-10'), op('o4', F0, 'fertiliser', 'Urea', 1500, 'kg', '2026-05-01')];
+const record_templates = [{ ...base, id: 't1', kind: 'spray', name: 'Canola voor-plant', data: { product: 'Roundup', rate: '2', rateUnit: 'L/ha' } }];
+const T = { animal_events, seasons, inventory_items, inventory_movements, field_operations, record_templates, water_points, water_checks, water_pipes, breeding_plans, shearing_plans, app_feedback: process.env.ADMIN === '1' ? FB : [], fields: fx.fields, farms: [FARM], livestock_groups: groups, tasks };
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: +(process.env.VW||390), height: +(process.env.VH||844) }, deviceScaleFactor: +(process.env.DSF||2) });

@@ -8,6 +8,7 @@ import { SPECIES, useRecentAnimalEvents } from '../../lib/livestock'
 import { useGroups } from '../../lib/queries'
 import { placeKey, usePlaces } from '../../lib/places'
 import { LivestockCalendar } from './LivestockCalendar'
+import { DosesDue } from './DosesDue'
 
 export function LivestockPage() {
   const { t, w, lang } = useI18n()
@@ -60,6 +61,8 @@ export function LivestockPage() {
           ))}
         </div>
       )}
+
+      <DosesDue />
 
       <LivestockCalendar />
 

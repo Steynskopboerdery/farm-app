@@ -20,6 +20,7 @@ import { useWeather } from '../../lib/useWeather'
 import { compass, conditionsAt, sprayWarnings } from '../../lib/weather'
 import { VoiceTextarea } from '../../components/VoiceTextarea'
 import { DateInput } from '../../components/DateInput'
+import { TemplateBar } from '../../components/TemplateBar'
 
 export type RecordType = 'planting' | 'fertiliser' | 'spray' | 'other' | 'harvest'
 
@@ -309,6 +310,19 @@ function RecordForm({ type, field, seasonId: initialSeason, existing }: {
           </>
         )}
 
+        {(type === 'fertiliser' || type === 'spray') && !existing && (
+          <TemplateBar kind={type} canEdit={canEdit}
+            current={() => ({ product: f.product, rate: f.rate, rateUnit: f.rateUnit, whp: type === 'spray' ? f.whp : '', storeItem, notes: f.notes })}
+            onUse={(d) => {
+              if (d.storeItem && storeItems.some((i) => i.id === d.storeItem)) setStoreItem(d.storeItem)
+              setTotalTouched(false)
+              setF((old) => {
+                const next = { ...old, ...Object.fromEntries(Object.entries(d).filter(([k]) => ['product', 'rate', 'rateUnit', 'whp', 'notes'].includes(k))) }
+                if (d.rate) next.total = String(totalFromRate(numOrNull(d.rate), ha) ?? '')
+                return next
+              })
+            }} />
+        )}
         {(type === 'fertiliser' || type === 'spray' || type === 'other') && (
           <>
             {input('date', t('date'), { type: 'date' })}

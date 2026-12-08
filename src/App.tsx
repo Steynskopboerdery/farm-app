@@ -26,6 +26,8 @@ import { BankPage } from './features/bank/BankPage'
 import { QuickReceiptPage } from './features/receipts/QuickReceiptPage'
 import { InventoryPage } from './features/inventory/InventoryPage'
 import { ItemPage } from './features/inventory/ItemPage'
+import { StockTakePage } from './features/inventory/StockTakePage'
+import { TotalsPage } from './features/inventory/TotalsPage'
 import { VehiclePage, VehiclesPage } from './features/vehicles/VehiclesPage'
 import { PinsPage } from './features/map/PinsPage'
 import { WaterPage } from './features/water/WaterPage'
@@ -111,6 +113,8 @@ export default function App() {
           <Route path="feedback" element={<FeedbackPage />} />
           <Route path="inventory" element={<InventoryPage />} />
           <Route path="inventory/item/:id" element={<ItemPage />} />
+          <Route path="inventory/stock-take" element={<StockTakePage />} />
+          <Route path="inventory/totals" element={<TotalsPage />} />
           <Route path="sales" element={<SalesPage />} />
           <Route path="sales/new" element={<InvoiceFormPage />} />
           <Route path="sales/invoice/:id" element={<InvoicePage />} />

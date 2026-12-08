@@ -6,7 +6,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { AnimalIcon } from '../../components/AnimalIcon'
 import { ErrorText, Loading, numOrNull, textOrNull } from '../../components/ui'
 import { useFarm, useFarmId } from '../../farm/FarmProvider'
-import { todayIso } from '../../lib/calc/dates'
+import { addDays, daysBetween, todayIso } from '../../lib/calc/dates'
 import { breedingDates, countAfter, countChange, type EventType } from '../../lib/calc/livestock'
 import { formatDate } from '../../lib/format'
 import { useI18n, type DictKey } from '../../lib/i18n'
@@ -15,6 +15,7 @@ import { useGroups, useSpecies } from '../../lib/queries'
 import { supabase } from '../../lib/supabase'
 import { VoiceTextarea } from '../../components/VoiceTextarea'
 import { DateInput } from '../../components/DateInput'
+import { TemplateBar } from '../../components/TemplateBar'
 
 const EVENT_EMOJI: Record<EventType, string> = {
   birth: '🐣', vaccination: '💉', dosing: '💊', weighing: '⚖️', moved: '🚚', sale: '💰', death: '✝', other: '📝',
@@ -137,7 +138,7 @@ function EventForm({ group, recordId }: { group: Group; recordId?: string }) {
   const [f, setF] = useState({
     date: existing?.date ?? todayIso(), quantity: existing?.quantity != null ? String(existing.quantity) : '',
     weight: existing?.weight_kg != null ? String(existing.weight_kg) : '', product: existing?.product ?? '',
-    toCamp: existing ? (existing.to_field_id ? `field:${existing.to_field_id}` : existing.to_camp_id ? `camp:${existing.to_camp_id}` : '') : '', animal: existing?.animal_id ?? '', notes: existing?.notes ?? '', nextDue: '',
+    toCamp: existing ? (existing.to_field_id ? `field:${existing.to_field_id}` : existing.to_camp_id ? `camp:${existing.to_camp_id}` : '') : '', animal: existing?.animal_id ?? '', notes: existing?.notes ?? '', nextDue: existing?.next_due ?? '',
   })
   const [adjust, setAdjust] = useState(true)
   const [moveGroup, setMoveGroup] = useState(true)
@@ -160,6 +161,7 @@ function EventForm({ group, recordId }: { group: Group; recordId?: string }) {
         to_camp_id: type === 'moved' ? placeColumns(f.toCamp).camp_id : null,
         to_field_id: type === 'moved' ? placeColumns(f.toCamp).field_id : null,
         notes: textOrNull(f.notes),
+        next_due: type === 'vaccination' || type === 'dosing' ? f.nextDue || null : null,
       }
       const { error } = existing
         ? await supabase.from('animal_events').update(row).eq('id', existing.id)
@@ -210,6 +212,14 @@ function EventForm({ group, recordId }: { group: Group; recordId?: string }) {
             </button>
           ))}
         </fieldset>
+        {!existing && (type === 'vaccination' || type === 'dosing') && (
+          <TemplateBar kind={type} canEdit={canEdit}
+            current={() => ({ product: f.product, notes: f.notes, nextDays: f.nextDue && f.date ? String(daysBetween(f.date, f.nextDue)) : '' })}
+            onUse={(d) => setF((old) => ({
+              ...old, product: d.product ?? old.product, notes: d.notes ?? old.notes,
+              nextDue: d.nextDays && Number(d.nextDays) > 0 ? addDays(old.date || todayIso(), Number(d.nextDays)) : old.nextDue,
+            }))} />
+        )}
         <label>{t('date')}<DateInput value={f.date} disabled={!canEdit} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
         {animals.length > 0 && (
           <label>{t('tag')}
@@ -243,7 +253,7 @@ function EventForm({ group, recordId }: { group: Group; recordId?: string }) {
         {changesCount && (
           <label className="check"><input type="checkbox" checked={adjust} onChange={(e) => setAdjust(e.target.checked)} /> {t('adjustCount', { from: group.quantity, to: newCount })}</label>
         )}
-        {!existing && (type === 'vaccination' || type === 'dosing') && (
+        {(type === 'vaccination' || type === 'dosing') && (
           <label>{t('nextDue')}<DateInput value={f.nextDue} onChange={(e) => setF({ ...f, nextDue: e.target.value })} /></label>
         )}
         {(type === 'vaccination' || type === 'dosing') && <p className="advice">{t('vetAdvice')}</p>}
