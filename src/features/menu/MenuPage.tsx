@@ -36,7 +36,7 @@ export function MenuPage() {
         <SignOutButton className="btn small" />
       </section>
       <button className="btn" onClick={() => setTour(true)}>❓ {t('tourAgain')}</button>
-      {tour && <WelcomeTour onClose={() => setTour(false)} />}
+      {tour && <WelcomeTour all onClose={() => setTour(false)} />}
       {realRole === 'owner' && (
         previewingWorker
           ? <button className="btn lime" onClick={() => setPreviewWorker(false)}>{t('backToOwner')}</button>
