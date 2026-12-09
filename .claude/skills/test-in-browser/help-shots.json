@@ -649,5 +649,779 @@
    "text": "^\\+ Add task$"
   },
   "n": 1
+ },
+ {
+  "id": "qa-pick",
+  "path": "/",
+  "pre": [
+   {
+    "click": {
+     "css": ".fab"
+    }
+   },
+   {
+    "click": {
+     "css": ".sheet button, .sheet a",
+     "hasText": "Spray"
+    }
+   }
+  ],
+  "t": {
+   "css": ".sheet"
+  },
+  "n": 3
+ },
+ {
+  "id": "qa-save",
+  "path": "/land/field/95693dc2-d672-5b18-982c-748eb0e070b5/record/spray",
+  "t": {
+   "role": "button",
+   "name": "^Save$"
+  },
+  "n": 4
+ },
+ {
+  "id": "off-bar",
+  "path": "/",
+  "pre": [
+   {
+    "offline": true
+   },
+   {
+    "wait": 800
+   }
+  ],
+  "t": {
+   "css": ".offline-bar"
+  },
+  "n": 1
+ },
+ {
+  "id": "off-wait",
+  "path": "/rain",
+  "pre": [
+   {
+    "offline": true
+   },
+   {
+    "fill": {
+     "label": "Rain \\(mm\\)"
+    },
+    "value": "12"
+   },
+   {
+    "click": {
+     "role": "button",
+     "name": "^Save$"
+    }
+   },
+   {
+    "wait": 800
+   }
+  ],
+  "t": {
+   "css": ".offline-bar.waiting"
+  },
+  "n": 2
+ },
+ {
+  "id": "off-mic",
+  "path": "/land/field/95693dc2-d672-5b18-982c-748eb0e070b5/record/spray",
+  "t": {
+   "css": ".voice-btn"
+  },
+  "n": 3
+ },
+ {
+  "id": "home-clear",
+  "path": "/",
+  "t": {
+   "role": "button",
+   "name": "Clear all missed"
+  },
+  "n": 2
+ },
+ {
+  "id": "home-weather",
+  "path": "/",
+  "t": {
+   "text": "^Coming up"
+  },
+  "n": 4
+ },
+ {
+  "id": "tk-day",
+  "path": "/tasks",
+  "pre": [
+   {
+    "click": {
+     "css": ".cal-cell:has(.cal-count)"
+    }
+   }
+  ],
+  "t": {
+   "css": ".cal-cell:has(.cal-count)"
+  },
+  "n": 1
+ },
+ {
+  "id": "tk-warn",
+  "path": "/tasks",
+  "pre": [
+   {
+    "click": {
+     "role": "button",
+     "name": "^\\+ Add task$"
+    }
+   },
+   {
+    "fill": {
+     "label": "What needs doing"
+    },
+    "value": "Check the dam wall"
+   },
+   {
+    "fill": {
+     "css": ".task-when input[type=date]"
+    },
+    "value": "2026-12-12"
+   },
+   {
+    "click": {
+     "role": "button",
+     "name": "^Save$"
+    }
+   }
+  ],
+  "t": {
+   "css": ".clash-box"
+  },
+  "n": 3
+ },
+ {
+  "id": "tk-todo",
+  "path": "/tasks",
+  "t": {
+   "text": "To do \\(no date\\)"
+  },
+  "n": 4
+ },
+ {
+  "id": "map-corners",
+  "path": "/map",
+  "pre": [
+   {
+    "click": {
+     "role": "button",
+     "name": "Draw outline"
+    }
+   },
+   {
+    "mouse": [
+     [
+      120,
+      330
+     ],
+     [
+      270,
+      310
+     ],
+     [
+      290,
+      470
+     ],
+     [
+      140,
+      490
+     ]
+    ]
+   }
+  ],
+  "t": {
+   "css": ".leaflet-interactive"
+  },
+  "n": 2
+ },
+ {
+  "id": "map-save",
+  "path": "/map",
+  "pre": [
+   {
+    "click": {
+     "role": "button",
+     "name": "Draw outline"
+    }
+   },
+   {
+    "mouse": [
+     [
+      120,
+      330
+     ],
+     [
+      270,
+      310
+     ],
+     [
+      290,
+      470
+     ],
+     [
+      140,
+      490
+     ],
+     [
+      120,
+      330
+     ]
+    ]
+   }
+  ],
+  "t": {
+   "role": "button",
+   "name": "^Save"
+  },
+  "n": 3
+ },
+ {
+  "id": "map-green",
+  "path": "/map",
+  "pre": [
+   {
+    "click": {
+     "role": "button",
+     "name": "Layers"
+    }
+   },
+   {
+    "click": {
+     "text": "Crop greenness"
+    }
+   },
+   {
+    "click": {
+     "css": ".layer-sheet .btn.small[aria-label]"
+    }
+   }
+  ],
+  "t": {
+   "text": "Weak spots"
+  },
+  "n": 3
+ },
+ {
+  "id": "pin-place",
+  "path": "/map",
+  "pre": [
+   {
+    "click": {
+     "role": "button",
+     "name": "Add a pin"
+    }
+   },
+   {
+    "mouse": [
+     [
+      200,
+      420
+     ]
+    ]
+   }
+  ],
+  "t": {
+   "text": "New pin$"
+  },
+  "n": 2
+ },
+ {
+  "id": "pin-save",
+  "path": "/map",
+  "pre": [
+   {
+    "click": {
+     "role": "button",
+     "name": "Add a pin"
+    }
+   },
+   {
+    "mouse": [
+     [
+      200,
+      420
+     ]
+    ]
+   }
+  ],
+  "t": {
+   "role": "button",
+   "name": "^Save"
+  },
+  "n": 3
+ },
+ {
+  "id": "cr-save",
+  "path": "/land/field/95693dc2-d672-5b18-982c-748eb0e070b5/record/fertiliser",
+  "t": {
+   "role": "button",
+   "name": "^Save$"
+  },
+  "n": 4
+ },
+ {
+  "id": "ch-check",
+  "path": "/land/field/95693dc2-d672-5b18-982c-748eb0e070b5",
+  "pre": [
+   {
+    "click": {
+     "role": "button",
+     "name": "Check from satellite"
+    }
+   },
+   {
+    "waitFor": {
+     "css": "canvas"
+    },
+    "timeout": 90000
+   }
+  ],
+  "t": {
+   "css": "canvas"
+  },
+  "n": 2
+ },
+ {
+  "id": "ch-season",
+  "path": "/land/field/95693dc2-d672-5b18-982c-748eb0e070b5",
+  "pre": [
+   {
+    "click": {
+     "role": "button",
+     "name": "Check from satellite"
+    }
+   },
+   {
+    "waitFor": {
+     "css": "canvas"
+    },
+    "timeout": 90000
+   }
+  ],
+  "t": {
+   "text": "Through the season"
+  },
+  "n": 3
+ },
+ {
+  "id": "ch-zones",
+  "path": "/land/field/95693dc2-d672-5b18-982c-748eb0e070b5",
+  "pre": [
+   {
+    "click": {
+     "role": "button",
+     "name": "Check from satellite"
+    }
+   },
+   {
+    "waitFor": {
+     "css": "canvas"
+    },
+    "timeout": 90000
+   },
+   {
+    "click": {
+     "role": "button",
+     "name": "^Zones$"
+    }
+   }
+  ],
+  "t": {
+   "role": "button",
+   "name": "^Zones$"
+  },
+  "n": 4
+ },
+ {
+  "id": "soil-form",
+  "path": "/land/field/95693dc2-d672-5b18-982c-748eb0e070b5",
+  "pre": [
+   {
+    "click": {
+     "role": "button",
+     "name": "Add soil test"
+    }
+   }
+  ],
+  "t": {
+   "label": "pH \\(KCl\\)"
+  },
+  "n": 2
+ },
+ {
+  "id": "soil-advice",
+  "path": "/land/field/95693dc2-d672-5b18-982c-748eb0e070b5",
+  "t": {
+   "text": "Target yield|target yield"
+  },
+  "n": 3
+ },
+ {
+  "id": "trace-wait",
+  "path": "/land/trace",
+  "pre": [
+   {
+    "click": {
+     "role": "button",
+     "name": "^All$"
+    }
+   },
+   {
+    "click": {
+     "css": "button.btn.primary",
+     "hasText": "Trace"
+    }
+   }
+  ],
+  "t": {
+   "css": "button.btn.primary, .loading, p"
+  },
+  "n": 2
+ },
+ {
+  "id": "trace-res",
+  "path": "/land/trace",
+  "pre": [
+   {
+    "click": {
+     "role": "button",
+     "name": "^All$"
+    }
+   },
+   {
+    "click": {
+     "css": "button.btn.primary",
+     "hasText": "Trace"
+    }
+   },
+   {
+    "waitFor": {
+     "css": "h2",
+     "hasText": "Results"
+    },
+    "timeout": 240000
+   }
+  ],
+  "t": {
+   "css": ".trace-list"
+  },
+  "n": 3
+ },
+ {
+  "id": "pc-photo",
+  "path": "/plant-check",
+  "pre": [
+   {
+    "plant": true
+   },
+   {
+    "files": "input[type=file]",
+    "after": 900
+   }
+  ],
+  "t": {
+   "label": "^Crop"
+  },
+  "n": 2
+ },
+ {
+  "id": "pc-ask",
+  "path": "/plant-check",
+  "pre": [
+   {
+    "plant": true
+   },
+   {
+    "files": "input[type=file]",
+    "after": 900
+   },
+   {
+    "select": {
+     "label": "^Crop"
+    },
+    "value": "barley"
+   },
+   {
+    "click": {
+     "css": "button",
+     "hasText": "What could it be"
+    }
+   },
+   {
+    "waitFor": {
+     "css": ".cause-card"
+    },
+    "timeout": 15000
+   }
+  ],
+  "t": {
+   "css": ".cause-card"
+  },
+  "n": 3
+ },
+ {
+  "id": "pc-pick",
+  "path": "/plant-check",
+  "pre": [
+   {
+    "plant": true
+   },
+   {
+    "files": "input[type=file]",
+    "after": 900
+   },
+   {
+    "select": {
+     "label": "^Crop"
+    },
+    "value": "barley"
+   },
+   {
+    "click": {
+     "css": "button",
+     "hasText": "What could it be"
+    }
+   },
+   {
+    "waitFor": {
+     "css": ".cause-card"
+    },
+    "timeout": 15000
+   },
+   {
+    "click": {
+     "css": ".cause-card"
+    }
+   }
+  ],
+  "t": {
+   "role": "button",
+   "name": "^Save"
+  },
+  "n": 4
+ },
+ {
+  "id": "wx-days",
+  "path": "/weather",
+  "t": {
+   "text": "^Next 48 hours$"
+  },
+  "n": 1
+ },
+ {
+  "id": "wx-wind",
+  "path": "/weather",
+  "t": {
+   "text": "[Ss]pray"
+  },
+  "n": 2
+ },
+ {
+  "id": "ol-tip",
+  "path": "/outlook",
+  "t": {
+   "text": "^Tip: record your rain gauge"
+  },
+  "n": 2
+ },
+ {
+  "id": "ev-tpl",
+  "path": "/livestock/group/0c9843ba-b3a0-5914-9d02-09933dffbcb9/event",
+  "t": {
+   "text": "Templates"
+  },
+  "n": 3
+ },
+ {
+  "id": "hc-form",
+  "path": "/livestock/group/0c9843ba-b3a0-5914-9d02-09933dffbcb9",
+  "pre": [
+   {
+    "click": {
+     "text": "Count$"
+    }
+   }
+  ],
+  "t": {
+   "label": "[Hh]ow many|[Cc]ounted"
+  },
+  "n": 2
+ },
+ {
+  "id": "gz-rules",
+  "path": "/grazing",
+  "t": {
+   "text": "^Advice rules$"
+  },
+  "n": 2
+ },
+ {
+  "id": "rc-read",
+  "path": "/receipt",
+  "pre": [
+   {
+    "route": {
+     "result": {
+      "supplier": "Nexus Agri",
+      "date": "2026-12-01",
+      "total_amount": 1150,
+      "vat_amount": 150,
+      "payment_method": "account",
+      "kind": "expense",
+      "description": "Roundup",
+      "items": [
+       {
+        "description": "Roundup PowerMax 20L",
+        "quantity": 1,
+        "unit": "each",
+        "amount": 1150,
+        "category": null,
+        "confidence": "medium"
+       }
+      ],
+      "confidence": "medium"
+     },
+     "model": "test"
+    }
+   },
+   {
+    "files": "input[type=file]",
+    "after": 3000
+   }
+  ],
+  "t": {
+   "text": "^Lines on the slip$"
+  },
+  "n": 3
+ },
+ {
+  "id": "rc-cat",
+  "path": "/receipt",
+  "pre": [
+   {
+    "route": {
+     "result": {
+      "supplier": "Nexus Agri",
+      "date": "2026-12-01",
+      "total_amount": 1150,
+      "vat_amount": 150,
+      "payment_method": "account",
+      "kind": "expense",
+      "description": "Roundup",
+      "items": [
+       {
+        "description": "Roundup PowerMax 20L",
+        "quantity": 1,
+        "unit": "each",
+        "amount": 1150,
+        "category": null,
+        "confidence": "medium"
+       }
+      ],
+      "confidence": "medium"
+     },
+     "model": "test"
+    }
+   },
+   {
+    "files": "input[type=file]",
+    "after": 3000
+   }
+  ],
+  "t": {
+   "css": "select"
+  },
+  "n": 4
+ },
+ {
+  "id": "pay-final",
+  "path": "/payroll/5a32bffc-b18a-5a25-a0fe-566f76b0fcee",
+  "t": {
+   "role": "button",
+   "name": "Finalise|Payslip|payment file"
+  },
+  "n": 3
+ },
+ {
+  "id": "bank-pick",
+  "path": "/bank",
+  "t": {
+   "text": "^Which account"
+  },
+  "n": 1
+ },
+ {
+  "id": "bud-edit",
+  "path": "/budget",
+  "t": {
+   "text": "^Plan against what really happened"
+  },
+  "n": 2
+ },
+ {
+  "id": "rep-row",
+  "path": "/reports",
+  "pre": [
+   {
+    "click": {
+     "css": "tr",
+     "hasText": "Land 3"
+    }
+   }
+  ],
+  "t": {
+   "css": "tr",
+   "hasText": "Land 3"
+  },
+  "n": 2
+ },
+ {
+  "id": "team-perm",
+  "path": "/settings/team",
+  "t": {
+   "css": ".perm-list"
+  },
+  "n": 4
+ },
+ {
+  "id": "msg-unread",
+  "path": "/chat",
+  "t": {
+   "css": "a",
+   "hasText": "Sipho"
+  },
+  "n": 2
+ },
+ {
+  "id": "veh-log",
+  "path": "/vehicles/684742f7-d31b-5a7f-afb6-0ec8d36f9738",
+  "t": {
+   "text": "^Hour meter \\(hours\\)"
+  },
+  "n": 2
+ },
+ {
+  "id": "set-biz",
+  "path": "/settings",
+  "t": {
+   "text": "Business and invoices"
+  },
+  "n": 2
+ },
+ {
+  "id": "fy-pc",
+  "path": "/map",
+  "t": {
+   "css": "aside, .sidebar"
+  },
+  "n": 5
  }
 ]

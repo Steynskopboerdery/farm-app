@@ -51,7 +51,7 @@ export const GUIDES: Guide[] = [
       s('Everything else is in the Menu: tap ☰ at the top right (on Home it sits on the farm photo).', 'Alles anders is in die Kieslys: tik ☰ regs bo (op Tuis is dit op die plaasfoto).', 'nav-menu'),
       s('The Menu is split into groups: Farm, Animals, Money (owners), People and More. Tap a tile to open it.', 'Die Kieslys is in groepe verdeel: Plaas, Diere, Geld (eienaars), Mense en Meer. Tik ’n teël om dit oop te maak.', 'nav-menupage'),
       s('Have more than one farm? Tap the farm name at the top left to switch.', 'Het jy meer as een plaas? Tik die plaasnaam links bo om te wissel.', 'nav-farm'),
-      s('On a computer the green menu on the left shows every group all the time, and the map gets a list of fields on the right.', 'Op ’n rekenaar wys die groen kieslys links altyd elke groep, en die kaart kry ’n lys lande aan die regterkant.'),
+      s('On a computer the green menu on the left shows every group all the time, and the map gets a list of fields on the right.', 'Op ’n rekenaar wys die groen kieslys links altyd elke groep, en die kaart kry ’n lys lande aan die regterkant.', 'fy-pc'),
     ],
   },
   {
@@ -63,8 +63,8 @@ export const GUIDES: Guide[] = [
     steps: [
       s('Tap the round ➕ in the bottom bar.', 'Tik die ronde ➕ in die onderste balk.', 'add-fab'),
       s('Choose what you want to record: spray, fertiliser, harvest, planting, other work, reminder, animal event, rain, fuel or a pin.', 'Kies wat jy wil aanteken: spuit, kunsmis, oes, plant, ander werk, herinnering, diergebeurtenis, reën, brandstof of ’n speld.', 'add-sheet'),
-      s('Choose the field (or the flock/herd for animals). The form opens with the field already filled in.', 'Kies die land (of die trop/kudde vir diere). Die vorm maak oop met die land reeds ingevul.'),
-      s('Fill in what you know and tap Save. No signal? It is kept on the phone and sent when signal returns.', 'Vul in wat jy weet en tik Stoor. Geen sein nie? Dit word op die foon gehou en gestuur wanneer daar weer sein is.'),
+      s('Choose the field (or the flock/herd for animals). The form opens with the field already filled in.', 'Kies die land (of die trop/kudde vir diere). Die vorm maak oop met die land reeds ingevul.', 'qa-pick'),
+      s('Fill in what you know and tap Save. No signal? It is kept on the phone and sent when signal returns.', 'Vul in wat jy weet en tik Stoor. Geen sein nie? Dit word op die foon gehou en gestuur wanneer daar weer sein is.', 'qa-save'),
     ],
   },
   {
@@ -81,10 +81,10 @@ export const GUIDES: Guide[] = [
     summary: w('The app works in the land without signal, and you can talk instead of type.', 'Die app werk in die land sonder sein, en jy kan praat in plaas van tik.'),
     where: w('Works everywhere in the app', 'Werk oral in die app'), keywords: 'offline signal voice microphone speak',
     steps: [
-      s('Without signal the app still opens with the last farm information it saw. A bar at the top says you are offline.', 'Sonder sein maak die app steeds oop met die laaste plaasinligting wat dit gesien het. ’n Balk bo sê jy is sonder sein.'),
-      s('Anything you save without signal waits on the phone (⏳ shows how many) and is sent by itself when signal returns. Do not log out while things are waiting.', 'Enigiets wat jy sonder sein stoor, wag op die foon (⏳ wys hoeveel) en word self gestuur wanneer daar weer sein is. Moenie uitteken terwyl goed nog wag nie.'),
-      s('Every notes box has a 🎤 button: tap it and speak in English or Afrikaans; the words are typed for you.', 'Elke notablokkie het ’n 🎤-knoppie: tik dit en praat in Engels of Afrikaans; die woorde word vir jou getik.'),
-      s('Add the app to your home screen (Share or ⋮ → Add to Home Screen) so it opens like a normal app.', 'Voeg die app by jou tuisskerm (Deel of ⋮ → Voeg by tuisskerm) sodat dit soos ’n gewone app oopmaak.'),
+      s('Without signal the app still opens with the last farm information it saw. A bar at the top says you are offline.', 'Sonder sein maak die app steeds oop met die laaste plaasinligting wat dit gesien het. ’n Balk bo sê jy is sonder sein.', 'off-bar'),
+      s('Anything you save without signal waits on the phone (⏳ shows how many) and is sent by itself when signal returns. Do not log out while things are waiting.', 'Enigiets wat jy sonder sein stoor, wag op die foon (⏳ wys hoeveel) en word self gestuur wanneer daar weer sein is. Moenie uitteken terwyl goed nog wag nie.', 'off-wait'),
+      s('Every notes box has a 🎤 button: tap it and speak in English or Afrikaans; the words are typed for you.', 'Elke notablokkie het ’n 🎤-knoppie: tik dit en praat in Engels of Afrikaans; die woorde word vir jou getik.', 'off-mic'),
+      s('Add the app to your home screen (Share or ⋮ → Add to Home Screen) so it opens like a normal app.', 'Voeg die app by jou tuisskerm (Deel of ⋮ → Voeg by tuisskerm) sodat dit soos ’n gewone app oopmaak.', 'off-home'),
     ],
   },
 
@@ -95,9 +95,9 @@ export const GUIDES: Guide[] = [
     where: w('Bottom bar → 🏠 Home', 'Onderste balk → 🏠 Tuis'), whereComputer: w('Green menu → Farm → Home', 'Groen kieslys → Plaas → Tuis'), to: '/', keywords: 'tasks jobs today tick done',
     steps: [
       s('Home shows the jobs that are due. Tick a job when it is done; it moves to Completed jobs (untick to reopen it).', 'Tuis wys die take wat moet gebeur. Merk ’n taak af wanneer dit klaar is; dit skuif na Voltooide take (haal die merk af om dit weer oop te maak).', 'home-jobs'),
-      s('Home shows overdue jobs and the next 2 weeks; tap Show all tasks for the rest. Tap ✕ next to a job that was missed or isn’t needed, or Clear all missed to clear every overdue one. Cleared jobs go to Completed jobs, where you can put one back.', 'Tuis wys agterstallige take en die volgende 2 weke; tik Wys alle take vir die res. Tik ✕ langs ’n taak wat gemis is of nie nodig is nie, of Vee alle gemiste uit om al die agterstallige uit te vee. Uitgeveede take gaan na Klaar take, waar jy een kan terugsit.'),
+      s('Home shows overdue jobs and the next 2 weeks; tap Show all tasks for the rest. Tap ✕ next to a job that was missed or isn’t needed, or Clear all missed to clear every overdue one. Cleared jobs go to Completed jobs, where you can put one back.', 'Tuis wys agterstallige take en die volgende 2 weke; tik Wys alle take vir die res. Tik ✕ langs ’n taak wat gemis is of nie nodig is nie, of Vee alle gemiste uit om al die agterstallige uit te vee. Uitgeveede take gaan na Klaar take, waar jy een kan terugsit.', 'home-clear'),
       s('The farm photo at the top has the Menu (☰) and, for owners, the 🧾 receipt button. Change the photo in Settings → 🏡 Farm.', 'Die plaasfoto bo het die Kieslys (☰) en, vir eienaars, die 🧾-strokie-knoppie. Verander die foto in Instellings → 🏡 Plaas.', 'home-banner'),
-      s('Scroll down for the weather, alerts (late doses, low stock) and what is planned.', 'Rol af vir die weer, waarskuwings (laat doserings, min voorraad) en wat beplan is.'),
+      s('Scroll down for the weather, alerts (late doses, low stock) and what is planned.', 'Rol af vir die weer, waarskuwings (laat doserings, min voorraad) en wat beplan is.', 'home-weather'),
     ],
   },
   {
@@ -106,10 +106,10 @@ export const GUIDES: Guide[] = [
     where: w('Home → Tasks → 📅 Calendar, or Menu → 📅 Tasks and calendar', 'Tuis → Take → 📅 Kalender, of Kieslys → 📅 Take en kalender'),
     whereComputer: w('Green menu → Farm → Tasks and calendar', 'Groen kieslys → Plaas → Take en kalender'), to: '/tasks', keywords: 'tasks calendar day morning afternoon todo to do clash double',
     steps: [
-      s('The calendar shows how many tasks each day has. Tap a day to see its tasks underneath; tick one when it is done or tap ✕ to clear it.', 'Die kalender wys hoeveel take elke dag het. Tik ’n dag om sy take onder te sien; merk een af as dit klaar is of tik ✕ om dit uit te vee.'),
+      s('The calendar shows how many tasks each day has. Tap a day to see its tasks underneath; tick one when it is done or tap ✕ to clear it.', 'Die kalender wys hoeveel take elke dag het. Tik ’n dag om sy take onder te sien; merk een af as dit klaar is of tik ✕ om dit uit te vee.', 'tk-day'),
       s('Tap + Add task. Type what needs doing, then pick a date and Any time, Morning or Afternoon. Tick No date for something that just needs doing some time.', 'Tik + Voeg taak by. Tik wat gedoen moet word, kies dan ’n datum en Enige tyd, Oggend of Middag. Merk Geen datum vir iets wat net een of ander tyd gedoen moet word.', 'tk-cal'),
-      s('If that day already has a task, a yellow box lists it. Tap Move to the next free day, choose the free morning or afternoon, or Keep both on this day.', 'As daardie dag reeds ’n taak het, wys ’n geel blokkie dit. Tik Skuif na die volgende vry dag, kies die vry oggend of middag, of Hou albei op hierdie dag.'),
-      s('Tasks without a date are listed under To do at the bottom.', 'Take sonder ’n datum staan onder Om te doen heel onder.'),
+      s('If that day already has a task, a yellow box lists it. Tap Move to the next free day, choose the free morning or afternoon, or Keep both on this day.', 'As daardie dag reeds ’n taak het, wys ’n geel blokkie dit. Tik Skuif na die volgende vry dag, kies die vry oggend of middag, of Hou albei op hierdie dag.', 'tk-warn'),
+      s('Tasks without a date are listed under To do at the bottom.', 'Take sonder ’n datum staan onder Om te doen heel onder.', 'tk-todo'),
     ],
   },
   {
@@ -118,8 +118,8 @@ export const GUIDES: Guide[] = [
     where: w('Bottom bar → 🗺 Map → ✎ Draw outline', 'Onderste balk → 🗺 Kaart → ✎ Teken grens'), to: '/map', ownerOnly: true, area: 'map', keywords: 'outline boundary draw edit hectares',
     steps: [
       s('Open the Map and tap ✎ Draw outline.', 'Maak die Kaart oop en tik ✎ Teken grens.', 'map-draw'),
-      s('Tap the corners of the field one by one. Tap the first corner again to finish.', 'Tik die hoeke van die land een vir een. Tik weer op die eerste hoek om klaar te maak.'),
-      s('Choose which field or camp it is (or make a new one) and save. The size in hectares is worked out for you.', 'Kies watter land of kamp dit is (of maak ’n nuwe een) en stoor. Die grootte in hektaar word vir jou uitgewerk.'),
+      s('Tap the corners of the field one by one. Tap the first corner again to finish.', 'Tik die hoeke van die land een vir een. Tik weer op die eerste hoek om klaar te maak.', 'map-corners'),
+      s('Choose which field or camp it is (or make a new one) and save. The size in hectares is worked out for you.', 'Kies watter land of kamp dit is (of maak ’n nuwe een) en stoor. Die grootte in hektaar word vir jou uitgewerk.', 'map-save'),
       s('To fix an outline later: tap the field on the map → Edit outline. Drag dots, use Remove dots / Fewer dots, or Cut out an area you cannot use (trees, vlei).', 'Om ’n grens later reg te maak: tik die land op die kaart → Wysig grens. Sleep kolletjies, gebruik Verwyder kolletjies / Minder kolletjies, of Sny ’n stuk uit wat jy nie kan gebruik nie (bome, vlei).', 'map-field'),
     ],
   },
@@ -130,7 +130,7 @@ export const GUIDES: Guide[] = [
     steps: [
       s('On the Map tap 🗺 Layers.', 'Tik 🗺 Lae op die Kaart.', 'map-layers'),
       s('Tick what you want to see, for example 🌱 Crop greenness or Water. Close the list to look at the map.', 'Merk wat jy wil sien, byvoorbeeld 🌱 Gewasgroenheid of Water. Maak die lys toe om na die kaart te kyk.', 'map-layersheet'),
-      s('With Crop greenness on, the small card switches between Greenness and Weak spots (parts weaker than the rest of that field). Grey is cloud. It updates itself every week.', 'Met Gewasgroenheid aan wissel die klein kaartjie tussen Groenheid en Swak kolle (dele swakker as die res van daardie land). Grys is wolke. Dit werk elke week self by.'),
+      s('With Crop greenness on, the small card switches between Greenness and Weak spots (parts weaker than the rest of that field). Grey is cloud. It updates itself every week.', 'Met Gewasgroenheid aan wissel die klein kaartjie tussen Groenheid en Swak kolle (dele swakker as die res van daardie land). Grys is wolke. Dit werk elke week self by.', 'map-green'),
       s('Tap any field to see its name, size and latest greenness, and open its details.', 'Tik enige land om sy naam, grootte en jongste groenheid te sien, en sy besonderhede oop te maak.', 'map-field'),
     ],
   },
@@ -140,8 +140,8 @@ export const GUIDES: Guide[] = [
     where: w('Map → 📍 Add a pin', 'Kaart → 📍 Voeg ’n speld by'), to: '/map', area: 'map', keywords: 'pin fence erosion weeds problem',
     steps: [
       s('On the Map tap 📍 Add a pin.', 'Tik 📍 Voeg ’n speld by op die Kaart.', 'map-pin'),
-      s('Tap the place on the map (or use ◎ My location when you stand there).', 'Tik die plek op die kaart (of gebruik ◎ My ligging as jy daar staan).'),
-      s('Choose what it is, add a note or photo and save. All pins are listed under Menu → Map pins, where you mark them as dealt with.', 'Kies wat dit is, voeg ’n nota of foto by en stoor. Alle spelde is gelys onder Kieslys → Kaartspelde, waar jy hulle as afgehandel merk.'),
+      s('Tap the place on the map (or use ◎ My location when you stand there).', 'Tik die plek op die kaart (of gebruik ◎ My ligging as jy daar staan).', 'pin-place'),
+      s('Choose what it is, add a note or photo and save. All pins are listed under Menu → Map pins, where you mark them as dealt with.', 'Kies wat dit is, voeg ’n nota of foto by en stoor. Alle spelde is gelys onder Kieslys → Kaartspelde, waar jy hulle as afgehandel merk.', 'pin-save'),
     ],
   },
   {
@@ -164,7 +164,7 @@ export const GUIDES: Guide[] = [
       s('Open Fields and tap the field.', 'Maak Lande oop en tik die land.', 'land-list'),
       s('Choose Planted for harvest or Grazing at the top, then tap Crop planted to set the crop, date and seed.', 'Kies Geplant vir oes of Weiding bo, en tik dan Gewas geplant om die gewas, datum en saad te stel.', 'field-crop'),
       s('Fertiliser, Other work and Harvest each have their own + Add.', 'Kunsmis, Ander werk en Oes het elk hul eie + Voeg by.', 'field-fert'),
-      s('Fill in the form and Save. Season totals, cost per hectare and the season history at the bottom update by themselves.', 'Vul die vorm in en Stoor. Seisoentotale, koste per hektaar en die seisoengeskiedenis onder werk self by.'),
+      s('Fill in the form and Save. Season totals, cost per hectare and the season history at the bottom update by themselves.', 'Vul die vorm in en Stoor. Seisoentotale, koste per hektaar en die seisoengeskiedenis onder werk self by.', 'cr-save'),
       s('Add reminders for the field (spray, fertilise, plant…) at the bottom; they show on Home when due.', 'Voeg herinneringe vir die land by (spuit, bemes, plant…) onder; hulle wys op Tuis wanneer dit tyd is.', 'field-remind'),
     ],
   },
@@ -174,9 +174,9 @@ export const GUIDES: Guide[] = [
     where: w('Fields → the field → Crop health', 'Lande → die land → Gewasgesondheid'), to: '/land', area: 'fields', keywords: 'ndvi satellite greenness zones nitrogen',
     steps: [
       s('Open the field and scroll to Crop health.', 'Maak die land oop en rol na Gewasgesondheid.', 'field-health'),
-      s('Tap to check: the newest clear satellite picture is read (free, every few days). You see a greenness map and the field split into weaker, average and stronger zones.', 'Tik om te kontroleer: die nuutste helder satellietfoto word gelees (gratis, elke paar dae). Jy sien ’n groenheidskaart en die land in swakker, gemiddelde en sterker sones verdeel.'),
-      s('Through the season shows a line of greenness for every clear picture. Fill in from the satellite fills the last 8 months.', 'Deur die seisoen wys ’n lyn van groenheid vir elke helder foto. Vul in van die satelliet vul die laaste 8 maande in.'),
-      s('Use it to know where to look. Check the land yourself and ask the agronomist before changing rates.', 'Gebruik dit om te weet waar om te kyk. Gaan kyk self en vra die agronoom voordat jy dosisse verander.'),
+      s('Tap to check: the newest clear satellite picture is read (free, every few days). You see a greenness map and the field split into weaker, average and stronger zones.', 'Tik om te kontroleer: die nuutste helder satellietfoto word gelees (gratis, elke paar dae). Jy sien ’n groenheidskaart en die land in swakker, gemiddelde en sterker sones verdeel.', 'ch-check'),
+      s('Through the season shows a line of greenness for every clear picture. Fill in from the satellite fills the last 8 months.', 'Deur die seisoen wys ’n lyn van groenheid vir elke helder foto. Vul in van die satelliet vul die laaste 8 maande in.', 'ch-season'),
+      s('Use it to know where to look. Check the land yourself and ask the agronomist before changing rates.', 'Gebruik dit om te weet waar om te kyk. Gaan kyk self en vra die agronoom voordat jy dosisse verander.', 'ch-zones'),
     ],
   },
   {
@@ -185,8 +185,8 @@ export const GUIDES: Guide[] = [
     where: w('Fields → the field → Soil test', 'Lande → die land → Grondontleding'), to: '/land', ownerOnly: true, area: 'fields', keywords: 'soil lab ph lime nitrogen phosphorus potassium',
     steps: [
       s('Open the field and scroll to Soil test.', 'Maak die land oop en rol na Grondontleding.', 'field-soil'),
-      s('Add the lab results: pH, phosphorus, potassium, carbon and clay (more under the fold).', 'Voeg die laboratoriumuitslae by: pH, fosfor, kalium, koolstof en klei (meer onder die vou).'),
-      s('Choose the crop and target yield to see a starting point for N, P, K and lime. Check it with your agronomist.', 'Kies die gewas en teikenopbrengs om ’n beginpunt vir N, P, K en kalk te sien. Kontroleer dit met jou agronoom.'),
+      s('Add the lab results: pH, phosphorus, potassium, carbon and clay (more under the fold).', 'Voeg die laboratoriumuitslae by: pH, fosfor, kalium, koolstof en klei (meer onder die vou).', 'soil-form'),
+      s('Choose the crop and target yield to see a starting point for N, P, K and lime. Check it with your agronomist.', 'Kies die gewas en teikenopbrengs om ’n beginpunt vir N, P, K en kalk te sien. Kontroleer dit met jou agronoom.', 'soil-advice'),
     ],
   },
   {
@@ -195,8 +195,8 @@ export const GUIDES: Guide[] = [
     where: w('Fields → 🛰 Trace fields from the satellite', 'Lande → 🛰 Trek lande van die satelliet na'), to: '/land/trace', ownerOnly: true, area: 'fields', keywords: 'trace outline satellite boundary',
     steps: [
       s('On Fields tap 🛰 Trace fields from the satellite (or 🛰 on one field’s page).', 'Tik 🛰 Trek lande van die satelliet na op Lande (of 🛰 op een land se bladsy).', 'land-trace'),
-      s('Wait while a few clear pictures load (they are free; use Wi-Fi if you can).', 'Wag terwyl ’n paar helder foto’s laai (hulle is gratis; gebruik Wi-Fi as jy kan).'),
-      s('Each field shows Sure, Fairly sure or Not sure. Tick the ones you want and save. Undo is there if it looks wrong. Outlines you fixed by hand are left alone.', 'Elke land wys Seker, Taamlik seker of Nie seker nie. Merk die wat jy wil hê en stoor. Ontdoen is daar as dit verkeerd lyk. Grense wat jy met die hand reggemaak het, word gelos.'),
+      s('Wait while a few clear pictures load (they are free; use Wi-Fi if you can).', 'Wag terwyl ’n paar helder foto’s laai (hulle is gratis; gebruik Wi-Fi as jy kan).', 'trace-wait'),
+      s('Each field shows Sure, Fairly sure or Not sure. Tick the ones you want and save. Undo is there if it looks wrong. Outlines you fixed by hand are left alone.', 'Elke land wys Seker, Taamlik seker of Nie seker nie. Merk die wat jy wil hê en stoor. Ontdoen is daar as dit verkeerd lyk. Grense wat jy met die hand reggemaak het, word gelos.', 'trace-res'),
     ],
   },
   {
@@ -205,9 +205,9 @@ export const GUIDES: Guide[] = [
     where: w('Menu → Farm → 🔍 Plant checks', 'Kieslys → Plaas → 🔍 Plantkontroles'), to: '/plant-check/history', area: 'fields', keywords: 'disease photo sick plant pest',
     steps: [
       s('Tap 🔍 Check a sick plant.', 'Tik 🔍 Gaan ’n siek plant na.', 'pc-start'),
-      s('Take up to 3 photos close up. The field is found from where you stand; choose the crop and growth stage.', 'Neem tot 3 foto’s van naby. Die land word gevind uit waar jy staan; kies die gewas en groeistadium.'),
-      s('Tap What could it be? You get up to 3 possible causes with how sure, the signs and what to check.', 'Tik Wat kan dit wees? Jy kry tot 3 moontlike oorsake met hoe seker, die tekens en wat om na te gaan.'),
-      s('Choose the one that fits (or type your own), how bad it is, and save. Ask your agronomist before you spray.', 'Kies die een wat pas (of tik jou eie), hoe erg dit is, en stoor. Vra jou agronoom voor jy spuit.'),
+      s('Take up to 3 photos close up. The field is found from where you stand; choose the crop and growth stage.', 'Neem tot 3 foto’s van naby. Die land word gevind uit waar jy staan; kies die gewas en groeistadium.', 'pc-photo'),
+      s('Tap What could it be? You get up to 3 possible causes with how sure, the signs and what to check.', 'Tik Wat kan dit wees? Jy kry tot 3 moontlike oorsake met hoe seker, die tekens en wat om na te gaan.', 'pc-ask'),
+      s('Choose the one that fits (or type your own), how bad it is, and save. Ask your agronomist before you spray.', 'Kies die een wat pas (of tik jou eie), hoe erg dit is, en stoor. Vra jou agronoom voor jy spuit.', 'pc-pick'),
     ],
   },
   {
@@ -235,8 +235,8 @@ export const GUIDES: Guide[] = [
     summary: w('The forecast for the farm, with wind for spraying.', 'Die voorspelling vir die plaas, met wind vir spuit.'),
     where: w('Menu → Farm → ⛅ Weather', 'Kieslys → Plaas → ⛅ Weer'), to: '/weather', area: 'weather', keywords: 'forecast wind rain temperature',
     steps: [
-      s('The Weather page shows the coming days and hours for your farm: rain, temperature and wind.', 'Die Weer-bladsy wys die komende dae en ure vir jou plaas: reën, temperatuur en wind.'),
-      s('Use the hourly wind to plan sprays. When you record a spray the conditions are filled in for you.', 'Gebruik die uurlikse wind om spuite te beplan. Wanneer jy ’n spuit aanteken, word die toestande vir jou ingevul.'),
+      s('The Weather page shows the coming days and hours for your farm: rain, temperature and wind.', 'Die Weer-bladsy wys die komende dae en ure vir jou plaas: reën, temperatuur en wind.', 'wx-days'),
+      s('Use the hourly wind to plan sprays. When you record a spray the conditions are filled in for you.', 'Gebruik die uurlikse wind om spuite te beplan. Wanneer jy ’n spuit aanteken, word die toestande vir jou ingevul.', 'wx-wind'),
     ],
   },
   {
@@ -245,7 +245,7 @@ export const GUIDES: Guide[] = [
     where: w('Menu → Farm → 🔮 Predictions', 'Kieslys → Plaas → 🔮 Voorspellings'), to: '/outlook', area: 'outlook', keywords: 'predict outlook price el nino',
     steps: [
       s('Choose the year. The summary shows likely rain and prices as ranges, from history and outlooks.', 'Kies die jaar. Die opsomming wys waarskynlike reën en pryse as reekse, uit geskiedenis en vooruitskattings.', 'outlook'),
-      s('The more rain you record, the better the predictions fit your own farm. They are not promises: use your own judgement.', 'Hoe meer reën jy aanteken, hoe beter pas die voorspellings by jou eie plaas. Dit is nie beloftes nie: gebruik jou eie oordeel.'),
+      s('The more rain you record, the better the predictions fit your own farm. They are not promises: use your own judgement.', 'Hoe meer reën jy aanteken, hoe beter pas die voorspellings by jou eie plaas. Dit is nie beloftes nie: gebruik jou eie oordeel.', 'ol-tip'),
     ],
   },
 
@@ -267,7 +267,7 @@ export const GUIDES: Guide[] = [
     steps: [
       s('Open Animals and tap the group.', 'Maak Diere oop en tik die groep.', 'ls-group'),
       s('Tap + Record event and choose what happened: birth, vaccination, dosing, weighing, moved, sale, death or other.', 'Tik + Teken gebeurtenis aan en kies wat gebeur het: geboorte, enting, dosering, weeg, geskuif, verkoop, dood of ander.', 'grp-event'),
-      s('Use a 📋 template for doses you give often; it also sets when the next dose is due. Save.', 'Gebruik ’n 📋 sjabloon vir doserings wat jy gereeld gee; dit stel ook wanneer die volgende dosering moet gebeur. Stoor.'),
+      s('Use a 📋 template for doses you give often; it also sets when the next dose is due. Save.', 'Gebruik ’n 📋 sjabloon vir doserings wat jy gereeld gee; dit stel ook wanneer die volgende dosering moet gebeur. Stoor.', 'ev-tpl'),
       s('Doses due on the Animals page lists the next dose per flock; late ones are red.', 'Doserings wat uitstaan op die Diere-bladsy wys die volgende dosering per trop; laat een is rooi.', 'ls-doses'),
     ],
   },
@@ -286,7 +286,7 @@ export const GUIDES: Guide[] = [
     where: w('Animals → the group → Head count → + Count', 'Diere → die groep → Telling → + Tel'), to: '/livestock', area: 'animals', keywords: 'count missing head',
     steps: [
       s('Open the group and under 🔢 Head count tap + Count.', 'Maak die groep oop en tik + Tel onder 🔢 Telling.', 'grp-count'),
-      s('Type how many you counted and where. If it is fewer than expected, the app shows how many are missing.', 'Tik hoeveel jy getel het en waar. As dit minder is as verwag, wys die app hoeveel makeer.'),
+      s('Type how many you counted and where. If it is fewer than expected, the app shows how many are missing.', 'Tik hoeveel jy getel het en waar. As dit minder is as verwag, wys die app hoeveel makeer.', 'hc-form'),
     ],
   },
   {
@@ -295,7 +295,7 @@ export const GUIDES: Guide[] = [
     where: w('Menu → Animals → 🌿 Grazing & minerals', 'Kieslys → Diere → 🌿 Weiding & minerale'), to: '/grazing', area: 'grazing', keywords: 'pasture lick minerals grazing',
     steps: [
       s('Each field or camp with animals is listed. Add a pasture test from the lab report.', 'Elke land of kamp met diere is gelys. Voeg ’n weidingtoets uit die laboratoriumverslag by.', 'grazing'),
-      s('The suggestions come from the advice rules at the bottom; change them to what your vet or nutritionist advises.', 'Die voorstelle kom uit die advies-reëls onder; verander dit na wat jou veearts of voedingkundige aanbeveel.'),
+      s('The suggestions come from the advice rules at the bottom; change them to what your vet or nutritionist advises.', 'Die voorstelle kom uit die advies-reëls onder; verander dit na wat jou veearts of voedingkundige aanbeveel.', 'gz-rules'),
     ],
   },
 
@@ -307,8 +307,8 @@ export const GUIDES: Guide[] = [
     steps: [
       s('On Home tap the small 🧾 button on the farm photo.', 'Tik op Tuis die klein 🧾-knoppie op die plaasfoto.', 'rc-home'),
       s('Tap Take a photo and photograph the slip, or tap “or choose a photo or PDF” for one you already have.', 'Tik Neem ’n foto en fotografeer die strokie, of tik “of kies ’n foto of PDF” vir een wat jy reeds het.', 'rc-sheet'),
-      s('Check the lines. The supplier, date, VAT and every line are read; lines it is unsure of are orange. Fix them and Save.', 'Kontroleer die lyne. Die verskaffer, datum, BTW en elke lyn word gelees; lyne waaroor dit onseker is, is oranje. Maak reg en Stoor.'),
-      s('Correct a category once and the app remembers it for that supplier. Wool, animal or crop payouts become sales.', 'Korrigeer ’n kategorie een keer en die app onthou dit vir daardie verskaffer. Wol-, dier- of gewasuitbetalings word verkope.'),
+      s('Check the lines. The supplier, date, VAT and every line are read; lines it is unsure of are orange. Fix them and Save.', 'Kontroleer die lyne. Die verskaffer, datum, BTW en elke lyn word gelees; lyne waaroor dit onseker is, is oranje. Maak reg en Stoor.', 'rc-read'),
+      s('Correct a category once and the app remembers it for that supplier. Wool, animal or crop payouts become sales.', 'Korrigeer ’n kategorie een keer en die app onthou dit vir daardie verskaffer. Wol-, dier- of gewasuitbetalings word verkope.', 'rc-cat'),
     ],
   },
   {
@@ -328,7 +328,7 @@ export const GUIDES: Guide[] = [
     steps: [
       s('First set how each person is paid: per day, hour or month, the rate, UIF and their bank account.', 'Stel eers hoe elke persoon betaal word: per dag, uur of maand, die tarief, WVF en hul bankrekening.', 'pay-people'),
       s('Tap + New pay run. Days or hours come from the work diary; check them and add overtime, bonus or deductions.', 'Tik + Nuwe betaalronde. Dae of ure kom uit die werkdagboek; kontroleer dit en voeg oortyd, bonus of aftrekkings by.', 'pay-new'),
-      s('Finalise the run: wages and the farm’s UIF are booked as costs. Print payslips and make the payment file for the bank.', 'Handel die ronde af: lone en die plaas se WVF word as koste geboek. Druk betaalstrokies en maak die betalingslêer vir die bank.'),
+      s('Finalise the run: wages and the farm’s UIF are booked as costs. Print payslips and make the payment file for the bank.', 'Handel die ronde af: lone en die plaas se WVF word as koste geboek. Druk betaalstrokies en maak die betalingslêer vir die bank.', 'pay-final'),
     ],
   },
   {
@@ -336,7 +336,7 @@ export const GUIDES: Guide[] = [
     summary: w('Match the bank statement to receipts and wages; make payment files.', 'Pas die bankstaat by strokies en lone; maak betalingslêers.'),
     where: w('Menu → Money → 🏦 Bank', 'Kieslys → Geld → 🏦 Bank'), to: '/bank', ownerOnly: true, keywords: 'bank statement csv payment eft supplier',
     steps: [
-      s('Choose your bank.', 'Kies jou bank.'),
+      s('Choose your bank.', 'Kies jou bank.', 'bank-pick'),
       s('Download the statement as CSV from your banking app or website, then tap 📥 Import a statement and choose it. Lines already imported are skipped.', 'Laai die staat as CSV van jou bank-app of webwerf af, tik dan 📥 Voer ’n staat in en kies dit. Lyne wat reeds ingevoer is, word oorgeslaan.', 'bank-import'),
       s('Pay suppliers makes one payment file to upload in your business banking, where you approve it with your PIN.', 'Betaal verskaffers maak een betalingslêer om in jou besigheidsbankdienste op te laai, waar jy dit met jou PIN goedkeur.', 'bank-tabs'),
     ],
@@ -347,7 +347,7 @@ export const GUIDES: Guide[] = [
     where: w('Menu → Money → 📒 Budget & cash flow', 'Kieslys → Geld → 📒 Begroting & kontantvloei'), to: '/budget', ownerOnly: true, keywords: 'budget cash flow plan',
     steps: [
       s('Choose the year and start from last year, from your planning figures (fields planted and animals) or empty.', 'Kies die jaar en begin van verlede jaar, van jou beplanningsyfers (lande geplant en diere) of leeg.', 'bud-start'),
-      s('Change any line. The cash flow shows each month, and actual costs and sales are compared as you go.', 'Verander enige lyn. Die kontantvloei wys elke maand, en werklike koste en verkope word vergelyk soos jy gaan.'),
+      s('Change any line. The cash flow shows each month, and actual costs and sales are compared as you go.', 'Verander enige lyn. Die kontantvloei wys elke maand, en werklike koste en verkope word vergelyk soos jy gaan.', 'bud-edit'),
     ],
   },
   {
@@ -356,7 +356,7 @@ export const GUIDES: Guide[] = [
     where: w('Menu → Money → 📊 Reports & graphs', 'Kieslys → Geld → 📊 Verslae & grafieke'), to: '/reports', ownerOnly: true, keywords: 'report graph yield profit',
     steps: [
       s('Choose the year and the report. Tap 📊 Show graph to see it as a picture.', 'Kies die jaar en die verslag. Tik 📊 Wys grafiek om dit as ’n prent te sien.', 'rep'),
-      s('Tap a row to highlight it. The more you record (costs, harvests, sales), the more the reports show.', 'Tik ’n ry om dit uit te lig. Hoe meer jy aanteken (koste, oeste, verkope), hoe meer wys die verslae.'),
+      s('Tap a row to highlight it. The more you record (costs, harvests, sales), the more the reports show.', 'Tik ’n ry om dit uit te lig. Hoe meer jy aanteken (koste, oeste, verkope), hoe meer wys die verslae.', 'rep-row'),
     ],
   },
   {
@@ -389,7 +389,7 @@ export const GUIDES: Guide[] = [
       s('Open Team and tap Staff.', 'Maak Span oop en tik Werkers.', 'team-tabs'),
       s('Tap + Add someone and fill in their name and details. Add everyone, also people without a phone.', 'Tik + Voeg iemand by en vul hul naam en besonderhede in. Voeg almal by, ook mense sonder ’n foon.', 'team-add'),
       s('To give someone the app (owners): Settings → 👥 People, type their email and tap Invite, then 💬 to send the invite on WhatsApp. They log in with that email.', 'Om iemand die app te gee (eienaars): Instellings → 👥 Mense, tik hul e-pos en tik Nooi, dan 💬 om die uitnodiging op WhatsApp te stuur. Hulle teken in met daardie e-pos.', 'set-team'),
-      s('Workers see fields, animals and tasks, never money or bank details. Switch extra permissions on per worker.', 'Werkers sien lande, diere en take, nooit geld of bankbesonderhede nie. Skakel ekstra regte per werker aan.'),
+      s('Workers see fields, animals and tasks, never money or bank details. Switch extra permissions on per worker.', 'Werkers sien lande, diere en take, nooit geld of bankbesonderhede nie. Skakel ekstra regte per werker aan.', 'team-perm'),
     ],
   },
   {
@@ -407,7 +407,7 @@ export const GUIDES: Guide[] = [
     where: w('💬 at the top of the screen', '💬 bo-aan die skerm'), to: '/chat', area: 'chat', keywords: 'chat message whatsapp everyone',
     steps: [
       s('Tap 💬 at the top. 📢 Everyone is for messages from the owner to all; tap a person for a private chat.', 'Tik 💬 bo. 📢 Almal is vir boodskappe van die eienaar aan almal; tik ’n persoon vir ’n privaat gesprek.', 'chat'),
-      s('A red number shows unread messages. Switch on phone notifications in Settings to get them straight away.', '’n Rooi nommer wys ongeleesde boodskappe. Skakel foonkennisgewings in Instellings aan om dit dadelik te kry.'),
+      s('A red number shows unread messages. Switch on phone notifications in Settings to get them straight away.', '’n Rooi nommer wys ongeleesde boodskappe. Skakel foonkennisgewings in Instellings aan om dit dadelik te kry.', 'msg-unread'),
     ],
   },
 
@@ -427,7 +427,7 @@ export const GUIDES: Guide[] = [
     where: w('Menu → More → 🚜 Tractors & fuel (or ➕ → Fuel)', 'Kieslys → Meer → 🚜 Trekkers & brandstof (of ➕ → Brandstof)'), to: '/vehicles', area: 'vehicles', keywords: 'tractor fuel diesel service hours',
     steps: [
       s('Tap + Add vehicle: name, kind, registration and how often it needs a service.', 'Tik + Voeg voertuig by: naam, soort, registrasie en hoe gereeld dit ’n diens nodig het.', 'veh-add'),
-      s('Open a vehicle to log fuel, hours or km and services. A reminder comes up when a service is due.', 'Maak ’n voertuig oop om brandstof, ure of km en dienste aan te teken. ’n Herinnering verskyn wanneer ’n diens moet gebeur.'),
+      s('Open a vehicle to log fuel, hours or km and services. A reminder comes up when a service is due.', 'Maak ’n voertuig oop om brandstof, ure of km en dienste aan te teken. ’n Herinnering verskyn wanneer ’n diens moet gebeur.', 'veh-log'),
     ],
   },
   {
@@ -444,7 +444,7 @@ export const GUIDES: Guide[] = [
     where: w('Menu → ⚙️ Settings', 'Kieslys → ⚙️ Instellings'), to: '/settings', keywords: 'settings notifications vat photo logout',
     steps: [
       s('Settings is a list: tap a section to open it. 🔔 Phone notifications: switch them on to get chats, tasks and a short summary every morning at 07:30.', 'Instellings is ’n lys: tik ’n afdeling om dit oop te maak. 🔔 Foonkennisgewings: skakel dit aan om boodskappe, take en ’n kort opsomming elke oggend om 07:30 te kry.', 'set-notify'),
-      s('Owners also set the farm details used on invoices (VAT number, bank details), the Home photo and the team here.', 'Eienaars stel ook hier die plaasbesonderhede wat op fakture gebruik word (BTW-nommer, bankbesonderhede), die Tuisfoto en die span.'),
+      s('Owners also set the farm details used on invoices (VAT number, bank details), the Home photo and the team here.', 'Eienaars stel ook hier die plaasbesonderhede wat op fakture gebruik word (BTW-nommer, bankbesonderhede), die Tuisfoto en die span.', 'set-biz'),
       s('In the Menu, 👁 View as worker shows the app as a worker sees it, without money.', 'In die Kieslys wys 👁 Kyk as werker die app soos ’n werker dit sien, sonder geld.', 'menu-worker'),
     ],
   },

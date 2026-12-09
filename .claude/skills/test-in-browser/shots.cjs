@@ -121,6 +121,17 @@ function pgFilter(rows, url, table) {
       if (one) return rows.length ? json(rows[0]) : json({ code: 'PGRST116', message: 'none' }, 406);
       return json(rows, 200, { 'content-range': `0-${Math.max(rows.length-1,0)}/${rows.length}` });
     }
+    if (p.endsWith('/functions/v1/weather')) { // a made-up, steady forecast for 9 days (MET Norway shape)
+      const t0 = new Date(); t0.setUTCMinutes(0, 0, 0); const ts = [];
+      for (let h = 0; h < 216; h++) {
+        const d = new Date(t0.getTime() + h * 3600e3), lh = (d.getUTCHours() + 2) % 24, day = Math.floor(h / 24);
+        const temp = 14 + 9 * Math.sin((lh - 8) / 24 * 2 * Math.PI) + (day % 3), wind = 2 + 4 * Math.max(0, Math.sin((lh - 9) / 24 * 2 * Math.PI)) + (day === 2 ? 5 : 0);
+        const rain = day === 3 && lh > 12 ? 1.2 : 0, sym = rain ? 'rain' : lh > 6 && lh < 19 ? (day === 1 ? 'partlycloudy_day' : 'clearsky_day') : 'clearsky_night';
+        const det = { precipitation_amount: rain, probability_of_precipitation: rain ? 80 : 5 };
+        ts.push({ time: d.toISOString().replace('.000', ''), data: { instant: { details: { air_temperature: +temp.toFixed(1), wind_speed: +wind.toFixed(1), wind_speed_of_gust: +(wind * 1.6).toFixed(1), wind_from_direction: 140, relative_humidity: 60 } }, next_1_hours: { summary: { symbol_code: sym }, details: det }, next_6_hours: { summary: { symbol_code: sym }, details: { ...det, precipitation_amount: rain * 6 } }, next_12_hours: { summary: { symbol_code: sym } } } });
+      }
+      return json({ properties: { meta: { updated_at: t0.toISOString() }, timeseries: ts } });
+    }
     if (p.startsWith('/storage/') && req.method() === 'POST') return json({ Key: 'x', Id: 'x' });
     if (p.startsWith('/storage/')) return route.fulfill({ status: 404, body: '' });
     return json({});
@@ -161,13 +172,25 @@ function pgFilter(rows, url, table) {
       global.CUR = x.id;
       await page.goto('http://localhost:4192' + x.path); await page.waitForTimeout(+(process.env.WAIT || 2500));
       try {
-        for (const a of x.pre || []) { if (a.click.css === '.area-label') { const bb = await loc(a.click).boundingBox(); await page.mouse.click(bb.x + bb.width / 2, bb.y + bb.height + 14); } else await loc(a.click).click({ timeout: 8000 }); await page.waitForTimeout(800); }
+        for (const a of x.pre || []) {
+          if (a.offline) { await ctx.setOffline(true); continue; }
+          if (a.plant) { global.PLANT = true; continue; }
+          if (a.waitFor) { await loc(a.waitFor).waitFor({ timeout: a.timeout || 60000 }); await page.waitForTimeout(800); continue; }
+          if (a.wait) { await page.waitForTimeout(a.wait); continue; }
+          if (a.fill) { await loc(a.fill).fill(a.value); await page.waitForTimeout(300); continue; }
+          if (a.select) { await loc(a.select).selectOption(a.value); await page.waitForTimeout(300); continue; }
+          if (a.files) { await page.locator(a.files).first().setInputFiles(require('path').join(__dirname, a.file || 'sample-receipt.png')); await page.waitForTimeout(a.after || 1500); continue; }
+          if (a.mouse) { for (const [mx, my] of a.mouse) { await page.mouse.click(mx, my); await page.waitForTimeout(350); } continue; }
+          if (a.route) { await page.route('**/api/read-photo', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(a.route) })); continue; }
+          if (a.eval) { await page.evaluate(a.eval); await page.waitForTimeout(500); continue; }
+          if (a.click.css === '.area-label') { const bb = await loc(a.click).boundingBox(); await page.mouse.click(bb.x + bb.width / 2, bb.y + bb.height + 14); } else await loc(a.click).click({ timeout: 8000 }); await page.waitForTimeout(800); }
         const el = loc(x.t); await el.waitFor({ timeout: 10000 });
         await el.evaluate((e) => e.scrollIntoView({ block: 'center' })); await page.waitForTimeout(500);
         const b = await el.boundingBox();
         boxes[x.id] = { n: x.n, box: b };
       } catch (e) { console.log('NOT FOUND', x.id, String(e.message).split('\n')[0]); boxes[x.id] = { n: x.n, box: null }; }
       await page.screenshot({ path: x.id + '.png' });
+      await ctx.setOffline(false); global.PLANT = false; await page.unroute('**/api/read-photo').catch(() => {});
     }
     require('fs').writeFileSync('boxes.json', JSON.stringify(boxes, null, 1));
     await b.close(); return;
