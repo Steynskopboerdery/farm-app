@@ -19,6 +19,7 @@ import { updateRow } from '../../lib/outbox'
 import { WeatherCard, WeatherNow } from '../weather/WeatherCard'
 import { FarmAlerts } from './FarmAlerts'
 import { HeroPhoto } from './HeroPhoto'
+import { halfLabel } from '../tasks/TaskWhen'
 import { debtorsByCustomer } from '../../lib/calc/debtors'
 import { useInvoices } from '../../lib/sales'
 import { formatZar } from '../../lib/format'
@@ -314,7 +315,7 @@ function HomeTasks({ tasks, done, busy }: { tasks: Tables<'tasks'>[]; done: (id:
                 <span className="grow">
                   <span className="block">{task.title}</span>
                   <span className={`small ${task.due_date && task.due_date < today ? 'warn-text' : 'muted'}`}>
-                    {task.due_date && task.due_date < today ? `${t('overdue')} · ` : ''}{formatDateShort(task.due_date, lang)}
+                    {task.due_date && task.due_date < today ? `${t('overdue')} · ` : ''}{halfLabel(t, task.time_of_day)}{formatDateShort(task.due_date, lang)}
                   </span>
                 </span>
               </label>
@@ -327,6 +328,7 @@ function HomeTasks({ tasks, done, busy }: { tasks: Tables<'tasks'>[]; done: (id:
         </ul>
       )}
       <div className="row wrap job-actions">
+        <Link to="/tasks" className="btn small">📅 {t('tk_calendar')}</Link>
         {tasks.length > near.length && (
           <button type="button" className="btn small" onClick={() => setAll(!all)}>
             {all ? t('home_showSoon') : t('home_showAll', { n: tasks.length })}

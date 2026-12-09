@@ -1,3 +1,4 @@
+import { okToAsk } from '../lib/askPermission'
 import { useEffect, useRef, useState, type TextareaHTMLAttributes } from 'react'
 import { useI18n } from '../lib/i18n'
 
@@ -55,6 +56,7 @@ export function VoiceTextarea(props: TextareaHTMLAttributes<HTMLTextAreaElement>
     r.onend = () => setListening(false)
     rec.current = r
     setProblem(null)
+    if (!okToAsk('microphone', t('perm_mic'))) return
     try { r.start(); setListening(true) } catch { setProblem(t('voice_failed')) }
   }
 

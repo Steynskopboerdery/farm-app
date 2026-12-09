@@ -1,3 +1,4 @@
+import { okToAsk } from '../../lib/askPermission'
 import L from './leafletGlobal'
 import '@geoman-io/leaflet-geoman-free'
 import '@geoman-io/leaflet-geoman-free/dist/leaflet-geoman.css'
@@ -562,7 +563,7 @@ export function MapPage() {
 
   function locate() {
     const map = mapRef.current
-    if (!map) return
+    if (!map || !okToAsk('location', t('perm_location', { why: t('perm_why_map') }))) return
     map.locate({ setView: true, maxZoom: 16, enableHighAccuracy: true })
     map.once('locationfound', (e: L.LocationEvent) => {
       L.circleMarker(e.latlng, { radius: 8, color: '#fff', weight: 3, fillColor: '#1a73e8', fillOpacity: 1 }).addTo(map)
@@ -667,6 +668,7 @@ export function MapPage() {
           <div className="btn-row">
             <button className="btn" onClick={() => setMode('view')}>{t('cancel')}</button>
             <button className="btn" onClick={() => {
+              if (!okToAsk('location', t('perm_location', { why: t('perm_why_point') }))) return
               mapRef.current?.locate({ enableHighAccuracy: true })
               mapRef.current?.once('locationfound', (e: L.LocationEvent) => { mapRef.current?.setView(e.latlng, 17); setNewPin({ lat: e.latlng.lat, lng: e.latlng.lng }) })
             }}>◎ {t('pinHere')}</button>

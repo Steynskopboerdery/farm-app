@@ -964,3 +964,30 @@ fieldset.chips legend { width: 100%; margin-bottom: 4px; padding: 0; }
 .job-clear:hover, .job-clear:focus-visible { background: var(--soft); color: var(--danger, #b42318); }
 .job-actions { gap: 8px; margin-top: 6px; }
 .job-actions:empty { display: none; }
+
+/* Task date: time of day and the "day already has a task" warning */
+.small-seg button { min-height: 40px; font-size: .95rem; }
+.clash-box { display: grid; gap: 6px; font-weight: 500; }
+.clash-box p { margin: 0; }
+.clash-box .clash-head { font-weight: 750; }
+.clash-list { margin: 0; padding-left: 20px; }
+.clash-box.nudge { outline: 3px solid var(--warn); animation: clash-shake .35s; }
+@keyframes clash-shake { 25% { transform: translateX(-4px) } 75% { transform: translateX(4px) } }
+
+/* Tasks calendar */
+.cal-head { align-items: center; gap: 8px; }
+.cal-month { text-align: center; margin: 0; text-transform: capitalize; }
+.cal-today { align-self: center; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-wd { text-align: center; font-size: .8rem; font-weight: 700; color: var(--muted); padding: 2px 0; }
+.cal-cell { position: relative; aspect-ratio: 1; min-height: 42px; border: 0; border-radius: 10px; background: var(--soft); font: inherit; color: var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.cal-cell.empty { background: transparent; cursor: default; }
+.cal-cell.has { background: #dfeccf; font-weight: 750; }
+.cal-cell.late { background: var(--warn-bg); color: var(--warn); }
+.cal-cell.today { box-shadow: inset 0 0 0 2px var(--brand-2); }
+.cal-cell.sel { background: var(--brand); color: #fff; }
+.cal-count { position: absolute; top: 3px; right: 4px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--brand-2); color: #fff; font-size: .72rem; font-weight: 800; display: grid; place-items: center; }
+.cal-cell.sel .cal-count { background: #fff; color: var(--brand); }
+.cal-day h3 { margin: 4px 0 0; }
+@media (min-width: 1024px) { .tasks-page { max-width: 860px; } .cal-cell { aspect-ratio: auto; min-height: 64px; } }
+.page-head { align-items: center; gap: 10px; }

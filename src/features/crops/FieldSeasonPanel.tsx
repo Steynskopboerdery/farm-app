@@ -10,6 +10,7 @@ import { safeHarvestDate, withholdingConflicts } from '../../lib/calc/withholdin
 import { CropIcon } from '../../components/CropIcon'
 import { defaultSeasonId, useFieldRecords, useFieldTasks, type Operation } from '../../lib/fieldRecords'
 import { formatDateShort, formatHa, formatNumber, formatZar } from '../../lib/format'
+import { halfLabel, TaskWhen, useTaskWhen } from '../tasks/TaskWhen'
 import { useI18n, type DictKey } from '../../lib/i18n'
 import { useSeasons } from '../../lib/queries'
 import { supabase } from '../../lib/supabase'
@@ -19,7 +20,6 @@ import { compass } from '../../lib/weather'
 import { useRain } from '../../lib/farmRecords'
 import { growingSeasonRain } from '../../lib/calc/rain'
 import { FieldProfitCard } from './FieldProfitCard'
-import { DateInput } from '../../components/DateInput'
 
 /** Crop records for one field: season picker, records by kind, totals, warnings, reminders and history. */
 export function FieldSeasonPanel({ fieldId, fieldName, hectares }: { fieldId: string; fieldName: string; hectares: number | null }) {
@@ -240,16 +240,17 @@ function Reminders({ fieldId, fieldName }: { fieldId: string; fieldName: string 
   }, [hash, tasks.isFetched])
   const [type, setType] = useState<(typeof TASK_TYPES)[number]>('spray')
   const [title, setTitle] = useState('')
-  const [due, setDue] = useState(todayIso())
+  const when = useTaskWhen(todayIso())
 
   const add = useMutation({
     mutationFn: async () => {
       const label = title.trim() || `${t(`task_${type}` as DictKey)}: ${fieldName}`
-      const { error } = await supabase.from('tasks').insert({ farm_id: farmId, field_id: fieldId, type, title: label, due_date: due || null })
+      const { error } = await supabase.from('tasks').insert({ farm_id: farmId, field_id: fieldId, type, title: label, due_date: when.date || null, time_of_day: when.date ? when.half : null })
       if (error) throw error
     },
     onSuccess: () => {
       setTitle('')
+      when.reset(todayIso())
       qc.invalidateQueries({ queryKey: ['tasks'] })
     },
   })
@@ -262,6 +263,7 @@ function Reminders({ fieldId, fieldName }: { fieldId: string; fieldName: string 
 
   function submit(e: FormEvent) {
     e.preventDefault()
+    if (!when.ready()) return
     add.mutate()
   }
 
@@ -273,7 +275,7 @@ function Reminders({ fieldId, fieldName }: { fieldId: string; fieldName: string 
             <li key={task.id} className="row">
               <div className="grow">
                 <div>{task.title}</div>
-                <div className={`small ${task.due_date && task.due_date < todayIso() ? 'warn-text' : 'muted'}`}>{formatDateShort(task.due_date, lang)}</div>
+                <div className={`small ${task.due_date && task.due_date < todayIso() ? 'warn-text' : 'muted'}`}>{halfLabel(t, task.time_of_day)}{formatDateShort(task.due_date, lang)}</div>
               </div>
               <button className="btn small" disabled={done.isPending} onClick={() => done.mutate(task.id)}>✓ {t('markDone')}</button>
             </li>
@@ -288,8 +290,8 @@ function Reminders({ fieldId, fieldName }: { fieldId: string; fieldName: string 
                 {TASK_TYPES.map((k) => <option key={k} value={k}>{t(`task_${k}` as DictKey)}</option>)}
               </select>
             </label>
-            <label>{t('dueDate')}<DateInput value={due} onChange={(e) => setDue(e.target.value)} /></label>
           </div>
+          <TaskWhen when={when} />
           <label>{t('reminderWhat')}<input value={title} placeholder={`${t(`task_${type}` as DictKey)}: ${fieldName}`} onChange={(e) => setTitle(e.target.value)} /></label>
           <button className="btn">+ {t('addReminder')}</button>
           <ErrorText error={add.error ?? done.error} />

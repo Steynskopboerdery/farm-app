@@ -1,3 +1,4 @@
+import { okToAsk } from '../../lib/askPermission'
 import L from '../map/leafletGlobal'
 import '@geoman-io/leaflet-geoman-free'
 import '@geoman-io/leaflet-geoman-free/dist/leaflet-geoman.css'
@@ -116,6 +117,7 @@ export function WaterPage() {
   }
   function cancelMode() { mapRef.current?.pm.disableDraw(); setMode({ k: 'view' }) }
   function useMyLocation() {
+    if (!okToAsk('location', t('perm_location', { why: t('perm_why_point') }))) return
     navigator.geolocation?.getCurrentPosition((p) => { setMode({ k: 'view' }); setSheet({ k: 'pointForm', at: { lat: p.coords.latitude, lng: p.coords.longitude } }) }, () => undefined, { enableHighAccuracy: true, timeout: 20000 })
   }
 

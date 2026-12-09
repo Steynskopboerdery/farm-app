@@ -1,9 +1,11 @@
 import { createRoot } from 'react-dom/client'
 import { registerSW } from 'virtual:pwa-register'
+import { primePermissions } from './lib/askPermission'
 import { StartupError } from './components/ErrorBoundary'
 import './index.css'
 import { isStaleFileError, recoverOnce, startedOk } from './lib/freshStart'
 
+primePermissions()
 const root = createRoot(document.getElementById('root')!)
 
 import('./bootstrap')

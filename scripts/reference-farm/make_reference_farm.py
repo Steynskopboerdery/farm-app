@@ -242,12 +242,16 @@ ins('mineral_advice_rules', [F(id=U('mr1'), species='any', nutrient='phosphorus_
 TK = [('t1', 'Check river fence: two ewes short', '2026-12-10', 'general', None, 'c2', None, 'w3', 'open'),
       ('t2', 'Harvest Land 1 – Windmill', '2026-12-14', 'harvest', 'f1', None, None, 'w2', 'open'),
       ('t3', 'Pour-on for the cows', '2026-12-12', 'general', None, None, 'g-cows', 'w3', 'open'),
-      ('t4', 'Service the John tractor (500 h)', '2026-12-18', 'general', None, None, None, 'w2', 'open'),
+      ('t4', 'Service the green tractor (500 h)', '2026-12-18', 'general', None, None, None, 'w2', 'open'),
       ('t5', 'Clean the troughs in Camp A', '2026-12-08', 'general', None, 'c1', None, 'w1', 'open'),
       ('t6', 'Harvest Land 2 – Long land', '2026-11-16', 'harvest', 'f2', None, None, 'w2', 'done'),
-      ('t7', 'Weigh the lambs', '2026-11-28', 'general', None, None, 'g-lambs', 'w3', 'done')]
-ins('tasks', [F(id=U(k), title=ti, due_date=D(d), type=ty, field_id=U(fd) if fd else None, camp_id=U(c) if c else None, group_id=U(g) if g else None,
-                assigned_to=U(a), status=st, done_at=(d + 'T15:00:00Z') if st == 'done' else None, created_by=OWNER) for k, ti, d, ty, fd, c, g, a, st in TK])
+      ('t7', 'Weigh the lambs', '2026-11-28', 'general', None, None, 'g-lambs', 'w3', 'done'),
+      ('t8', 'Fix the gate at the shed', None, 'general', None, None, None, None, 'open'),
+      ('t9', 'Order new ear tags', None, 'general', None, None, None, None, 'open'),
+      ('t10', 'Move the Merino ewes to Camp B', '2026-12-12', 'general', None, 'c2', 'g-ewes', 'w1', 'open')]
+HALF = {'t10': 'afternoon'}
+ins('tasks', [F(id=U(k), title=ti, due_date=D(d) if d else None, time_of_day=HALF.get(k), type=ty, field_id=U(fd) if fd else None, camp_id=U(c) if c else None, group_id=U(g) if g else None,
+                assigned_to=U(a) if a else None, status=st, done_at=(d + 'T15:00:00Z') if st == 'done' else None, created_by=OWNER) for k, ti, d, ty, fd, c, g, a, st in TK])
 RAIN = {1: 12, 2: 8, 3: 22, 4: 38, 5: 61, 6: 74, 7: 69, 8: 58, 9: 41, 10: 27, 11: 16, 12: 6}
 rr = []
 for m, tot in RAIN.items():

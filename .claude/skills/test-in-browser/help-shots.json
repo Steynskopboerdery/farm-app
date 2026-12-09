@@ -641,5 +641,13 @@
    "text": "View as worker"
   },
   "n": 1
+ },
+ {
+  "id": "tk-cal",
+  "path": "/tasks",
+  "t": {
+   "text": "^\\+ Add task$"
+  },
+  "n": 1
  }
 ]

@@ -6,13 +6,13 @@ import { useFarm, useFarmId } from '../../farm/FarmProvider'
 import { addDays, todayIso } from '../../lib/calc/dates'
 import { PIN_EMOJI, PIN_KINDS, useSignedUrl, type MapPin } from '../../lib/farmRecords'
 import { formatDateShort } from '../../lib/format'
+import { TaskWhen, useTaskWhen } from '../tasks/TaskWhen'
 import { useI18n, type DictKey } from '../../lib/i18n'
 import { useMembers } from '../../lib/queries'
 import { supabase } from '../../lib/supabase'
 import { shrink } from '../dashboard/HeroPhoto'
 import { saveRow } from '../../lib/outbox'
 import { VoiceTextarea } from '../../components/VoiceTextarea'
-import { DateInput } from '../../components/DateInput'
 
 /** New pin: what it is, a note and a photo. */
 export function PinForm({ at, onDone, onCancel }: { at: { lat: number; lng: number }; onDone: (id: string) => void; onCancel: () => void }) {
@@ -77,7 +77,8 @@ export function PinDetails({ pin, onClose }: { pin: MapPin; onClose: () => void 
   const photo = useSignedUrl('pin-photos', pin.photo_path)
   const members = useMembers()
   const [tasking, setTasking] = useState(false)
-  const [task, setTask] = useState({ due: addDays(todayIso(), 2), assignee: '' })
+  const [task, setTask] = useState({ assignee: '' })
+  const when = useTaskWhen(addDays(todayIso(), 2))
   const mine = pin.created_by === session?.user.id
 
   const resolve = useMutation({
@@ -97,7 +98,7 @@ export function PinDetails({ pin, onClose }: { pin: MapPin; onClose: () => void 
   const makeTask = useMutation({
     mutationFn: async () => {
       const { error } = await supabase.from('tasks').insert({
-        farm_id: farmId, type: 'general', title: `${PIN_EMOJI[pin.kind]} ${pin.title}`, notes: pin.notes, due_date: task.due || null,
+        farm_id: farmId, type: 'general', title: `${PIN_EMOJI[pin.kind]} ${pin.title}`, notes: pin.notes, due_date: when.date || null, time_of_day: when.date ? when.half : null,
         assigned_to: task.assignee || null, pin_id: pin.id,
       })
       if (error) throw error
@@ -120,7 +121,6 @@ export function PinDetails({ pin, onClose }: { pin: MapPin; onClose: () => void 
       {tasking && (
         <div className="subcard stack">
           <div className="grid2">
-            <label>{t('dueDate')}<DateInput value={task.due} onChange={(e) => setTask({ ...task, due: e.target.value })} /></label>
             <label>{t('assignTo')}
               <select value={task.assignee} onChange={(e) => setTask({ ...task, assignee: e.target.value })}>
                 <option value="">{t('anyone')}</option>
@@ -128,7 +128,8 @@ export function PinDetails({ pin, onClose }: { pin: MapPin; onClose: () => void 
               </select>
             </label>
           </div>
-          <button className="btn primary" disabled={makeTask.isPending} onClick={() => makeTask.mutate()}>{t('save')}</button>
+          <TaskWhen when={when} allowNoDate />
+          <button className="btn primary" disabled={makeTask.isPending} onClick={() => when.ready() && makeTask.mutate()}>{t('save')}</button>
         </div>
       )}
       <div className="btn-row">

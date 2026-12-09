@@ -101,6 +101,18 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
+    id: 'tasks', group: 'farm', emoji: '📅', title: w('Tasks and calendar', 'Take en kalender'),
+    summary: w('See every task on a calendar, add a task, with or without a date.', 'Sien elke taak op ’n kalender, voeg ’n taak by, met of sonder ’n datum.'),
+    where: w('Home → Tasks → 📅 Calendar, or Menu → 📅 Tasks and calendar', 'Tuis → Take → 📅 Kalender, of Kieslys → 📅 Take en kalender'),
+    whereComputer: w('Green menu → Farm → Tasks and calendar', 'Groen kieslys → Plaas → Take en kalender'), to: '/tasks', keywords: 'tasks calendar day morning afternoon todo to do clash double',
+    steps: [
+      s('The calendar shows how many tasks each day has. Tap a day to see its tasks underneath; tick one when it is done or tap ✕ to clear it.', 'Die kalender wys hoeveel take elke dag het. Tik ’n dag om sy take onder te sien; merk een af as dit klaar is of tik ✕ om dit uit te vee.'),
+      s('Tap + Add task. Type what needs doing, then pick a date and Any time, Morning or Afternoon. Tick No date for something that just needs doing some time.', 'Tik + Voeg taak by. Tik wat gedoen moet word, kies dan ’n datum en Enige tyd, Oggend of Middag. Merk Geen datum vir iets wat net een of ander tyd gedoen moet word.', 'tk-cal'),
+      s('If that day already has a task, a yellow box lists it. Tap Move to the next free day, choose the free morning or afternoon, or Keep both on this day.', 'As daardie dag reeds ’n taak het, wys ’n geel blokkie dit. Tik Skuif na die volgende vry dag, kies die vry oggend of middag, of Hou albei op hierdie dag.'),
+      s('Tasks without a date are listed under To do at the bottom.', 'Take sonder ’n datum staan onder Om te doen heel onder.'),
+    ],
+  },
+  {
     id: 'map-draw', group: 'farm', emoji: '✏️', title: w('Draw a field or camp on the map', '’n Land of kamp op die kaart teken'),
     summary: w('Draw the outline so the app knows the size and can show it on the map.', 'Teken die grens sodat die app die grootte ken en dit op die kaart kan wys.'),
     where: w('Bottom bar → 🗺 Map → ✎ Draw outline', 'Onderste balk → 🗺 Kaart → ✎ Teken grens'), to: '/map', ownerOnly: true, area: 'map', keywords: 'outline boundary draw edit hectares',

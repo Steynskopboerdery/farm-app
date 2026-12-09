@@ -3352,6 +3352,7 @@ export type Database = {
           notes: string | null
           pin_id: string | null
           status: string
+          time_of_day: string | null
           title: string
           type: string
           updated_at: string
@@ -3372,6 +3373,7 @@ export type Database = {
           notes?: string | null
           pin_id?: string | null
           status?: string
+          time_of_day?: string | null
           title: string
           type?: string
           updated_at?: string
@@ -3392,6 +3394,7 @@ export type Database = {
           notes?: string | null
           pin_id?: string | null
           status?: string
+          time_of_day?: string | null
           title?: string
           type?: string
           updated_at?: string

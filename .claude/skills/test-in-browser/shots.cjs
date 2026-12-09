@@ -196,6 +196,22 @@ function pgFilter(rows, url, table) {
       await page.getByRole('link', { name: new RegExp(full.slice(5)) }).first().click(); await page.waitForTimeout(800);
       await page.screenshot({ path: name + '.png' }); continue;
     }
+    if (full === 'addtask') { // Tasks page: add a task on a busy day, see the warning, move it, save
+      const saves = []; page.on('request', (r) => { if (r.method() === 'POST' && r.url().includes('/rest/v1/tasks')) saves.push(r.postData()); });
+      await page.getByRole('button', { name: /^\+ Add task$/ }).click(); await page.waitForTimeout(300);
+      await page.getByLabel(/What needs doing/).fill('Check the dam wall');
+      await page.locator('.task-when input[type=date]').fill('2026-12-12'); await page.waitForTimeout(300);
+      await page.getByRole('button', { name: /^Save$/ }).click(); await page.waitForTimeout(300);
+      console.log('warning', await page.locator('.clash-box').innerText().catch(() => 'none'), '| saves after first tap', saves.length);
+      await page.screenshot({ path: name + '_warn.png', fullPage: true });
+      await page.getByRole('button', { name: /^Afternoon$/ }).first().click(); await page.waitForTimeout(200);
+      console.log('after afternoon', await page.locator('.clash-box').count());
+      await page.getByRole('button', { name: /Move to/ }).click(); await page.waitForTimeout(300);
+      console.log('after move', await page.locator('.clash-box').count());
+      await page.getByRole('button', { name: /^Save$/ }).click(); await page.waitForTimeout(800);
+      console.log('saved', saves.join(' | '));
+      await page.screenshot({ path: name + '.png', fullPage: true }); continue;
+    }
     if (full === 'cleartasks') { // Home: tap ✕ on one task, then Clear all missed; log the saves
       page.on('dialog', (d) => d.accept());
       const saves = []; page.on('request', (r) => { if (r.method() === 'PATCH' && r.url().includes('/rest/v1/tasks')) saves.push(r.postData()); });

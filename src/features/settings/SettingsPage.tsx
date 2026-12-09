@@ -1,3 +1,4 @@
+import { okToAsk } from '../../lib/askPermission'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { SignOutButton } from '../../components/SignOutButton'
 import { useEffect, useState, type FormEvent } from 'react'
@@ -514,6 +515,7 @@ function WeatherLocationSection() {
   }
 
   function useGps() {
+    if (!okToAsk('location', t('perm_location', { why: t('perm_why_weather') }))) return
     setBusy(true)
     setMessage(null)
     navigator.geolocation.getCurrentPosition(

@@ -1,3 +1,4 @@
+import { okToAsk } from '../../lib/askPermission'
 import { useQueryClient } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
@@ -58,6 +59,7 @@ export function PlantCheckPage() {
     for (const f of Array.from(files).slice(0, 3 - photos.length)) { const blob = await shrink(f); next.push({ blob, url: URL.createObjectURL(blob) }) }
     setPhotos(next); setReading(null)
     // Where am I? Picks the field the phone is standing in.
+    if (!okToAsk('location', t('perm_location', { why: t('perm_why_field') }))) return
     navigator.geolocation?.getCurrentPosition((p) => {
       const at = { lat: p.coords.latitude, lng: p.coords.longitude }
       setSpot(at)

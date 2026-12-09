@@ -1,3 +1,4 @@
+import { okToAsk } from '../lib/askPermission'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { useEffect, useRef, useState } from 'react'
@@ -71,6 +72,7 @@ export function LocationPicker({ value, onChange }: { value: [number, number] | 
   }
 
   function useGps() {
+    if (!okToAsk('location', t('perm_location', { why: t('perm_why_setup') }))) return
     setBusy(true)
     setMessage(null)
     navigator.geolocation.getCurrentPosition(

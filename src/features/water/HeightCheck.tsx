@@ -1,3 +1,4 @@
+import { okToAsk } from '../../lib/askPermission'
 import type { LineString } from 'geojson'
 import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../../lib/i18n'
@@ -86,6 +87,7 @@ function PhoneHeights({ profile }: { profile: Profile }) {
   const [msg, setMsg] = useState('')
   const mark = async (set: typeof setA) => {
     setMsg('')
+    if (!okToAsk('location', t('perm_location', { why: t('perm_why_height') }))) return
     try {
       const p = await phoneHeight()
       if (p.alt == null) { setMsg(t('w_phoneNoAlt')); return }
