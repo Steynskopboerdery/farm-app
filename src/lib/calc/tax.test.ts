@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dayBefore, emp201Due, emp201Months, livestockTotal, standardValue, taxYearStart, wearAndTear, withinTwentyPercent } from './tax'
+import { dayBefore, emp201Due, emp201Months, livestockLines, livestockTotal, standardValue, taxYearStart, wearAndTear, withinTwentyPercent } from './tax'
 
 describe('livestock standard values', () => {
   it('knows the SARS values and the 20% band', () => {
@@ -61,5 +61,20 @@ describe('EMP201 months', () => {
     expect(m[1].due).toBe('2027-01-07')
     expect(emp201Months(runs, lines, '2026-03-01', '2027-02-28', true)[0]).toMatchObject({ sdl: 180, total: 840 })
     expect(emp201Due('2026-12')).toBe('2027-01-07')
+  })
+})
+
+describe('livestock lines', () => {
+  const classes = { sheep: ['ewes', 'rams'], cattle: ['cows'] }
+  it('uses saved counts, or the groups for an unsaved current year', () => {
+    const groups = [{ species: 'sheep', class: 'ewes', quantity: 300 }, { species: 'sheep', class: 'ewes', quantity: 200 }]
+    const saved = [{ as_at: '2026-02-28', species: 'sheep', class: 'ewes', quantity: 450, value_each: 6 }]
+    const l = livestockLines(saved, groups, '2026-02-28', '2027-02-28', true, classes)
+    expect(l.map((x) => x.cls)).toEqual(['ewes', 'rams'])
+    expect(l[0]).toMatchObject({ open: 450, close: 500, value: 6, closeFromGroups: true })
+    expect(l[1]).toMatchObject({ open: null, close: null, value: 6 })
+    const saved2 = [...saved, { as_at: '2027-02-28', species: 'sheep', class: 'ewes', quantity: 480, value_each: 7 }]
+    expect(livestockLines(saved2, groups, '2026-02-28', '2027-02-28', true, classes)[0]).toMatchObject({ close: 480, value: 7, closeFromGroups: false })
+    expect(livestockLines(saved, groups, '2026-02-28', '2027-02-28', false, classes)[0].close).toBeNull()
   })
 })

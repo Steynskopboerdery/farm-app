@@ -53,7 +53,7 @@ const plantings = [{ ...base, id: 'pl1', field_id: F0, season_id: 's26', crop: '
 const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inventory_movements, field_operations, record_templates, water_points, water_checks, water_pipes, breeding_plans, shearing_plans, app_feedback: process.env.ADMIN === '1' ? FB : [], weather_log: [{ hour: new Date(Date.now() - 86400000).toISOString().slice(0, 10) + 'T06:00:00+00:00', wind_kmh: 11, gust_kmh: 19, wind_dir: 160, temp_c: 18.4, humidity: 71 }], fields: fx.fields, farms: [FARM], livestock_groups: groups, tasks, pay_runs: [{ id: 'pr1', farm_id: FARM.id, period_start: '2026-10-01', period_end: '2026-10-31', pay_date: '2026-10-31', status: 'final' }, { id: 'pr2', farm_id: FARM.id, period_start: '2026-11-01', period_end: '2026-11-30', pay_date: '2026-11-30', status: 'final' }], pay_lines: [{ pay_run_id: 'pr1', farm_id: FARM.id, gross: 7200, paye: 0, uif_employee: 72, uif_employer: 72, net: 7128 }, { pay_run_id: 'pr1', farm_id: FARM.id, gross: 18000, paye: 950, uif_employee: 177.12, uif_employer: 177.12, net: 16872 }, { pay_run_id: 'pr2', farm_id: FARM.id, gross: 7600, paye: 0, uif_employee: 76, uif_employer: 76, net: 7524 }], farm_assets: [{ id: 'as1', farm_id: FARM.id, name: 'John Deere 6930', kind: 'tractor', bought_on: '2025-08-15', cost: 1450000, method: '12b', years: null, sold_on: null, sold_for: null }, { id: 'as2', farm_id: FARM.id, name: 'Implement shed', kind: 'building', bought_on: '2026-05-01', cost: 240000, method: 'straight', years: 10, sold_on: null, sold_for: null }, { id: 'as3', farm_id: FARM.id, name: 'Old bakkie', kind: 'vehicle', bought_on: '2026-04-01', cost: 0, method: 'straight', years: 5, sold_on: null, sold_for: null }] };
 (async () => {
   const b = await chromium.launch();
-  const ctx = await b.newContext({ viewport: { width: +(process.env.VW||390), height: +(process.env.VH||844) }, deviceScaleFactor: +(process.env.DSF||2) });
+  const ctx = await b.newContext({ acceptDownloads: true, viewport: { width: +(process.env.VW||390), height: +(process.env.VH||844) }, deviceScaleFactor: +(process.env.DSF||2) });
   await ctx.addInitScript(([s, fid]) => {
     localStorage.setItem('sb-eozzivvksyhuhwidoobj-auth-token', JSON.stringify(s));
     localStorage.setItem('farm.selected', fid); localStorage.setItem('farm.opens.'+s.user.id, '0'); if (location.search.includes('af')) localStorage.setItem('farm.lang','af'); sessionStorage.setItem('farm.chosen', fid);
@@ -105,6 +105,17 @@ const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inve
     const [path, name, full] = s.split('|');
     global.CUR = path;
     await page.goto('http://localhost:4192' + path); await page.waitForTimeout(+(process.env.WAIT||3500));
+    if (full === 'taxdl') { // download the Tax year Excel and PDF, check they are real files
+      const fs = require('fs');
+      for (const label of [/Excel file/, /^📄 PDF$/]) {
+        const btn = page.getByRole('button', { name: label }); await btn.waitFor({ timeout: 20000 });
+        const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), btn.click()]);
+        const path = name + '_' + dl.suggestedFilename().replace(/\s+/g, '_'); await dl.saveAs(path);
+        console.log('downloaded', path, fs.statSync(path).size, 'bytes');
+      }
+      await page.locator('h2', { hasText: /Where to read more/ }).scrollIntoViewIfNeeded(); await page.waitForTimeout(400);
+      await page.screenshot({ path: name + '.png' }); continue;
+    }
     if (full === 'zoom') {
       await page.screenshot({ path: name + '_fit.png' });
       for (const [k, n] of [['out1', 1], ['out2', 1], ['in', 4]]) {

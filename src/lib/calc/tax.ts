@@ -135,3 +135,54 @@ export function emp201Months(runs: PayRunLite[], lines: PayLineLite[], from: str
     return { ...m, gross: r2(m.gross), paye: r2(m.paye), uif: r2(m.uif), sdl, total: r2(m.paye + m.uif + sdl) }
   })
 }
+
+// ---------- Livestock lines for the page and the files ----------
+
+export interface LsLine { species: string; cls: string; open: number | null; close: number | null; value: number; closeFromGroups: boolean }
+export interface SavedCount { as_at: string; species: string; class: string; quantity: number; value_each: number }
+export interface GroupCount { species: string; class: string; quantity: number }
+
+/**
+ * One line per species/class: start count (saved at the day before the tax year), end count (saved at the year
+ * end, or, when `prefill`, today's animal-group numbers), and the rand per animal used.
+ */
+export function livestockLines(saved: SavedCount[], groups: GroupCount[], openDate: string, closeDate: string, prefill: boolean, classes: Record<string, string[]>): LsLine[] {
+  const openSaved = saved.filter((r) => r.as_at === openDate)
+  const closeSaved = saved.filter((r) => r.as_at === closeDate)
+  const useGroups = prefill && closeSaved.length === 0
+  const species = new Set<string>([...groups.map((g) => g.species), ...openSaved.map((r) => r.species), ...closeSaved.map((r) => r.species)])
+  const order = ['sheep', 'cattle', ...[...species].filter((s) => s !== 'sheep' && s !== 'cattle').sort()]
+  const out: LsLine[] = []
+  for (const sp of order) {
+    if (!species.has(sp)) continue
+    const list = new Set([...(classes[sp] ?? []), ...saved.filter((r) => r.species === sp).map((r) => r.class), ...groups.filter((g) => g.species === sp).map((g) => g.class)])
+    for (const cls of list) {
+      const o = openSaved.find((r) => r.species === sp && r.class === cls)
+      const c = closeSaved.find((r) => r.species === sp && r.class === cls)
+      const now = groups.filter((g) => g.species === sp && g.class === cls).reduce((s, g) => s + Number(g.quantity), 0)
+      out.push({
+        species: sp, cls,
+        open: o ? Number(o.quantity) : null,
+        close: c ? Number(c.quantity) : useGroups && now ? now : null,
+        value: Number(c?.value_each ?? o?.value_each ?? standardValue(sp, cls)),
+        closeFromGroups: !c && useGroups && !!now,
+      })
+    }
+  }
+  return out
+}
+
+// ---------- Where to read more (SARS) ----------
+
+/** Official SARS pages for each part of the Tax year page. Labels are words keys `tax_link_<id>`. */
+export const TAX_LINKS = [
+  { id: 'farming', url: 'https://www.sars.gov.za/legal-pub-guide-it35-guide-on-the-taxation-of-farming-operations' },
+  { id: 'livestock', url: 'https://www.sars.gov.za/wp-content/uploads/Docs/LiveStockValues/Live-stock-values.pdf' },
+  { id: 'wear', url: 'https://www.sars.gov.za/lapd-intr-in-2012-47-wear-and-tear-depreciation-allowance' },
+  { id: 'emp201', url: 'https://www.sars.gov.za/types-of-tax/pay-as-you-earn/emp-201-completion/' },
+  { id: 'employer', url: 'https://www.sars.gov.za/guide-for-employers-in-respect-of-employees-tax-2027/' },
+  { id: 'uif', url: 'https://www.sars.gov.za/types-of-taxes/unemployment-insurance-fund/' },
+  { id: 'sdl', url: 'https://www.sars.gov.za/types-of-taxes/skills-development-levy/' },
+  { id: 'small', url: 'https://www.sars.gov.za/legal-pub-guide-gen09-tax-guide-for-small-businesses' },
+  { id: 'efiling', url: 'https://www.sarsefiling.co.za' },
+] as const

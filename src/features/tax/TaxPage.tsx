@@ -7,7 +7,8 @@ import { VoiceTextarea } from '../../components/VoiceTextarea'
 import { useFarm, useFarmId } from '../../farm/FarmProvider'
 import { todayIso } from '../../lib/calc/dates'
 import { taxYear } from '../../lib/calc/exportData'
-import { dayBefore, emp201Months, livestockTotal, SDL_THRESHOLD_YEAR, standardValue, wearAndTear, withinTwentyPercent, type WearMethod } from '../../lib/calc/tax'
+import { dayBefore, emp201Months, livestockLines, livestockTotal, SDL_THRESHOLD_YEAR, standardValue, TAX_LINKS, wearAndTear, withinTwentyPercent, type WearMethod } from '../../lib/calc/tax'
+import type { TaxFileData } from './taxFiles'
 import { useVehicles } from '../../lib/farmRecords'
 import { formatDate, formatDateShort, formatZar } from '../../lib/format'
 import { useI18n, type DictKey } from '../../lib/i18n'
@@ -42,7 +43,8 @@ function yearChoices(today: string) {
 
 export function TaxPage() {
   const { t, lang } = useI18n()
-  const { isOwner } = useFarm()
+  const { isOwner, farm } = useFarm()
+  const groups = useGroups()
   const today = todayIso()
   const years = yearChoices(today)
   const [yi, setYi] = useState(0)
@@ -55,7 +57,7 @@ export function TaxPage() {
   const settings = useFarmSettings()
 
   if (!isOwner) return <Navigate to="/" replace />
-  if (counts.isLoading || assets.isLoading || runs.isLoading || lines.isLoading || settings.isLoading) return <Loading />
+  if (counts.isLoading || assets.isLoading || runs.isLoading || lines.isLoading || settings.isLoading || groups.isLoading) return <Loading />
 
   const opening = (counts.data ?? []).filter((r) => r.as_at === dayBefore(year.from))
   const closing = (counts.data ?? []).filter((r) => r.as_at === year.to)
@@ -63,6 +65,12 @@ export function TaxPage() {
   const wear = (assets.data ?? []).reduce((s, a) => s + wearAndTear(a, start).allowance, 0)
   const emp = emp201Months(runs.data ?? [], lines.data ?? [], year.from, year.to, !!settings.data?.pays_sdl)
   const empTotal = emp.reduce((s, m) => s + m.total, 0)
+  const fileData: TaxFileData = {
+    farmName: farm?.name ?? '', year, openDate: dayBefore(year.from),
+    livestock: livestockLines(counts.data ?? [], groups.data ?? [], dayBefore(year.from), year.to, yi === 0, CLASSES),
+    assets: (assets.data ?? []).map((a) => ({ name: a.name, kind: a.kind, bought_on: a.bought_on, cost: Number(a.cost), method: a.method, years: a.years, r: wearAndTear(a, start) })),
+    emp, paysSdl: !!settings.data?.pays_sdl,
+  }
 
   return (
     <div className="page stack">
@@ -85,9 +93,11 @@ export function TaxPage() {
         <p className="small muted">{t('tax_sumHint')} <Link to="/export">{t('tax_toExport')} ›</Link></p>
       </Section>
 
+      <DownloadSection data={fileData} />
       <LivestockSection key={`ls-${year.label}`} year={year} isCurrent={yi === 0} saved={counts.data ?? []} />
       <EquipmentSection start={start} assets={assets.data ?? []} />
       <EmpSection year={year} months={emp} paysSdl={!!settings.data?.pays_sdl} />
+      <LinksSection />
     </div>
   )
 }
@@ -106,23 +116,10 @@ function LivestockSection({ year, isCurrent, saved }: { year: { from: string; to
   const closeSaved = saved.filter((r) => r.as_at === year.to)
   const fromGroups = !closeSaved.length && isCurrent
 
-  const initial = useMemo<LsRow[]>(() => {
-    const species = new Set<string>([...(groups.data ?? []).map((g) => g.species), ...openSaved.map((r) => r.species), ...closeSaved.map((r) => r.species)])
-    const out: LsRow[] = []
-    for (const sp of ['sheep', 'cattle', ...[...species].filter((s) => s !== 'sheep' && s !== 'cattle')]) {
-      if (!species.has(sp)) continue
-      const classes = new Set([...(CLASSES[sp as 'sheep' | 'cattle'] ?? []), ...saved.filter((r) => r.species === sp).map((r) => r.class), ...(groups.data ?? []).filter((g) => g.species === sp).map((g) => g.class)])
-      for (const cls of classes) {
-        const o = openSaved.find((r) => r.species === sp && r.class === cls)
-        const c = closeSaved.find((r) => r.species === sp && r.class === cls)
-        const now = (groups.data ?? []).filter((g) => g.species === sp && g.class === cls).reduce((s, g) => s + g.quantity, 0)
-        const value = c?.value_each ?? o?.value_each ?? standardValue(sp, cls)
-        out.push({ species: sp, cls, open: o ? String(o.quantity) : '', close: c ? String(c.quantity) : fromGroups && now ? String(now) : '', value: String(value) })
-      }
-    }
-    return out
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [groups.data, saved, year.to])
+  const initial = useMemo<LsRow[]>(() =>
+    livestockLines(saved, groups.data ?? [], openDate, year.to, isCurrent, CLASSES).map((l) => ({
+      species: l.species, cls: l.cls, open: l.open == null ? '' : String(l.open), close: l.close == null ? '' : String(l.close), value: String(l.value),
+    })), [groups.data, saved, openDate, year.to, isCurrent])
   const [rowsState, setRows] = useState<LsRow[]>(initial)
   useEffect(() => setRows(initial), [initial])
   const [done, setDone] = useState(false)
@@ -351,6 +348,63 @@ function EmpSection({ year, months, paysSdl }: { year: { from: string; to: strin
       {!paysSdl && yearly > SDL_THRESHOLD_YEAR && <p className="small warn-text">⚠ {t('tax_empSdlHint', { v: formatZar(yearly, lang) })}</p>}
       <ErrorText error={setSdl.error} />
       <p className="tiny muted">{t('tax_empPayeNote')} ({formatDate(year.from, lang)} – {formatDate(year.to, lang)})</p>
+    </Section>
+  )
+}
+
+// ---------- Download and links ----------
+
+async function share(blob: Blob, name: string) {
+  const file = new File([blob], name, { type: blob.type })
+  if (navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: name }); return } catch { /* cancelled: fall back to download */ }
+  }
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url; a.download = name; a.click()
+  setTimeout(() => URL.revokeObjectURL(url), 10_000)
+}
+
+function DownloadSection({ data }: { data: TaxFileData }) {
+  const { t, w, lang } = useI18n()
+  const [busy, setBusy] = useState<'xlsx' | 'pdf' | null>(null)
+  const [error, setError] = useState<unknown>(null)
+  async function run(kind: 'xlsx' | 'pdf') {
+    setBusy(kind); setError(null)
+    try {
+      const files = await import('./taxFiles')
+      const base = `${data.farmName || 'farm'} tax ${data.year.label.replace('/', '-')}`.replace(/[^\w\- ]+/g, '').trim()
+      if (kind === 'xlsx') await share(await files.taxExcelBlob(data, t, w), `${base}.xlsx`)
+      else await share(await files.taxPdfBlob(data, t, w, lang), `${base}.pdf`)
+    } catch (e) { setError(e) } finally { setBusy(null) }
+  }
+  return (
+    <Section title={`📤 ${t('tax_dlTitle')}`}>
+      <p className="small muted">{t('tax_dlHelp')}</p>
+      <div className="btn-row">
+        <button className="btn primary" disabled={!!busy} onClick={() => run('xlsx')}>{busy === 'xlsx' ? t('tax_dlMaking') : `📗 ${t('tax_dlExcel')}`}</button>
+        <button className="btn" disabled={!!busy} onClick={() => run('pdf')}>{busy === 'pdf' ? t('tax_dlMaking') : `📄 ${t('tax_dlPdf')}`}</button>
+      </div>
+      <ErrorText error={error} />
+    </Section>
+  )
+}
+
+function LinksSection() {
+  const { t } = useI18n()
+  return (
+    <Section title={`🔗 ${t('tax_linksTitle')}`}>
+      <p className="small muted">{t('tax_linksHelp')}</p>
+      <ul className="list">
+        {TAX_LINKS.map((l) => (
+          <li key={l.id}>
+            <a className="row link-row" href={l.url} target="_blank" rel="noopener noreferrer">
+              <span className="grow">{t(`tax_link_${l.id}` as DictKey)}<span className="block tiny muted">{l.url.replace(/^https:\/\/(www\.)?/, '').split('/')[0]}</span></span>
+              <span className="chev">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </Section>
   )
 }
