@@ -95,6 +95,7 @@ export default function App() {
           <Route path="land/:kind/:id" element={<LandDetailPage />} />
           <Route path="land/field/:id/record/:type/:recordId?" element={<RecordFormPage />} />
           <Route path="settings" element={<SettingsPage />} />
+          <Route path="settings/:section" element={<SettingsPage />} />
           <Route path="weather" element={<WeatherPage />} />
           <Route path="farms" element={<FarmChooser inApp />} />
           <Route path="menu" element={<MenuPage />} />

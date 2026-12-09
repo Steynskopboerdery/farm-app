@@ -27,14 +27,14 @@ export function GettingStarted() {
   const year = Number(todayIso().slice(0, 4))
   const pushOn = typeof Notification !== 'undefined' && Notification.permission === 'granted'
   const steps: { key: DictKey; to: string; done: boolean }[] = [
-    { key: 'gs_location', to: '/settings', done: farm.map_center_lat != null },
+    { key: 'gs_location', to: '/settings/farm', done: farm.map_center_lat != null },
     { key: 'gs_fields', to: '/map', done: (fields.data ?? []).length > 0 },
     { key: 'gs_animals', to: '/livestock/new', done: (groups.data ?? []).length > 0 },
     { key: 'gs_figures', to: '/reports', done: (estimates.data ?? []).some((e) => e.yield_t_per_ha != null || e.price_per_t != null || e.cost_per_head_per_year != null) },
     { key: 'gs_budget', to: `/budget?year=${year}`, done: (budgets.data?.lines ?? []).some((l) => l.year === year) },
     { key: 'gs_rain', to: '/rain', done: (rain.data ?? []).length > 0 },
-    { key: 'gs_push', to: '/settings', done: pushOn },
-    { key: 'gs_team', to: '/settings', done: (members.data ?? []).length > 1 || (invites.data ?? []).length > 0 },
+    { key: 'gs_push', to: '/settings/notifications', done: pushOn },
+    { key: 'gs_team', to: '/settings/team', done: (members.data ?? []).length > 1 || (invites.data ?? []).length > 0 },
   ]
   const done = steps.filter((s) => s.done).length
   if (done === steps.length) return null
@@ -55,7 +55,7 @@ export function GettingStarted() {
           </li>
         ))}
       </ul>
-      <p className="small muted">{t('gs_sample')} <Link to="/settings">{t('gs_sampleLink')}</Link></p>
+      <p className="small muted">{t('gs_sample')} <Link to="/settings/sample">{t('gs_sampleLink')}</Link></p>
       <button className="btn small ghost" onClick={hide}>{t('gs_hide')}</button>
     </section>
   )

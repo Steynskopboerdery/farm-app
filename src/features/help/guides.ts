@@ -375,7 +375,7 @@ export const GUIDES: Guide[] = [
     steps: [
       s('Open Team and tap Staff.', 'Maak Span oop en tik Werkers.', 'team-tabs'),
       s('Tap + Add someone and fill in their name and details. Add everyone, also people without a phone.', 'Tik + Voeg iemand by en vul hul naam en besonderhede in. Voeg almal by, ook mense sonder ’n foon.', 'team-add'),
-      s('To give someone the app (owners): Settings → Team, type their email and tap Invite, then 💬 to send the invite on WhatsApp. They log in with that email.', 'Om iemand die app te gee (eienaars): Instellings → Span, tik hul e-pos en tik Nooi, dan 💬 om die uitnodiging op WhatsApp te stuur. Hulle teken in met daardie e-pos.', 'set-team'),
+      s('To give someone the app (owners): Settings → 👥 People, type their email and tap Invite, then 💬 to send the invite on WhatsApp. They log in with that email.', 'Om iemand die app te gee (eienaars): Instellings → 👥 Mense, tik hul e-pos en tik Nooi, dan 💬 om die uitnodiging op WhatsApp te stuur. Hulle teken in met daardie e-pos.', 'set-team'),
       s('Workers see fields, animals and tasks, never money or bank details. Switch extra permissions on per worker.', 'Werkers sien lande, diere en take, nooit geld of bankbesonderhede nie. Skakel ekstra regte per werker aan.'),
     ],
   },
@@ -430,7 +430,7 @@ export const GUIDES: Guide[] = [
     summary: w('Notifications, home photo, farm details for invoices, VAT, team, and viewing as a worker.', 'Kennisgewings, tuisfoto, plaasbesonderhede vir fakture, BTW, span, en kyk soos ’n werker.'),
     where: w('Menu → ⚙️ Settings', 'Kieslys → ⚙️ Instellings'), to: '/settings', keywords: 'settings notifications vat photo logout',
     steps: [
-      s('🔔 Phone notifications: switch them on to get chats, tasks and a short summary every morning at 07:30.', '🔔 Foonkennisgewings: skakel dit aan om boodskappe, take en ’n kort opsomming elke oggend om 07:30 te kry.', 'set-notify'),
+      s('Settings is a list: tap a section to open it. 🔔 Phone notifications: switch them on to get chats, tasks and a short summary every morning at 07:30.', 'Instellings is ’n lys: tik ’n afdeling om dit oop te maak. 🔔 Foonkennisgewings: skakel dit aan om boodskappe, take en ’n kort opsomming elke oggend om 07:30 te kry.', 'set-notify'),
       s('Owners also set the farm details used on invoices (VAT number, bank details), the Home photo and the team here.', 'Eienaars stel ook hier die plaasbesonderhede wat op fakture gebruik word (BTW-nommer, bankbesonderhede), die Tuisfoto en die span.'),
       s('In the Menu, 👁 View as worker shows the app as a worker sees it, without money.', 'In die Kieslys wys 👁 Kyk as werker die app soos ’n werker dit sien, sonder geld.', 'menu-worker'),
     ],

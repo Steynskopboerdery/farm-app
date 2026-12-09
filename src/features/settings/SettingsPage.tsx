@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { SignOutButton } from '../../components/SignOutButton'
 import { useEffect, useState, type FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../../auth/AuthProvider'
 import { DateFormatSwitch, LanguageSwitch, VersionLabel } from '../../components/LanguageSwitch'
 import { ErrorText, numOrNull, Section, textOrNull } from '../../components/ui'
@@ -17,10 +17,40 @@ import { useCamps, useFarmSettings, useFields, useGroups, useInvites, useMembers
 import { supabase, type Tables } from '../../lib/supabase'
 import { HomePhotoSetting } from '../dashboard/HeroPhoto'
 
+type SectionKey = 'notifications' | 'worker' | 'farm' | 'business' | 'categories' | 'seasons' | 'gestation' | 'team' | 'sample' | 'password' | 'privacy'
+
+/** The Settings sections, in the order they are listed. Each opens on its own page at /settings/<key>. */
+const SECTIONS: { key: SectionKey; emoji: string; title: DictKey; about: DictKey; owner?: 'owner' | 'realOwner' }[] = [
+  { key: 'notifications', emoji: '🔔', title: 'pushTitle', about: 'set_aboutNotify' },
+  { key: 'team', emoji: '👥', title: 'team', about: 'set_aboutTeam', owner: 'owner' },
+  { key: 'worker', emoji: '👁', title: 'workerView', about: 'set_aboutWorker', owner: 'realOwner' },
+  { key: 'farm', emoji: '🏡', title: 'farmDetails', about: 'set_aboutFarm', owner: 'owner' },
+  { key: 'business', emoji: '🧾', title: 'business', about: 'set_aboutBusiness', owner: 'owner' },
+  { key: 'categories', emoji: '🏷️', title: 'rcOwnTitle', about: 'set_aboutCategories', owner: 'owner' },
+  { key: 'seasons', emoji: '📅', title: 'seasons', about: 'set_aboutSeasons', owner: 'owner' },
+  { key: 'gestation', emoji: '🐑', title: 'gestation', about: 'set_aboutGestation', owner: 'owner' },
+  { key: 'sample', emoji: '🧪', title: 'sampleData', about: 'set_aboutSample', owner: 'owner' },
+  { key: 'password', emoji: '🔑', title: 'password', about: 'set_aboutPassword' },
+  { key: 'privacy', emoji: '🔒', title: 'priv_title', about: 'set_aboutPrivacy' },
+]
+
 export function SettingsPage() {
   const { t } = useI18n()
-  const { isOwner, realRole, previewingWorker, setPreviewWorker } = useFarm()
+  const { section } = useParams()
+  const { isOwner, realRole, previewingWorker } = useFarm()
   const { session } = useAuth()
+  const allowed = SECTIONS.filter((s) => !s.owner || (s.owner === 'owner' ? isOwner : realRole === 'owner'))
+  const open = allowed.find((s) => s.key === section)
+
+  if (section && open) {
+    return (
+      <div className="page stack">
+        <Link to="/settings" className="back">‹ {t('settingsTitle')}</Link>
+        <h1>{open.emoji} {t(open.title)}</h1>
+        <div className={`stack settings-section${open.key === 'farm' ? '' : ' single'}`}><SectionBody section={open.key} /></div>
+      </div>
+    )
+  }
 
   return (
     <div className="page stack">
@@ -32,39 +62,49 @@ export function SettingsPage() {
       </section>
       <Section title={t('language')}><LanguageSwitch /></Section>
       <Section title={t('df_title')}><DateFormatSwitch /></Section>
-      <Section title={t('priv_title')}><p className="small muted">{t('priv_text')}</p></Section>
-      <NotificationsSection />
       {!isOwner && !previewingWorker && <p className="notice">{t('workerNote')}</p>}
-      {realRole === 'owner' && (
-        <section className="card stack" id="worker-view">
-          <h2>{t('workerView')}</h2>
-          <p className="small muted">{t('workerViewHelp')}</p>
-          {previewingWorker
-            ? <button className="btn lime" onClick={() => setPreviewWorker(false)}>{t('backToOwner')}</button>
-            : <WorkerPreviewPicker />}
-        </section>
-      )}
-      {isOwner && (
-        <>
-          <FarmSection />
-          <HomePhotoSetting />
-          <WeatherLocationSection />
-          <BusinessSection />
-          <OwnCategoriesSection />
-          <SeasonsSection />
-          <SpeciesSection />
-          <TeamSection />
-          <SampleSection />
-        </>
-      )}
-      <PasswordSection />
-      <section className="card stack">
-        <p className="muted">{session?.user.email}</p>
-        <SignOutButton />
+      <section className="card">
+        <ul className="list settings-list">
+          {allowed.map((s) => (
+            <li key={s.key}>
+              <Link className="row link-row help-row" to={`/settings/${s.key}`}>
+                <span className="help-emoji" aria-hidden>{s.emoji}</span>
+                <span className="grow"><strong>{t(s.title)}</strong><br /><span className="small muted">{t(s.about)}</span></span>
+                <span className="muted" aria-hidden>›</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
       <VersionLabel />
     </div>
   )
+}
+
+/** What one Settings section page shows. Titles come from the page heading, so the cards inside keep their own. */
+function SectionBody({ section }: { section: SectionKey }) {
+  const { t } = useI18n()
+  const { previewingWorker, setPreviewWorker } = useFarm()
+  switch (section) {
+    case 'notifications': return <NotificationsSection />
+    case 'worker': return (
+      <section className="card stack" id="worker-view">
+        <p className="small muted">{t('workerViewHelp')}</p>
+        {previewingWorker
+          ? <button className="btn lime" onClick={() => setPreviewWorker(false)}>{t('backToOwner')}</button>
+          : <WorkerPreviewPicker />}
+      </section>
+    )
+    case 'farm': return <><FarmSection /><WeatherLocationSection /><HomePhotoSetting /></>
+    case 'business': return <BusinessSection />
+    case 'categories': return <OwnCategoriesSection />
+    case 'seasons': return <SeasonsSection />
+    case 'gestation': return <SpeciesSection />
+    case 'team': return <TeamSection />
+    case 'sample': return <SampleSection />
+    case 'password': return <PasswordSection />
+    case 'privacy': return <section className="card"><p className="small muted">{t('priv_text')}</p></section>
+  }
 }
 
 /** Owners: pick whose screens to look at (a particular worker, or a worker with nothing extra switched on). */

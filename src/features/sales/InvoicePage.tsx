@@ -130,7 +130,7 @@ export function InvoicePage() {
         <span className={`status status-${inv.status}`}>{t(`status_${inv.status}` as DictKey)}</span>
       </div>
       {late > 0 && <p className="warning">{t('overdueDays', { n: late })} · {t('balanceDue')} {formatZar(inv.balance, lang)}</p>}
-      {missingDetails && <p className="notice">{t('needSettings')} <Link to="/settings">{t('navSettings')} ›</Link></p>}
+      {missingDetails && <p className="notice">{t('needSettings')} <Link to="/settings/business">{t('navSettings')} ›</Link></p>}
 
       <div className="btn-row">
         <button className="btn primary" disabled={pdfAction.isPending} onClick={() => pdfAction.mutate('share')}>{pdfAction.isPending ? t('makingPdf') : `↗ ${t('sharePdf')}`}</button>

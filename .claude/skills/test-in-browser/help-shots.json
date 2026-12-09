@@ -563,7 +563,7 @@
  },
  {
   "id": "set-team",
-  "path": "/settings",
+  "path": "/settings/team",
   "t": {
    "label": "Email of person to invite"
   },

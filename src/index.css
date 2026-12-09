@@ -952,3 +952,8 @@ fieldset.chips legend { width: 100%; margin-bottom: 4px; padding: 0; }
 .help-num { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #e22626; color: #fff; font-weight: 800; display: grid; place-items: center; }
 .help-shot { display: block; width: 100%; max-width: 420px; margin: 10px auto 0; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); background: #fff; }
 @media (min-width: 1024px) { .help-guide { max-width: 760px; } }
+
+/* Settings: one section per page; a lone card doesn't repeat the page heading */
+.settings-section.single > .card > h2:first-child, .settings-section.single > .card > .card-head:first-child > h2 { display: none; }
+.settings-section.single > .card > .card-head:first-child:not(:has(> :nth-child(2))) { display: none; }
+.settings-list li + li { border-top: 1px solid var(--line); }

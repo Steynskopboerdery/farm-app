@@ -36,6 +36,20 @@
 "permissions": {}
 }
 ],
+"species_reference": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "7b289b67-8619-5317-a45c-8d5e7233977e",
+"species": "sheep",
+"gestation_days": 147
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "b3cb0b0f-c6da-5518-b035-fdfaacc662d3",
+"species": "cattle",
+"gestation_days": 283
+}
+],
 "farm_settings": [
 {
 "farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
@@ -45,7 +59,7 @@
 "email": "accounts@reference.example",
 "vat_registered": true,
 "vat_number": "4000000000",
-"vat_rate": 0.15,
+"vat_rate": 15,
 "invoice_prefix": "REF",
 "next_invoice_number": 7,
 "payment_terms_days": 30,
@@ -90,11 +104,11 @@
 ],
 [
 19.928193,
--34.44
+-34.44036
 ],
 [
 19.928193,
--34.444955
+-34.445315
 ],
 [
 19.92,
@@ -127,11 +141,11 @@
 ],
 [
 19.935293,
--34.44018
+-34.44036
 ],
 [
 19.935293,
--34.446486
+-34.446667
 ],
 [
 19.928739,
@@ -164,11 +178,11 @@
 ],
 [
 19.941847,
--34.44036
+-34.44018
 ],
 [
 19.941847,
--34.445766
+-34.445586
 ],
 [
 19.935839,
@@ -201,11 +215,11 @@
 ],
 [
 19.95004,
--34.44
+-34.44018
 ],
 [
 19.95004,
--34.444505
+-34.444685
 ],
 [
 19.942394,
@@ -312,11 +326,11 @@
 ],
 [
 19.941301,
--34.445856
+-34.446036
 ],
 [
 19.941301,
--34.44991
+-34.45009
 ],
 [
 19.935839,
@@ -4758,7 +4772,7 @@
 "issue_date": "2025-12-10",
 "due_date": "2026-01-09",
 "status": "paid",
-"vat_rate": 0.15,
+"vat_rate": 15,
 "subtotal": 1176000,
 "vat_amount": 176400.0,
 "total": 1352400.0,
@@ -4775,7 +4789,7 @@
 "issue_date": "2025-12-18",
 "due_date": "2026-01-17",
 "status": "paid",
-"vat_rate": 0.15,
+"vat_rate": 15,
 "subtotal": 623000,
 "vat_amount": 93450.0,
 "total": 716450.0,
@@ -4792,7 +4806,7 @@
 "issue_date": "2026-09-30",
 "due_date": "2026-10-30",
 "status": "paid",
-"vat_rate": 0.15,
+"vat_rate": 15,
 "subtotal": 185220,
 "vat_amount": 27783.0,
 "total": 213003.0,
@@ -4809,7 +4823,7 @@
 "issue_date": "2026-10-15",
 "due_date": "2026-11-14",
 "status": "paid",
-"vat_rate": 0.15,
+"vat_rate": 15,
 "subtotal": 198000,
 "vat_amount": 29700.0,
 "total": 227700.0,
@@ -4826,7 +4840,7 @@
 "issue_date": "2026-11-25",
 "due_date": "2026-12-25",
 "status": "sent",
-"vat_rate": 0.15,
+"vat_rate": 15,
 "subtotal": 655200,
 "vat_amount": 98280.0,
 "total": 753480.0,
@@ -4842,7 +4856,7 @@
 "issue_date": "2026-12-04",
 "due_date": "2027-01-03",
 "status": "sent",
-"vat_rate": 0.15,
+"vat_rate": 15,
 "subtotal": 686000,
 "vat_amount": 102900.0,
 "total": 788900.0,

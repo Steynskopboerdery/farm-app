@@ -62,7 +62,7 @@ TABLES = ['messages', 'chat_reads', 'bank_lines', 'payees', 'pay_lines', 'pay_ru
           'water_checks', 'water_pipes', 'water_points', 'rain_readings', 'tasks', 'head_counts', 'shearing_plans',
           'breeding_plans', 'animal_events', 'pasture_tests', 'mineral_advice_rules', 'livestock_groups', 'crop_health',
           'plant_checks', 'soil_tests', 'record_templates', 'inventory_movements', 'inventory_items', 'harvests',
-          'field_operations', 'plantings', 'seasons', 'camps', 'fields', 'farm_settings', 'farm_members', 'farm_invites']
+          'field_operations', 'plantings', 'seasons', 'camps', 'fields', 'species_reference', 'farm_settings', 'farm_members', 'farm_invites']
 out.append("""create or replace function pg_temp.fx(j jsonb) returns jsonb language sql as $f$
   select jsonb_agg((select jsonb_object_agg(j->'c'->>(i - 1)::int, case when jsonb_typeof(v) = 'string' and left(v #>> '{}', 1) = '~'
     then to_jsonb(extensions.uuid_generate_v5('6f1c1e0a-5b8e-4c55-9d0e-0a7e5ef00000'::uuid, substr(v #>> '{}', 2))::text) else v end)
@@ -85,8 +85,9 @@ ins('farm_members', [F(user_id=OWNER, role='owner', email='owner@reference.examp
     [F(user_id=U(k), role='worker', email=email, display_name=name, created_by=OWNER,
        permissions={})
      for k, name, title, email in WORKERS])
+ins('species_reference', [F(id=R('sp-sheep'), species='sheep', gestation_days=147), F(id=R('sp-cattle'), species='cattle', gestation_days=283)])
 ins('farm_settings', [F(legal_name='Reference Farm (Pty) Ltd', address='Plot 1, Reference Road, Overberg, 7000', phone='000 000 0000',
-                        email='accounts@reference.example', vat_registered=True, vat_number='4000000000', vat_rate=0.15, invoice_prefix='REF',
+                        email='accounts@reference.example', vat_registered=True, vat_number='4000000000', vat_rate=15, invoice_prefix='REF',
                         next_invoice_number=7, payment_terms_days=30, bank_name='Example Bank', bank_account_name='Reference Farm (Pty) Ltd',
                         bank_account_number='0000000001', bank_branch_code='000000', bank_account_type='cheque',
                         invoice_footer='Made-up farm: for showing the app only.', grazing_ha=160, ha_per_lsu=6, pays_sdl=False)])
@@ -324,7 +325,7 @@ for n, (k, cu, d, desc, cat, its, st, paid) in enumerate(SALES, 1):
         sub += qy * pr
     vat = round(sub * 0.15, 2)
     invs.append(F(id=U(f'inv-{k}'), sale_id=U(k), customer_id=U(cu), invoice_number=f'REF-{n:04d}', issue_date=D(d), due_date=D(d) + timedelta(days=30),
-                  status=st, vat_rate=0.15, subtotal=sub, vat_amount=vat, total=round(sub + vat, 2), sent_at=d + 'T10:00:00Z',
+                  status=st, vat_rate=15, subtotal=sub, vat_amount=vat, total=round(sub + vat, 2), sent_at=d + 'T10:00:00Z',
                   paid_at=(str(D(d) + timedelta(days=21)) + 'T09:00:00Z') if paid else None, created_by=OWNER))
     if paid:
         pays.append(F(id=U(f'pay-{k}'), invoice_id=U(f'inv-{k}'), date=D(d) + timedelta(days=21), amount=round(sub + vat, 2), method='eft', reference=f'REF-{n:04d}', created_by=OWNER))

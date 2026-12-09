@@ -1,6 +1,17 @@
 // Words for the farm tools added 9 Dec 2026: templates, dose reminders, stock-take, spray totals,
 // soil tests, plant checks, field tracing, usage and water sensors.
 export const enTools = {
+  set_aboutNotify: 'Chats, tasks and the morning summary on this phone',
+  set_aboutTeam: 'Invite workers and choose what each one may do',
+  set_aboutWorker: 'See the app the way a worker sees it',
+  set_aboutFarm: 'Farm name, weather location and the Home photo',
+  set_aboutBusiness: 'VAT number, bank details and invoice details',
+  set_aboutCategories: 'Your own cost categories for receipts',
+  set_aboutSeasons: 'Add and name the farming years',
+  set_aboutGestation: 'Days used to work out lambing and calving',
+  set_aboutSample: 'Load or remove example fields and animals',
+  set_aboutPassword: 'Set or change your password',
+  set_aboutPrivacy: 'What the app keeps and who sees it',
   tpl_title: 'Templates',
   tpl_save: 'Save as template',
   tpl_namePrompt: 'Name for this template (e.g. "Canola pre-plant mix")',
@@ -173,6 +184,17 @@ export const enTools = {
 }
 
 export const afTools: Record<keyof typeof enTools, string> = {
+  set_aboutNotify: 'Boodskappe, take en die oggendopsomming op hierdie foon',
+  set_aboutTeam: 'Nooi werkers en kies wat elkeen mag doen',
+  set_aboutWorker: 'Sien die app soos ’n werker dit sien',
+  set_aboutFarm: 'Plaasnaam, weerligging en die Tuisfoto',
+  set_aboutBusiness: 'BTW-nommer, bankbesonderhede en faktuurbesonderhede',
+  set_aboutCategories: 'Jou eie kostekategorieë vir strokies',
+  set_aboutSeasons: 'Voeg die boerderyjare by en gee hulle name',
+  set_aboutGestation: 'Dae om lam- en kalftyd uit te werk',
+  set_aboutSample: 'Laai of verwyder voorbeeldlande en -diere',
+  set_aboutPassword: 'Stel of verander jou wagwoord',
+  set_aboutPrivacy: 'Wat die app hou en wie dit sien',
   tpl_title: 'Sjablone',
   tpl_save: "Stoor as sjabloon",
   tpl_namePrompt: 'Naam vir hierdie sjabloon (bv. "Canola voor-plant mengsel")',
