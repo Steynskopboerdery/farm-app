@@ -18,6 +18,11 @@ export function MenuPage() {
   return (
     <div className="page stack">
       <h1>{t('menu')}</h1>
+      <Link to="/help" className="card row link-row help-banner">
+        <span className="help-emoji" aria-hidden="true">📖</span>
+        <span className="grow"><strong>{t('help_menu')}</strong><span className="block small muted">{t('help_menuText')}</span></span>
+        <span className="chev">›</span>
+      </Link>
       {visibleGroups({ isOwner, isAdmin: admin.data === true, sees, skip: ['/', '/map', '/land', '/livestock'] }).map((g) => (
         <section key={g.title} className="stack-sm">
           <h2 className="menu-group">{t(g.title)}</h2>

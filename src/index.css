@@ -936,3 +936,19 @@ fieldset.chips legend { width: 100%; margin-bottom: 4px; padding: 0; }
 .warn-input { border-color: var(--warn) !important; }
 .ok-text { color: var(--brand); font-weight: 700; }
 .num-col { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* How to use */
+.help-search { width: 100%; font-size: 1rem; }
+.help-jump { display: flex; flex-wrap: wrap; gap: 8px; }
+.help-jump .chip { text-decoration: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; }
+.help-group { scroll-margin-top: 70px; }
+.help-row { align-items: center; gap: 12px; padding: 10px 0; }
+.help-emoji { font-size: 1.6rem; width: 36px; text-align: center; flex: none; }
+.help-banner { text-decoration: none; color: var(--ink); gap: 12px; align-items: center; }
+.help-where { background: var(--soft); border-radius: var(--radius-sm); padding: 10px 14px; display: grid; gap: 4px; font-size: .95rem; }
+.help-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.help-step { display: flex; gap: 12px; align-items: flex-start; }
+.help-step p { margin: 3px 0 0; line-height: 1.45; }
+.help-num { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #e22626; color: #fff; font-weight: 800; display: grid; place-items: center; }
+.help-shot { display: block; width: 100%; max-width: 420px; margin: 10px auto 0; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); background: #fff; }
+@media (min-width: 1024px) { .help-guide { max-width: 760px; } }

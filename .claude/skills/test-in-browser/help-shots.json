@@ -1,0 +1,645 @@
+[
+ {
+  "id": "nav-bottom",
+  "path": "/",
+  "t": {
+   "css": "nav.tabbar"
+  },
+  "n": 1
+ },
+ {
+  "id": "nav-menu",
+  "path": "/menu",
+  "t": {
+   "css": "a.gear[href='/menu'], .hero-top a[href='/menu']"
+  },
+  "n": 2,
+  "from": "/land"
+ },
+ {
+  "id": "nav-menupage",
+  "path": "/menu",
+  "t": {
+   "css": "h2.menu-group",
+   "hasText": "Money"
+  },
+  "n": 3
+ },
+ {
+  "id": "nav-farm",
+  "path": "/land",
+  "t": {
+   "css": ".farm-switch"
+  },
+  "n": 4
+ },
+ {
+  "id": "add-fab",
+  "path": "/",
+  "t": {
+   "css": ".fab"
+  },
+  "n": 1
+ },
+ {
+  "id": "add-sheet",
+  "path": "/",
+  "pre": [
+   {
+    "click": {
+     "css": ".fab"
+    }
+   }
+  ],
+  "t": {
+   "css": ".sheet button:first-of-type, .sheet .quick-grid > *:first-child"
+  },
+  "n": 2
+ },
+ {
+  "id": "set-lang",
+  "path": "/settings",
+  "t": {
+   "text": "^Afrikaans$"
+  },
+  "n": 1
+ },
+ {
+  "id": "set-date",
+  "path": "/settings",
+  "t": {
+   "text": "^31 Mar 2027$"
+  },
+  "n": 2
+ },
+ {
+  "id": "home-jobs",
+  "path": "/",
+  "t": {
+   "text": "^Tasks$"
+  },
+  "n": 1
+ },
+ {
+  "id": "home-banner",
+  "path": "/",
+  "t": {
+   "css": ".hero-top"
+  },
+  "n": 2
+ },
+ {
+  "id": "map-draw",
+  "path": "/map",
+  "t": {
+   "role": "button",
+   "name": "Draw outline"
+  },
+  "n": 1
+ },
+ {
+  "id": "map-layers",
+  "path": "/map",
+  "t": {
+   "role": "button",
+   "name": "Layers"
+  },
+  "n": 1
+ },
+ {
+  "id": "map-layersheet",
+  "path": "/map",
+  "pre": [
+   {
+    "click": {
+     "role": "button",
+     "name": "Layers"
+    }
+   }
+  ],
+  "t": {
+   "css": ".layer-sheet"
+  },
+  "n": 2
+ },
+ {
+  "id": "map-pin",
+  "path": "/map",
+  "t": {
+   "role": "button",
+   "name": "Add a pin"
+  },
+  "n": 1
+ },
+ {
+  "id": "map-field",
+  "path": "/map",
+  "pre": [
+   {
+    "click": {
+     "css": ".area-label",
+     "hasText": "^3$"
+    }
+   }
+  ],
+  "t": {
+   "css": ".map-sheet"
+  },
+  "n": 2
+ },
+ {
+  "id": "land-list",
+  "path": "/land",
+  "t": {
+   "text": "Land 1 – Windmill"
+  },
+  "n": 1
+ },
+ {
+  "id": "field-spray",
+  "path": "/land/field/95693dc2-d672-5b18-982c-748eb0e070b5",
+  "t": {
+   "section": "^Sprays$",
+   "css": "button, a",
+   "hasText": "Add"
+  },
+  "n": 2
+ },
+ {
+  "id": "field-crop",
+  "path": "/land/field/95693dc2-d672-5b18-982c-748eb0e070b5",
+  "t": {
+   "text": "^Crop planted$"
+  },
+  "n": 2
+ },
+ {
+  "id": "field-fert",
+  "path": "/land/field/95693dc2-d672-5b18-982c-748eb0e070b5",
+  "t": {
+   "section": "^Fertiliser$",
+   "css": "button, a",
+   "hasText": "Add"
+  },
+  "n": 2
+ },
+ {
+  "id": "spray-form",
+  "path": "/land/field/95693dc2-d672-5b18-982c-748eb0e070b5/record/spray",
+  "t": {
+   "text": "Templates"
+  },
+  "n": 3
+ },
+ {
+  "id": "spray-rate",
+  "path": "/land/field/95693dc2-d672-5b18-982c-748eb0e070b5/record/spray",
+  "t": {
+   "label": "^Rate"
+  },
+  "n": 4
+ },
+ {
+  "id": "spray-wind",
+  "path": "/land/field/95693dc2-d672-5b18-982c-748eb0e070b5/record/spray",
+  "t": {
+   "text": "Conditions when spraying"
+  },
+  "n": 5
+ },
+ {
+  "id": "field-health",
+  "path": "/land/field/95693dc2-d672-5b18-982c-748eb0e070b5",
+  "t": {
+   "text": "Crop health \\(satellite\\)"
+  },
+  "n": 2
+ },
+ {
+  "id": "field-soil",
+  "path": "/land/field/95693dc2-d672-5b18-982c-748eb0e070b5",
+  "t": {
+   "text": "Soil tests and fertiliser"
+  },
+  "n": 2
+ },
+ {
+  "id": "field-remind",
+  "path": "/land/field/95693dc2-d672-5b18-982c-748eb0e070b5",
+  "t": {
+   "role": "button",
+   "name": "Add reminder"
+  },
+  "n": 2
+ },
+ {
+  "id": "land-trace",
+  "path": "/land",
+  "t": {
+   "text": "Trace fields from the satellite"
+  },
+  "n": 1
+ },
+ {
+  "id": "pc-start",
+  "path": "/plant-check/history",
+  "t": {
+   "text": "Check a sick plant"
+  },
+  "n": 1
+ },
+ {
+  "id": "water-add",
+  "path": "/water",
+  "t": {
+   "role": "button",
+   "name": "Water point"
+  },
+  "n": 1
+ },
+ {
+  "id": "water-pipe",
+  "path": "/water",
+  "t": {
+   "role": "button",
+   "name": "Pipe"
+  },
+  "n": 2
+ },
+ {
+  "id": "water-flow",
+  "path": "/water",
+  "t": {
+   "role": "button",
+   "name": "Will water flow"
+  },
+  "n": 3
+ },
+ {
+  "id": "water-tank",
+  "path": "/water",
+  "t": {
+   "text": "^Hill tank$"
+  },
+  "n": 4
+ },
+ {
+  "id": "rain-form",
+  "path": "/rain",
+  "t": {
+   "label": "Rain \\(mm\\)"
+  },
+  "n": 1
+ },
+ {
+  "id": "rain-save",
+  "path": "/rain",
+  "t": {
+   "role": "button",
+   "name": "^Save$"
+  },
+  "n": 2
+ },
+ {
+  "id": "outlook",
+  "path": "/outlook",
+  "t": {
+   "text": "in short$"
+  },
+  "n": 1
+ },
+ {
+  "id": "ls-add",
+  "path": "/livestock",
+  "t": {
+   "text": "Add group"
+  },
+  "n": 1
+ },
+ {
+  "id": "ls-form",
+  "path": "/livestock/new",
+  "t": {
+   "text": "^Number of animals"
+  },
+  "n": 2
+ },
+ {
+  "id": "ls-doses",
+  "path": "/livestock",
+  "t": {
+   "text": "Doses due"
+  },
+  "n": 1
+ },
+ {
+  "id": "ls-group",
+  "path": "/livestock",
+  "t": {
+   "css": "a.row, a",
+   "hasText": "^Merino ewes"
+  },
+  "n": 1
+ },
+ {
+  "id": "grp-event",
+  "path": "/livestock/group/0c9843ba-b3a0-5914-9d02-09933dffbcb9",
+  "t": {
+   "text": "Record event"
+  },
+  "n": 2
+ },
+ {
+  "id": "grp-breed",
+  "path": "/livestock/group/0c9843ba-b3a0-5914-9d02-09933dffbcb9",
+  "t": {
+   "section": "^Breeding$",
+   "css": "button, a",
+   "hasText": "Add"
+  },
+  "n": 2
+ },
+ {
+  "id": "grp-shear",
+  "path": "/livestock/group/0c9843ba-b3a0-5914-9d02-09933dffbcb9",
+  "t": {
+   "section": "^Shearing$",
+   "css": "button, a",
+   "hasText": "Add"
+  },
+  "n": 3
+ },
+ {
+  "id": "grp-count",
+  "path": "/livestock/group/0c9843ba-b3a0-5914-9d02-09933dffbcb9",
+  "t": {
+   "text": "Count$"
+  },
+  "n": 2
+ },
+ {
+  "id": "grazing",
+  "path": "/grazing",
+  "t": {
+   "text": "No pasture test yet"
+  },
+  "n": 1
+ },
+ {
+  "id": "rc-home",
+  "path": "/",
+  "t": {
+   "css": ".photo-btn"
+  },
+  "n": 1
+ },
+ {
+  "id": "rc-sheet",
+  "path": "/",
+  "pre": [
+   {
+    "click": {
+     "css": ".photo-btn"
+    }
+   }
+  ],
+  "t": {
+   "css": ".sheet"
+  },
+  "n": 2
+ },
+ {
+  "id": "inv-new",
+  "path": "/sales",
+  "t": {
+   "text": "New invoice"
+  },
+  "n": 1
+ },
+ {
+  "id": "inv-form",
+  "path": "/sales/new",
+  "t": {
+   "text": "^What you sold$"
+  },
+  "n": 2
+ },
+ {
+  "id": "inv-tabs",
+  "path": "/sales",
+  "t": {
+   "text": "^Money received$"
+  },
+  "n": 3
+ },
+ {
+  "id": "pay-new",
+  "path": "/payroll",
+  "t": {
+   "role": "button",
+   "name": "New pay run"
+  },
+  "n": 2
+ },
+ {
+  "id": "pay-people",
+  "path": "/payroll",
+  "t": {
+   "text": "^How each person is paid$"
+  },
+  "n": 1
+ },
+ {
+  "id": "bank-import",
+  "path": "/bank",
+  "t": {
+   "text": "Import a statement"
+  },
+  "n": 2
+ },
+ {
+  "id": "bank-tabs",
+  "path": "/bank",
+  "t": {
+   "text": "^Pay suppliers$"
+  },
+  "n": 3
+ },
+ {
+  "id": "bud-start",
+  "path": "/budget",
+  "t": {
+   "role": "button",
+   "name": "Start from planning figures"
+  },
+  "n": 1,
+  "pre": [
+   {
+    "click": {
+     "text": "^2027"
+    }
+   }
+  ]
+ },
+ {
+  "id": "rep",
+  "path": "/reports",
+  "t": {
+   "text": "Show graph"
+  },
+  "n": 1
+ },
+ {
+  "id": "tax-years",
+  "path": "/tax",
+  "t": {
+   "css": ".chips"
+  },
+  "n": 1
+ },
+ {
+  "id": "tax-ls",
+  "path": "/tax",
+  "t": {
+   "text": "Save counts"
+  },
+  "n": 2
+ },
+ {
+  "id": "tax-eq",
+  "path": "/tax",
+  "t": {
+   "text": "Add equipment"
+  },
+  "n": 3
+ },
+ {
+  "id": "tax-dl",
+  "path": "/tax",
+  "t": {
+   "text": "Excel file"
+  },
+  "n": 4
+ },
+ {
+  "id": "exp",
+  "path": "/export",
+  "t": {
+   "text": "Excel file \\(all records\\)"
+  },
+  "n": 2
+ },
+ {
+  "id": "exp-period",
+  "path": "/export",
+  "t": {
+   "text": "^Period$"
+  },
+  "n": 1
+ },
+ {
+  "id": "team-tabs",
+  "path": "/team",
+  "t": {
+   "text": "^Staff$"
+  },
+  "n": 1
+ },
+ {
+  "id": "team-add",
+  "path": "/team",
+  "pre": [
+   {
+    "click": {
+     "text": "^Staff$"
+    }
+   }
+  ],
+  "t": {
+   "role": "button",
+   "name": "Add a person"
+  },
+  "n": 2
+ },
+ {
+  "id": "set-team",
+  "path": "/settings",
+  "t": {
+   "label": "Email of person to invite"
+  },
+  "n": 3
+ },
+ {
+  "id": "team-sched",
+  "path": "/team",
+  "t": {
+   "role": "button",
+   "name": "^\\+ Add$"
+  },
+  "n": 2
+ },
+ {
+  "id": "team-leave",
+  "path": "/team",
+  "t": {
+   "text": "^Leave"
+  },
+  "n": 1
+ },
+ {
+  "id": "chat",
+  "path": "/chat",
+  "t": {
+   "text": "^📢 Everyone$"
+  },
+  "n": 1
+ },
+ {
+  "id": "inv-item",
+  "path": "/inventory",
+  "t": {
+   "text": "Add store item"
+  },
+  "n": 1
+ },
+ {
+  "id": "inv-tabs2",
+  "path": "/inventory",
+  "t": {
+   "text": "Stock-take"
+  },
+  "n": 2
+ },
+ {
+  "id": "veh-add",
+  "path": "/vehicles",
+  "t": {
+   "text": "Add vehicle"
+  },
+  "n": 1
+ },
+ {
+  "id": "pins",
+  "path": "/pins",
+  "t": {
+   "text": "Add a pin"
+  },
+  "n": 1
+ },
+ {
+  "id": "set-notify",
+  "path": "/settings",
+  "t": {
+   "text": "Phone notifications"
+  },
+  "n": 1
+ },
+ {
+  "id": "menu-worker",
+  "path": "/menu",
+  "t": {
+   "text": "View as worker"
+  },
+  "n": 1
+ }
+]

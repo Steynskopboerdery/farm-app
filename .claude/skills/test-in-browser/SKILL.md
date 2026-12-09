@@ -1,6 +1,6 @@
 ---
 name: test-in-browser
-description: Use to check a FarmPlans screen in a real phone-sized (or computer-sized) browser with Playwright before publishing, taking screenshots. The build machine cannot reach supabase.co, so Supabase calls are mocked with Spitskop test data by shots.cjs in this folder.
+description: Use to check a FarmPlans screen in a real phone-sized (or computer-sized) browser with Playwright before publishing, taking screenshots. The build machine cannot reach supabase.co, so Supabase calls are mocked by shots.cjs in this folder with the made-up Reference farm (reference-farm.json; REF=0 for the old Spitskop fixtures).
 ---
 
 # Browser test

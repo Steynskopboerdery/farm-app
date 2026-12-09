@@ -42,6 +42,7 @@ export const NAV_GROUPS: NavGroup[] = [
     { to: '/pins', label: 'pinsTitle', emoji: '📍', area: 'pins' },
     { to: '/feedback', label: 'fb_menu', emoji: '💡', adminOnly: true },
     { to: '/settings', label: 'navSettings', emoji: '⚙️' },
+    { to: '/help', label: 'help_title', emoji: '📖' },
   ] },
 ]
 

@@ -1,0 +1,43 @@
+// Words for the How to use page (the guides themselves are in features/help/guides.ts, in both languages).
+
+export const enHelp = {
+  help_title: 'How to use',
+  help_menu: 'How to use (step by step)',
+  help_menuText: 'Guides with pictures for every part of the app',
+  help_intro: 'Step-by-step guides with pictures for every part of the app. Search, or scroll down and tap what you want explained.',
+  help_search: 'Search, e.g. spray, payslip, rain…',
+  help_found: '{n} found',
+  help_none: 'Nothing found. Try another word, or clear the search and scroll through the list.',
+  help_wayTitle: 'Find your way',
+  help_wayPhone: 'Phone: the bar at the bottom (Home, Map, ➕, Fields, Animals), and ☰ Menu at the top right for everything else.',
+  help_wayComputer: 'Computer: the green menu on the left shows every group.',
+  help_groups: 'Groups',
+  help_owners: 'owners only',
+  help_where: 'Where',
+  help_computer: 'Computer',
+  help_open: 'Open {what}',
+  help_next: 'Next',
+  help_pictures: 'Pictures are from a test farm, so names and numbers differ from yours. The red box shows where to tap.',
+  help_tour: 'Want the short welcome tour again? Menu → ❓ How the app works.',
+}
+
+export const afHelp: Record<keyof typeof enHelp, string> = {
+  help_title: 'Hoe om te gebruik',
+  help_menu: 'Hoe om te gebruik (stap vir stap)',
+  help_menuText: 'Gidse met prente vir elke deel van die app',
+  help_intro: 'Stap-vir-stap-gidse met prente vir elke deel van die app. Soek, of rol af en tik wat jy verduidelik wil hê.',
+  help_search: 'Soek, bv. spuit, betaalstrokie, reën…',
+  help_found: '{n} gevind',
+  help_none: 'Niks gevind nie. Probeer ’n ander woord, of maak die soektog skoon en rol deur die lys.',
+  help_wayTitle: 'Kry jou pad',
+  help_wayPhone: 'Foon: die balk onder (Tuis, Kaart, ➕, Lande, Diere), en ☰ Kieslys regs bo vir alles anders.',
+  help_wayComputer: 'Rekenaar: die groen kieslys links wys elke groep.',
+  help_groups: 'Groepe',
+  help_owners: 'net eienaars',
+  help_where: 'Waar',
+  help_computer: 'Rekenaar',
+  help_open: 'Maak {what} oop',
+  help_next: 'Volgende',
+  help_pictures: 'Prente is van ’n toetsplaas, so name en getalle verskil van joune. Die rooi blokkie wys waar om te tik.',
+  help_tour: 'Wil jy die kort welkom-toer weer sien? Kieslys → ❓ Hoe die app werk.',
+}

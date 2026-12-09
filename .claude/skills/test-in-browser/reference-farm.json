@@ -1,0 +1,6332 @@
+{
+"farm_members": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"user_id": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"role": "owner",
+"email": "owner@reference.example",
+"display_name": "Nicholas (owner)",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"user_id": "0a50be36-d722-57a0-9b35-84a9bd89f090",
+"role": "worker",
+"email": "reference-sipho@example.com",
+"display_name": "Sipho Mokoena",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"permissions": {}
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"user_id": "abede045-6eb0-5798-855e-ac3670154357",
+"role": "worker",
+"email": "reference-johan@example.com",
+"display_name": "Johan Pieterse",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"permissions": {}
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"user_id": "1bf240ef-c92b-5af1-8c83-453f92c338a3",
+"role": "worker",
+"email": "reference-anna@example.com",
+"display_name": "Anna Jacobs",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"permissions": {}
+}
+],
+"farm_settings": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"legal_name": "Reference Farm (Pty) Ltd",
+"address": "Plot 1, Reference Road, Overberg, 7000",
+"phone": "000 000 0000",
+"email": "accounts@reference.example",
+"vat_registered": true,
+"vat_number": "4000000000",
+"vat_rate": 0.15,
+"invoice_prefix": "REF",
+"next_invoice_number": 7,
+"payment_terms_days": 30,
+"bank_name": "Example Bank",
+"bank_account_name": "Reference Farm (Pty) Ltd",
+"bank_account_number": "0000000001",
+"bank_branch_code": "000000",
+"bank_account_type": "cheque",
+"invoice_footer": "Made-up farm: for showing the app only.",
+"grazing_ha": 160,
+"ha_per_lsu": 6,
+"pays_sdl": false
+}
+],
+"seasons": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"year": 2025,
+"label": "2025"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"year": 2026,
+"label": "2026"
+}
+],
+"fields": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"name": "Land 1 – Windmill",
+"hectares": 41.2,
+"boundary_geojson": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+19.92,
+-34.44
+],
+[
+19.928193,
+-34.44
+],
+[
+19.928193,
+-34.444955
+],
+[
+19.92,
+-34.444955
+],
+[
+19.92,
+-34.44
+]
+]
+]
+},
+"boundary_source": "manual",
+"soil_type": "Sandy loam",
+"use": "crop",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"name": "Land 2 – Long land",
+"hectares": 42.0,
+"boundary_geojson": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+19.928739,
+-34.44
+],
+[
+19.935293,
+-34.44018
+],
+[
+19.935293,
+-34.446486
+],
+[
+19.928739,
+-34.446306
+],
+[
+19.928739,
+-34.44
+]
+]
+]
+},
+"boundary_source": "manual",
+"soil_type": "Shale",
+"use": "crop",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"name": "Land 3 – Koppie",
+"hectares": 33.0,
+"boundary_geojson": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+19.935839,
+-34.44
+],
+[
+19.941847,
+-34.44036
+],
+[
+19.941847,
+-34.445766
+],
+[
+19.935839,
+-34.445405
+],
+[
+19.935839,
+-34.44
+]
+]
+]
+},
+"boundary_source": "manual",
+"soil_type": "Shale",
+"use": "crop",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"name": "Land 4 – Dam side",
+"hectares": 35.0,
+"boundary_geojson": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+19.942394,
+-34.44
+],
+[
+19.95004,
+-34.44
+],
+[
+19.95004,
+-34.444505
+],
+[
+19.942394,
+-34.444505
+],
+[
+19.942394,
+-34.44
+]
+]
+]
+},
+"boundary_source": "manual",
+"soil_type": "Clay loam",
+"use": "crop",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"name": "Land 5 – Bluegum",
+"hectares": 42.0,
+"boundary_geojson": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+19.92,
+-34.445405
+],
+[
+19.927647,
+-34.445766
+],
+[
+19.927647,
+-34.451171
+],
+[
+19.92,
+-34.450811
+],
+[
+19.92,
+-34.445405
+]
+]
+]
+},
+"boundary_source": "manual",
+"soil_type": "Sandy loam",
+"use": "crop",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"name": "Land 6 – Road",
+"hectares": 32.5,
+"boundary_geojson": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+19.928193,
+-34.446757
+],
+[
+19.935293,
+-34.446937
+],
+[
+19.935293,
+-34.451441
+],
+[
+19.928193,
+-34.451261
+],
+[
+19.928193,
+-34.446757
+]
+]
+]
+},
+"boundary_source": "manual",
+"soil_type": "Shale",
+"use": "crop",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "adbe4652-abb1-55b9-9628-1ad3968fc736",
+"name": "Land 7 – Lucerne",
+"hectares": 22.5,
+"boundary_geojson": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+19.935839,
+-34.445856
+],
+[
+19.941301,
+-34.445856
+],
+[
+19.941301,
+-34.44991
+],
+[
+19.935839,
+-34.44991
+],
+[
+19.935839,
+-34.445856
+]
+]
+]
+},
+"boundary_source": "manual",
+"soil_type": "Clay loam",
+"use": "grazing",
+"pasture_type": "Lucerne",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "e6224a61-2c0f-511b-9135-21713f88d9db",
+"name": "Land 8 – Pasture",
+"hectares": 41.2,
+"boundary_geojson": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+19.941847,
+-34.444955
+],
+[
+19.95004,
+-34.445135
+],
+[
+19.95004,
+-34.45009
+],
+[
+19.941847,
+-34.44991
+],
+[
+19.941847,
+-34.444955
+]
+]
+]
+},
+"boundary_source": "manual",
+"soil_type": "Clay loam",
+"use": "grazing",
+"pasture_type": "Ryegrass and clover",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"camps": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "012c295e-a078-52e7-93a9-a4950ad81592",
+"name": "Camp A – Kraal",
+"hectares": 63.0,
+"boundary_geojson": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+19.92,
+-34.451261
+],
+[
+19.929831,
+-34.451261
+],
+[
+19.929831,
+-34.457568
+],
+[
+19.92,
+-34.457568
+],
+[
+19.92,
+-34.451261
+]
+]
+]
+},
+"boundary_source": "manual",
+"pasture_type": "Natural veld",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "7a31c84a-269d-5672-8366-80101c49fcc4",
+"name": "Camp B – River",
+"hectares": 63.0,
+"boundary_geojson": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+19.930378,
+-34.451712
+],
+[
+19.940209,
+-34.451712
+],
+[
+19.940209,
+-34.458018
+],
+[
+19.930378,
+-34.458018
+],
+[
+19.930378,
+-34.451712
+]
+]
+]
+},
+"boundary_source": "manual",
+"pasture_type": "Natural veld",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "f60ab73b-9066-58bc-9987-2d99688865a8",
+"name": "Camp C – Hill",
+"hectares": 68.0,
+"boundary_geojson": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+19.940755,
+-34.45036
+],
+[
+19.95004,
+-34.45036
+],
+[
+19.95004,
+-34.457568
+],
+[
+19.940755,
+-34.457568
+],
+[
+19.940755,
+-34.45036
+]
+]
+]
+},
+"boundary_source": "manual",
+"pasture_type": "Renosterveld",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"plantings": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "eeb9380b-ef97-5d43-9ba0-bad1bf7896eb",
+"field_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"crop": "canola",
+"seed_kg": 165,
+"seed_cost": 26368,
+"planting_date": "2025-04-19",
+"expected_harvest_date": "2025-11-21",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "f22ff16f-2dcd-5aac-92a0-1b5fb6761046",
+"field_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"crop": "wheat",
+"cultivar": "SST 0127",
+"seed_kg": 4120,
+"seed_cost": 39140,
+"planting_date": "2026-04-19",
+"expected_harvest_date": "2026-11-21",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "76839058-ff13-57a4-9230-4987a210ed64",
+"field_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"crop": "wheat",
+"seed_kg": 4200,
+"seed_cost": 39900,
+"planting_date": "2025-04-20",
+"expected_harvest_date": "2025-11-22",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "e5021381-254d-5e27-b62b-fc6928c5539a",
+"field_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"crop": "canola",
+"cultivar": "Diamond",
+"seed_kg": 168,
+"seed_cost": 26880,
+"planting_date": "2026-04-20",
+"expected_harvest_date": "2026-11-22",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "22367963-855a-5cda-b232-65b7d2403249",
+"field_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"crop": "wheat",
+"seed_kg": 3300,
+"seed_cost": 31350,
+"planting_date": "2025-04-21",
+"expected_harvest_date": "2025-11-23",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "acd82d7b-7615-5de2-83f7-d2fd7865c9ab",
+"field_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"crop": "barley",
+"cultivar": "Elim",
+"seed_kg": 2970,
+"seed_cost": 25245,
+"planting_date": "2026-04-21",
+"expected_harvest_date": "2026-11-23",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "89e46901-9b14-5d28-bf90-e60bb1db14ab",
+"field_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"crop": "lupins",
+"seed_kg": 3150,
+"seed_cost": 34650,
+"planting_date": "2025-04-22",
+"expected_harvest_date": "2025-11-24",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "d64abe21-f1b0-5aaa-ac49-b351f3eed8ae",
+"field_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"crop": "wheat",
+"cultivar": "SST 0127",
+"seed_kg": 3500,
+"seed_cost": 33250,
+"planting_date": "2026-04-22",
+"expected_harvest_date": "2026-11-24",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "b25f3233-f88d-5073-b064-6f26770ff8ac",
+"field_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"crop": "barley",
+"seed_kg": 3780,
+"seed_cost": 32130,
+"planting_date": "2025-04-23",
+"expected_harvest_date": "2025-11-25",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "85996512-9c71-5ae5-800f-8daaf309677a",
+"field_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"crop": "oats",
+"cultivar": "Overberg",
+"seed_kg": 3360,
+"seed_cost": 23520,
+"planting_date": "2026-04-23",
+"expected_harvest_date": "2026-11-25",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "583d91cb-7249-5b57-9e9c-0f369ef1cf09",
+"field_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"crop": "wheat",
+"seed_kg": 3250,
+"seed_cost": 30875,
+"planting_date": "2025-04-24",
+"expected_harvest_date": "2025-11-26",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "b28da331-92a3-5987-a96e-0981bf3f3229",
+"field_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"crop": "lupins",
+"cultivar": "Wonga",
+"seed_kg": 2925,
+"seed_cost": 32175,
+"planting_date": "2026-04-24",
+"expected_harvest_date": "2026-11-26",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "e1c1e27b-8311-5284-8a1a-9fbbb08c2fe3",
+"field_id": "adbe4652-abb1-55b9-9628-1ad3968fc736",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"crop": "lucerne",
+"cultivar": "SA Standard",
+"seed_kg": 450,
+"seed_cost": 42750,
+"planting_date": "2024-04-10",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"harvests": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "7879d3b0-13c6-5e3a-868a-4b9750beec16",
+"field_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"date": "2025-11-14",
+"tons": 66.3,
+"hectares_harvested": 41.2,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "16113c2b-3e65-5a9f-a6ff-0a67c8a1c555",
+"field_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"date": "2025-11-16",
+"tons": 135.2,
+"hectares_harvested": 42.0,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "862a49db-3eae-5b41-9abe-8b2ac13a0b5d",
+"field_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"date": "2026-11-16",
+"tons": 74.8,
+"hectares_harvested": 42.0,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "1d6f5df3-c90d-5122-9c73-654e73788aa1",
+"field_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"date": "2025-11-18",
+"tons": 103.6,
+"hectares_harvested": 33.0,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "e9d4631d-899f-5d3f-81b3-4ce0e3dd99cc",
+"field_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"date": "2026-11-18",
+"tons": 130.0,
+"hectares_harvested": 33.0,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "873355d5-7cdf-51b4-a6cd-bb9c2617dc7e",
+"field_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"date": "2025-11-20",
+"tons": 63.7,
+"hectares_harvested": 35.0,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "128a310e-fa03-50be-9d38-6f506062e3e1",
+"field_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"date": "2025-11-22",
+"tons": 142.0,
+"hectares_harvested": 42.0,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "0131c546-4a61-5f6b-b231-eabb1b384ac0",
+"field_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"date": "2025-11-24",
+"tons": 117.3,
+"hectares_harvested": 32.5,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "fa4618c3-ca4d-5149-917a-1524c9359658",
+"field_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"date": "2026-11-24",
+"tons": 53.3,
+"hectares_harvested": 32.5,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"inventory_items": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"category": "chemical",
+"name": "Roundup",
+"unit": "L",
+"reorder_level": 40,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "f7b0a548-f18a-515c-8a18-c1522d0b60e2",
+"category": "chemical",
+"name": "Prosaro",
+"unit": "L",
+"reorder_level": 10,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "a73bf15e-d24e-5a68-99cb-f527665e6a0c",
+"category": "chemical",
+"name": "Lontrel",
+"unit": "L",
+"reorder_level": 5,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "5a99b22b-77ef-563a-a83f-6e01c50cd1c5",
+"category": "fertiliser",
+"name": "MAP",
+"unit": "kg",
+"reorder_level": 2000,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "ca39ea06-adc0-5e4f-97d0-b90d6cd6a3c1",
+"category": "fertiliser",
+"name": "LAN (28)",
+"unit": "kg",
+"reorder_level": 3000,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "706143cb-9b73-5b4e-853e-b119967edcf7",
+"category": "seed",
+"name": "Wheat seed SST 0127",
+"unit": "kg",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "b92ed6f6-c47a-567d-a6b5-30cb9de9912b",
+"category": "other",
+"name": "Diesel",
+"unit": "L",
+"reorder_level": 1000,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "be5eb153-53e5-5697-a869-2457fca92089",
+"category": "feed",
+"name": "Winter lick",
+"unit": "kg",
+"reorder_level": 500,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"field_operations": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "e7bf83af-5ef8-5c44-afc3-26911da16989",
+"field_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "spray",
+"date": "2025-04-06",
+"product": "Roundup",
+"inventory_item_id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"rate": 2.0,
+"rate_unit": "L/ha",
+"total_amount": 82.4,
+"unit": "L",
+"cost": 7828.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "c2d35354-8dde-5a85-bd10-80ce460763f7",
+"field_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "fertiliser",
+"date": "2025-04-19",
+"product": "MAP",
+"inventory_item_id": "5a99b22b-77ef-563a-a83f-6e01c50cd1c5",
+"rate": 120,
+"rate_unit": "kg/ha",
+"total_amount": 4944.0,
+"unit": "kg",
+"cost": 70204.8,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "fe4c537c-166e-5488-9158-93e1c0d3e11d",
+"field_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "fertiliser",
+"date": "2025-06-11",
+"product": "LAN (28)",
+"inventory_item_id": "ca39ea06-adc0-5e4f-97d0-b90d6cd6a3c1",
+"rate": 150,
+"rate_unit": "kg/ha",
+"total_amount": 6180.0,
+"unit": "kg",
+"cost": 60564.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "4027b021-8151-5119-8eb6-be5c715e88dd",
+"field_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "spray",
+"date": "2025-06-21",
+"product": "Lontrel",
+"inventory_item_id": "a73bf15e-d24e-5a68-99cb-f527665e6a0c",
+"rate": 0.3,
+"rate_unit": "L/ha",
+"total_amount": 12.4,
+"unit": "L",
+"cost": 7564.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "9d03409c-56c5-50b2-8993-728e26d69d97",
+"field_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "spray",
+"date": "2025-07-15",
+"product": "Prosaro",
+"inventory_item_id": "f7b0a548-f18a-515c-8a18-c1522d0b60e2",
+"rate": 0.8,
+"rate_unit": "L/ha",
+"total_amount": 33.0,
+"unit": "L",
+"cost": 25740.0,
+"withholding_period_days": 28,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "9e52c880-e04a-5ccf-8987-273634cc2d96",
+"field_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "spray",
+"date": "2025-04-07",
+"product": "Roundup",
+"inventory_item_id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"rate": 2.0,
+"rate_unit": "L/ha",
+"total_amount": 84.0,
+"unit": "L",
+"cost": 7980.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "f3188d41-a15b-5051-8ba4-5de4c354959f",
+"field_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "fertiliser",
+"date": "2025-04-20",
+"product": "MAP",
+"inventory_item_id": "5a99b22b-77ef-563a-a83f-6e01c50cd1c5",
+"rate": 120,
+"rate_unit": "kg/ha",
+"total_amount": 5040.0,
+"unit": "kg",
+"cost": 71568.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "e7ec6a61-cebf-5391-8e12-8d325601bae9",
+"field_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "fertiliser",
+"date": "2025-06-12",
+"product": "LAN (28)",
+"inventory_item_id": "ca39ea06-adc0-5e4f-97d0-b90d6cd6a3c1",
+"rate": 150,
+"rate_unit": "kg/ha",
+"total_amount": 6300.0,
+"unit": "kg",
+"cost": 61740.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "8f6cbd30-4f12-5b13-8f68-0e3c06fe12b0",
+"field_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "spray",
+"date": "2025-06-22",
+"product": "Lontrel",
+"inventory_item_id": "a73bf15e-d24e-5a68-99cb-f527665e6a0c",
+"rate": 0.3,
+"rate_unit": "L/ha",
+"total_amount": 12.6,
+"unit": "L",
+"cost": 7686.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "1387082a-906e-5d45-b722-6e16f5ea8f6f",
+"field_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "spray",
+"date": "2025-07-16",
+"product": "Prosaro",
+"inventory_item_id": "f7b0a548-f18a-515c-8a18-c1522d0b60e2",
+"rate": 0.8,
+"rate_unit": "L/ha",
+"total_amount": 33.6,
+"unit": "L",
+"cost": 26208.0,
+"withholding_period_days": 28,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "3a1b7e81-7ae8-5125-880b-28334b519df7",
+"field_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "spray",
+"date": "2025-04-08",
+"product": "Roundup",
+"inventory_item_id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"rate": 2.0,
+"rate_unit": "L/ha",
+"total_amount": 66.0,
+"unit": "L",
+"cost": 6270.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "384e6b01-044e-5bf7-9e7d-8181cad0726f",
+"field_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "fertiliser",
+"date": "2025-04-21",
+"product": "MAP",
+"inventory_item_id": "5a99b22b-77ef-563a-a83f-6e01c50cd1c5",
+"rate": 120,
+"rate_unit": "kg/ha",
+"total_amount": 3960.0,
+"unit": "kg",
+"cost": 56232.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "6d15c70a-bb7e-572e-b0f4-76b9cb043776",
+"field_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "fertiliser",
+"date": "2025-06-13",
+"product": "LAN (28)",
+"inventory_item_id": "ca39ea06-adc0-5e4f-97d0-b90d6cd6a3c1",
+"rate": 150,
+"rate_unit": "kg/ha",
+"total_amount": 4950.0,
+"unit": "kg",
+"cost": 48510.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "c8e59049-74e0-59e4-b4f8-133a4b4f5ae0",
+"field_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "spray",
+"date": "2025-06-23",
+"product": "Lontrel",
+"inventory_item_id": "a73bf15e-d24e-5a68-99cb-f527665e6a0c",
+"rate": 0.3,
+"rate_unit": "L/ha",
+"total_amount": 9.9,
+"unit": "L",
+"cost": 6039.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "a4fa706f-fe58-51c4-85d0-32bb412fa321",
+"field_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "spray",
+"date": "2025-07-17",
+"product": "Prosaro",
+"inventory_item_id": "f7b0a548-f18a-515c-8a18-c1522d0b60e2",
+"rate": 0.8,
+"rate_unit": "L/ha",
+"total_amount": 26.4,
+"unit": "L",
+"cost": 20592.0,
+"withholding_period_days": 28,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "1ccf3a3e-93b4-5613-bf7b-06ab3964d318",
+"field_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "spray",
+"date": "2025-04-09",
+"product": "Roundup",
+"inventory_item_id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"rate": 2.0,
+"rate_unit": "L/ha",
+"total_amount": 70.0,
+"unit": "L",
+"cost": 6650.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "9874b92c-7723-5daf-83ef-d182775a68dc",
+"field_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "fertiliser",
+"date": "2025-04-22",
+"product": "MAP",
+"inventory_item_id": "5a99b22b-77ef-563a-a83f-6e01c50cd1c5",
+"rate": 120,
+"rate_unit": "kg/ha",
+"total_amount": 4200.0,
+"unit": "kg",
+"cost": 59640.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "61b2e8e8-4386-5970-b52d-e1ebdedee0cb",
+"field_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "fertiliser",
+"date": "2025-06-14",
+"product": "LAN (28)",
+"inventory_item_id": "ca39ea06-adc0-5e4f-97d0-b90d6cd6a3c1",
+"rate": 150,
+"rate_unit": "kg/ha",
+"total_amount": 5250.0,
+"unit": "kg",
+"cost": 51450.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "7c5d570c-6280-5fcd-ae37-80bf88bbc7a7",
+"field_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "spray",
+"date": "2025-06-24",
+"product": "Lontrel",
+"inventory_item_id": "a73bf15e-d24e-5a68-99cb-f527665e6a0c",
+"rate": 0.3,
+"rate_unit": "L/ha",
+"total_amount": 10.5,
+"unit": "L",
+"cost": 6405.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "d79f52e8-434e-5a81-9ccd-732beac64ab4",
+"field_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "spray",
+"date": "2025-07-18",
+"product": "Prosaro",
+"inventory_item_id": "f7b0a548-f18a-515c-8a18-c1522d0b60e2",
+"rate": 0.8,
+"rate_unit": "L/ha",
+"total_amount": 28.0,
+"unit": "L",
+"cost": 21840.0,
+"withholding_period_days": 28,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "3ec0f544-f674-5b6a-9c3c-b5e42f05abd4",
+"field_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "spray",
+"date": "2025-04-10",
+"product": "Roundup",
+"inventory_item_id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"rate": 2.0,
+"rate_unit": "L/ha",
+"total_amount": 84.0,
+"unit": "L",
+"cost": 7980.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "95b36d0f-61ac-5e7c-9709-8ca567538d88",
+"field_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "fertiliser",
+"date": "2025-04-23",
+"product": "MAP",
+"inventory_item_id": "5a99b22b-77ef-563a-a83f-6e01c50cd1c5",
+"rate": 120,
+"rate_unit": "kg/ha",
+"total_amount": 5040.0,
+"unit": "kg",
+"cost": 71568.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "76db8b90-a816-52fc-bb3c-4e8b2a358e50",
+"field_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "fertiliser",
+"date": "2025-06-15",
+"product": "LAN (28)",
+"inventory_item_id": "ca39ea06-adc0-5e4f-97d0-b90d6cd6a3c1",
+"rate": 150,
+"rate_unit": "kg/ha",
+"total_amount": 6300.0,
+"unit": "kg",
+"cost": 61740.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "4b174a35-ec9c-5350-b824-a8f15a199d0c",
+"field_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "spray",
+"date": "2025-06-25",
+"product": "Lontrel",
+"inventory_item_id": "a73bf15e-d24e-5a68-99cb-f527665e6a0c",
+"rate": 0.3,
+"rate_unit": "L/ha",
+"total_amount": 12.6,
+"unit": "L",
+"cost": 7686.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "7aa8ec50-8cbd-5b48-b744-1ee2af68c0ff",
+"field_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "spray",
+"date": "2025-07-19",
+"product": "Prosaro",
+"inventory_item_id": "f7b0a548-f18a-515c-8a18-c1522d0b60e2",
+"rate": 0.8,
+"rate_unit": "L/ha",
+"total_amount": 33.6,
+"unit": "L",
+"cost": 26208.0,
+"withholding_period_days": 28,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "b5f05969-e542-5379-9d00-3819842425ea",
+"field_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "spray",
+"date": "2025-04-11",
+"product": "Roundup",
+"inventory_item_id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"rate": 2.0,
+"rate_unit": "L/ha",
+"total_amount": 65.0,
+"unit": "L",
+"cost": 6175.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "0ed386c7-6bb0-594f-9277-59c3500207dc",
+"field_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "fertiliser",
+"date": "2025-04-24",
+"product": "MAP",
+"inventory_item_id": "5a99b22b-77ef-563a-a83f-6e01c50cd1c5",
+"rate": 120,
+"rate_unit": "kg/ha",
+"total_amount": 3900.0,
+"unit": "kg",
+"cost": 55380.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "dea944fb-1820-59bf-92e2-026b4c96a34a",
+"field_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "fertiliser",
+"date": "2025-06-16",
+"product": "LAN (28)",
+"inventory_item_id": "ca39ea06-adc0-5e4f-97d0-b90d6cd6a3c1",
+"rate": 150,
+"rate_unit": "kg/ha",
+"total_amount": 4875.0,
+"unit": "kg",
+"cost": 47775.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "7a219cb1-234f-5d0d-a61d-15df015ae71c",
+"field_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "spray",
+"date": "2025-06-26",
+"product": "Lontrel",
+"inventory_item_id": "a73bf15e-d24e-5a68-99cb-f527665e6a0c",
+"rate": 0.3,
+"rate_unit": "L/ha",
+"total_amount": 9.8,
+"unit": "L",
+"cost": 5978.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "ff908c2e-2f0d-58ba-9406-b1735a1d2f73",
+"field_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"type": "spray",
+"date": "2025-07-20",
+"product": "Prosaro",
+"inventory_item_id": "f7b0a548-f18a-515c-8a18-c1522d0b60e2",
+"rate": 0.8,
+"rate_unit": "L/ha",
+"total_amount": 26.0,
+"unit": "L",
+"cost": 20280.0,
+"withholding_period_days": 28,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "16e22b75-80ad-5283-b98a-7e768c56a681",
+"field_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "spray",
+"date": "2026-04-06",
+"product": "Roundup",
+"inventory_item_id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"rate": 2.0,
+"rate_unit": "L/ha",
+"total_amount": 82.4,
+"unit": "L",
+"cost": 7828.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "2e5af48d-3fee-5dc9-9626-9a3df3d3a017",
+"field_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "fertiliser",
+"date": "2026-04-19",
+"product": "MAP",
+"inventory_item_id": "5a99b22b-77ef-563a-a83f-6e01c50cd1c5",
+"rate": 120,
+"rate_unit": "kg/ha",
+"total_amount": 4944.0,
+"unit": "kg",
+"cost": 70204.8,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "3095129d-5b99-5842-a9d1-5bc87c1b9b93",
+"field_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "fertiliser",
+"date": "2026-06-11",
+"product": "LAN (28)",
+"inventory_item_id": "ca39ea06-adc0-5e4f-97d0-b90d6cd6a3c1",
+"rate": 150,
+"rate_unit": "kg/ha",
+"total_amount": 6180.0,
+"unit": "kg",
+"cost": 60564.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "94f6a165-ce99-53df-95ef-329779ed3181",
+"field_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "spray",
+"date": "2026-06-21",
+"product": "Lontrel",
+"inventory_item_id": "a73bf15e-d24e-5a68-99cb-f527665e6a0c",
+"rate": 0.3,
+"rate_unit": "L/ha",
+"total_amount": 12.4,
+"unit": "L",
+"cost": 7564.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "3325a675-621b-5bfa-9454-d186b1d2bb63",
+"field_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "spray",
+"date": "2026-07-15",
+"product": "Prosaro",
+"inventory_item_id": "f7b0a548-f18a-515c-8a18-c1522d0b60e2",
+"rate": 0.8,
+"rate_unit": "L/ha",
+"total_amount": 33.0,
+"unit": "L",
+"cost": 25740.0,
+"withholding_period_days": 28,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "fe6bd5ce-c029-5b7e-8524-69ebd76b1fd8",
+"field_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "spray",
+"date": "2026-04-07",
+"product": "Roundup",
+"inventory_item_id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"rate": 2.0,
+"rate_unit": "L/ha",
+"total_amount": 84.0,
+"unit": "L",
+"cost": 7980.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "4ff2cb4f-3e98-5aa9-a32b-5ed9b209b1e3",
+"field_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "fertiliser",
+"date": "2026-04-20",
+"product": "MAP",
+"inventory_item_id": "5a99b22b-77ef-563a-a83f-6e01c50cd1c5",
+"rate": 120,
+"rate_unit": "kg/ha",
+"total_amount": 5040.0,
+"unit": "kg",
+"cost": 71568.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "d450a78f-209c-5ee7-abfa-89e4d3ea7d26",
+"field_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "fertiliser",
+"date": "2026-06-12",
+"product": "LAN (28)",
+"inventory_item_id": "ca39ea06-adc0-5e4f-97d0-b90d6cd6a3c1",
+"rate": 150,
+"rate_unit": "kg/ha",
+"total_amount": 6300.0,
+"unit": "kg",
+"cost": 61740.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "a26d055b-2482-58a0-ab7b-d34341def780",
+"field_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "spray",
+"date": "2026-06-22",
+"product": "Lontrel",
+"inventory_item_id": "a73bf15e-d24e-5a68-99cb-f527665e6a0c",
+"rate": 0.3,
+"rate_unit": "L/ha",
+"total_amount": 12.6,
+"unit": "L",
+"cost": 7686.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "dc9caf1f-2066-58ff-a8db-7906a91f2ae7",
+"field_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "spray",
+"date": "2026-07-16",
+"product": "Prosaro",
+"inventory_item_id": "f7b0a548-f18a-515c-8a18-c1522d0b60e2",
+"rate": 0.8,
+"rate_unit": "L/ha",
+"total_amount": 33.6,
+"unit": "L",
+"cost": 26208.0,
+"withholding_period_days": 28,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "a9d7d902-35de-5a3d-8610-d2bb4dd2c1fc",
+"field_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "spray",
+"date": "2026-04-08",
+"product": "Roundup",
+"inventory_item_id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"rate": 2.0,
+"rate_unit": "L/ha",
+"total_amount": 66.0,
+"unit": "L",
+"cost": 6270.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "ec6d2cc7-efe5-55a3-867d-74670f69e3ba",
+"field_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "fertiliser",
+"date": "2026-04-21",
+"product": "MAP",
+"inventory_item_id": "5a99b22b-77ef-563a-a83f-6e01c50cd1c5",
+"rate": 120,
+"rate_unit": "kg/ha",
+"total_amount": 3960.0,
+"unit": "kg",
+"cost": 56232.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "bdc54876-69e6-569d-8dd4-88f3f43c76eb",
+"field_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "fertiliser",
+"date": "2026-06-13",
+"product": "LAN (28)",
+"inventory_item_id": "ca39ea06-adc0-5e4f-97d0-b90d6cd6a3c1",
+"rate": 150,
+"rate_unit": "kg/ha",
+"total_amount": 4950.0,
+"unit": "kg",
+"cost": 48510.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "cf30752a-664e-5021-a96c-fdf051df612b",
+"field_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "spray",
+"date": "2026-06-23",
+"product": "Lontrel",
+"inventory_item_id": "a73bf15e-d24e-5a68-99cb-f527665e6a0c",
+"rate": 0.3,
+"rate_unit": "L/ha",
+"total_amount": 9.9,
+"unit": "L",
+"cost": 6039.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "96115129-8228-5d31-90ea-51fcd49e3de9",
+"field_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "spray",
+"date": "2026-07-17",
+"product": "Prosaro",
+"inventory_item_id": "f7b0a548-f18a-515c-8a18-c1522d0b60e2",
+"rate": 0.8,
+"rate_unit": "L/ha",
+"total_amount": 26.4,
+"unit": "L",
+"cost": 20592.0,
+"withholding_period_days": 28,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "dfb0a8fa-9b10-5d12-84f9-0b56e6303ed6",
+"field_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "spray",
+"date": "2026-04-09",
+"product": "Roundup",
+"inventory_item_id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"rate": 2.0,
+"rate_unit": "L/ha",
+"total_amount": 70.0,
+"unit": "L",
+"cost": 6650.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "85ffd303-5f3e-5d0e-9210-f947ae8b98e1",
+"field_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "fertiliser",
+"date": "2026-04-22",
+"product": "MAP",
+"inventory_item_id": "5a99b22b-77ef-563a-a83f-6e01c50cd1c5",
+"rate": 120,
+"rate_unit": "kg/ha",
+"total_amount": 4200.0,
+"unit": "kg",
+"cost": 59640.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "39738238-816e-5cc2-86bf-f65751d76caa",
+"field_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "fertiliser",
+"date": "2026-06-14",
+"product": "LAN (28)",
+"inventory_item_id": "ca39ea06-adc0-5e4f-97d0-b90d6cd6a3c1",
+"rate": 150,
+"rate_unit": "kg/ha",
+"total_amount": 5250.0,
+"unit": "kg",
+"cost": 51450.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "1945eeb7-0e30-52c2-bcd1-0365006f4d36",
+"field_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "spray",
+"date": "2026-06-24",
+"product": "Lontrel",
+"inventory_item_id": "a73bf15e-d24e-5a68-99cb-f527665e6a0c",
+"rate": 0.3,
+"rate_unit": "L/ha",
+"total_amount": 10.5,
+"unit": "L",
+"cost": 6405.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "32863e0c-33d1-5bd8-adf6-030af7ee25d6",
+"field_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "spray",
+"date": "2026-07-18",
+"product": "Prosaro",
+"inventory_item_id": "f7b0a548-f18a-515c-8a18-c1522d0b60e2",
+"rate": 0.8,
+"rate_unit": "L/ha",
+"total_amount": 28.0,
+"unit": "L",
+"cost": 21840.0,
+"withholding_period_days": 28,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "7ea42cef-4815-5903-82a0-0d1fca561d18",
+"field_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "spray",
+"date": "2026-04-10",
+"product": "Roundup",
+"inventory_item_id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"rate": 2.0,
+"rate_unit": "L/ha",
+"total_amount": 84.0,
+"unit": "L",
+"cost": 7980.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "9e39ccc8-5eae-58c4-ad1c-798d074baed0",
+"field_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "fertiliser",
+"date": "2026-04-23",
+"product": "MAP",
+"inventory_item_id": "5a99b22b-77ef-563a-a83f-6e01c50cd1c5",
+"rate": 120,
+"rate_unit": "kg/ha",
+"total_amount": 5040.0,
+"unit": "kg",
+"cost": 71568.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "0460c68c-968f-5488-ae61-7e7ccf4ea210",
+"field_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "fertiliser",
+"date": "2026-06-15",
+"product": "LAN (28)",
+"inventory_item_id": "ca39ea06-adc0-5e4f-97d0-b90d6cd6a3c1",
+"rate": 150,
+"rate_unit": "kg/ha",
+"total_amount": 6300.0,
+"unit": "kg",
+"cost": 61740.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "7b1a5a3d-1e2f-5a65-b47c-96f23bb4c529",
+"field_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "spray",
+"date": "2026-06-25",
+"product": "Lontrel",
+"inventory_item_id": "a73bf15e-d24e-5a68-99cb-f527665e6a0c",
+"rate": 0.3,
+"rate_unit": "L/ha",
+"total_amount": 12.6,
+"unit": "L",
+"cost": 7686.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "8c98691b-899a-5975-a54c-17871cf2735b",
+"field_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "spray",
+"date": "2026-07-19",
+"product": "Prosaro",
+"inventory_item_id": "f7b0a548-f18a-515c-8a18-c1522d0b60e2",
+"rate": 0.8,
+"rate_unit": "L/ha",
+"total_amount": 33.6,
+"unit": "L",
+"cost": 26208.0,
+"withholding_period_days": 28,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "b0f947c6-315f-5251-a003-188dc6b8fd3b",
+"field_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "spray",
+"date": "2026-04-11",
+"product": "Roundup",
+"inventory_item_id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"rate": 2.0,
+"rate_unit": "L/ha",
+"total_amount": 65.0,
+"unit": "L",
+"cost": 6175.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "33107b10-3608-57a0-8efc-593b6ef84613",
+"field_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "fertiliser",
+"date": "2026-04-24",
+"product": "MAP",
+"inventory_item_id": "5a99b22b-77ef-563a-a83f-6e01c50cd1c5",
+"rate": 120,
+"rate_unit": "kg/ha",
+"total_amount": 3900.0,
+"unit": "kg",
+"cost": 55380.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "b177940d-c201-5d88-88b6-13d15588b42a",
+"field_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "fertiliser",
+"date": "2026-06-16",
+"product": "LAN (28)",
+"inventory_item_id": "ca39ea06-adc0-5e4f-97d0-b90d6cd6a3c1",
+"rate": 150,
+"rate_unit": "kg/ha",
+"total_amount": 4875.0,
+"unit": "kg",
+"cost": 47775.0,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "287596a4-6d72-520a-a263-b7d3057ad2f1",
+"field_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "spray",
+"date": "2026-06-26",
+"product": "Lontrel",
+"inventory_item_id": "a73bf15e-d24e-5a68-99cb-f527665e6a0c",
+"rate": 0.3,
+"rate_unit": "L/ha",
+"total_amount": 9.8,
+"unit": "L",
+"cost": 5978.0,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "ba3f3e10-cdbc-5b74-a9f9-3ace834c1be7",
+"field_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "spray",
+"date": "2026-07-20",
+"product": "Prosaro",
+"inventory_item_id": "f7b0a548-f18a-515c-8a18-c1522d0b60e2",
+"rate": 0.8,
+"rate_unit": "L/ha",
+"total_amount": 26.0,
+"unit": "L",
+"cost": 20280.0,
+"withholding_period_days": 28,
+"spray_time": "07:30",
+"wind_kmh": 8,
+"gust_kmh": 14,
+"wind_dir": 135,
+"temp_c": 14,
+"humidity": 72,
+"weather_source": "logged",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "bd9ea603-0bc3-58ac-8237-e593a2fa139f",
+"field_id": "adbe4652-abb1-55b9-9628-1ad3968fc736",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"type": "other",
+"date": "2026-11-02",
+"product": "Lucerne cut and baled",
+"total_amount": 420,
+"unit": "bales",
+"cost": 6300,
+"notes": "First cut of the season, 420 small bales.",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+}
+],
+"inventory_movements": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "15776e5f-ecba-5781-adca-bfc6445432af",
+"item_id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"date": "2026-04-06",
+"quantity": -82.4,
+"field_operation_id": "16e22b75-80ad-5283-b98a-7e768c56a681",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "e85fc453-6bc0-5c62-927f-3e322967b033",
+"item_id": "5a99b22b-77ef-563a-a83f-6e01c50cd1c5",
+"date": "2026-04-19",
+"quantity": -4944.0,
+"field_operation_id": "2e5af48d-3fee-5dc9-9626-9a3df3d3a017",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "43cccadb-c908-5870-9d76-da778ba702c5",
+"item_id": "ca39ea06-adc0-5e4f-97d0-b90d6cd6a3c1",
+"date": "2026-06-11",
+"quantity": -6180.0,
+"field_operation_id": "3095129d-5b99-5842-a9d1-5bc87c1b9b93",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "bbfc96c3-03ae-5f36-8d03-506d952c6509",
+"item_id": "a73bf15e-d24e-5a68-99cb-f527665e6a0c",
+"date": "2026-06-21",
+"quantity": -12.4,
+"field_operation_id": "94f6a165-ce99-53df-95ef-329779ed3181",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "0e821a2e-235b-5574-a5be-e161c74cdb00",
+"item_id": "f7b0a548-f18a-515c-8a18-c1522d0b60e2",
+"date": "2026-07-15",
+"quantity": -33.0,
+"field_operation_id": "3325a675-621b-5bfa-9454-d186b1d2bb63",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "e312a9ef-4a8b-56de-b5b7-a7e5e09ef508",
+"item_id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"date": "2026-04-07",
+"quantity": -84.0,
+"field_operation_id": "fe6bd5ce-c029-5b7e-8524-69ebd76b1fd8",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "04d7b2ef-4d9d-5d8d-a80d-c6e7532746de",
+"item_id": "5a99b22b-77ef-563a-a83f-6e01c50cd1c5",
+"date": "2026-04-20",
+"quantity": -5040.0,
+"field_operation_id": "4ff2cb4f-3e98-5aa9-a32b-5ed9b209b1e3",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "c10dbc7a-cc53-5598-9a8c-39fa2c951f36",
+"item_id": "ca39ea06-adc0-5e4f-97d0-b90d6cd6a3c1",
+"date": "2026-06-12",
+"quantity": -6300.0,
+"field_operation_id": "d450a78f-209c-5ee7-abfa-89e4d3ea7d26",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "c72bda43-09fa-51cd-8cdf-aed45cf4c95e",
+"item_id": "a73bf15e-d24e-5a68-99cb-f527665e6a0c",
+"date": "2026-06-22",
+"quantity": -12.6,
+"field_operation_id": "a26d055b-2482-58a0-ab7b-d34341def780",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "d74c60f3-53db-5c44-bc53-189a2914dc30",
+"item_id": "f7b0a548-f18a-515c-8a18-c1522d0b60e2",
+"date": "2026-07-16",
+"quantity": -33.6,
+"field_operation_id": "dc9caf1f-2066-58ff-a8db-7906a91f2ae7",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "99ff4f81-df3f-5d93-aaf0-667c81059c63",
+"item_id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"date": "2026-04-08",
+"quantity": -66.0,
+"field_operation_id": "a9d7d902-35de-5a3d-8610-d2bb4dd2c1fc",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "1772ce5a-3671-5cfa-a8b0-ab543bdff8b0",
+"item_id": "5a99b22b-77ef-563a-a83f-6e01c50cd1c5",
+"date": "2026-04-21",
+"quantity": -3960.0,
+"field_operation_id": "ec6d2cc7-efe5-55a3-867d-74670f69e3ba",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "41590b30-6a44-5951-8a01-d93b2ddfb953",
+"item_id": "ca39ea06-adc0-5e4f-97d0-b90d6cd6a3c1",
+"date": "2026-06-13",
+"quantity": -4950.0,
+"field_operation_id": "bdc54876-69e6-569d-8dd4-88f3f43c76eb",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "1057bdeb-7151-5af1-bf30-1e7f40926144",
+"item_id": "a73bf15e-d24e-5a68-99cb-f527665e6a0c",
+"date": "2026-06-23",
+"quantity": -9.9,
+"field_operation_id": "cf30752a-664e-5021-a96c-fdf051df612b",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "edc7f601-8182-5ed8-a5cc-ef103a227e0e",
+"item_id": "f7b0a548-f18a-515c-8a18-c1522d0b60e2",
+"date": "2026-07-17",
+"quantity": -26.4,
+"field_operation_id": "96115129-8228-5d31-90ea-51fcd49e3de9",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "12409443-1640-5274-bfeb-0bc676dcfce5",
+"item_id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"date": "2026-04-09",
+"quantity": -70.0,
+"field_operation_id": "dfb0a8fa-9b10-5d12-84f9-0b56e6303ed6",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "005e48e1-aca1-5e71-9742-f2dee5f68f1c",
+"item_id": "5a99b22b-77ef-563a-a83f-6e01c50cd1c5",
+"date": "2026-04-22",
+"quantity": -4200.0,
+"field_operation_id": "85ffd303-5f3e-5d0e-9210-f947ae8b98e1",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "4ec8e966-f51f-5ada-9500-02eb39cf7ee8",
+"item_id": "ca39ea06-adc0-5e4f-97d0-b90d6cd6a3c1",
+"date": "2026-06-14",
+"quantity": -5250.0,
+"field_operation_id": "39738238-816e-5cc2-86bf-f65751d76caa",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "2c361417-3c11-5ff8-8578-0779af224a4f",
+"item_id": "a73bf15e-d24e-5a68-99cb-f527665e6a0c",
+"date": "2026-06-24",
+"quantity": -10.5,
+"field_operation_id": "1945eeb7-0e30-52c2-bcd1-0365006f4d36",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "2b5b83dc-dcc2-5756-923e-e87a5c721d90",
+"item_id": "f7b0a548-f18a-515c-8a18-c1522d0b60e2",
+"date": "2026-07-18",
+"quantity": -28.0,
+"field_operation_id": "32863e0c-33d1-5bd8-adf6-030af7ee25d6",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "a625048d-7538-50da-8063-1e2428eb5c6e",
+"item_id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"date": "2026-04-10",
+"quantity": -84.0,
+"field_operation_id": "7ea42cef-4815-5903-82a0-0d1fca561d18",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "8b75c270-e9c4-5855-a426-465bbdb4b16c",
+"item_id": "5a99b22b-77ef-563a-a83f-6e01c50cd1c5",
+"date": "2026-04-23",
+"quantity": -5040.0,
+"field_operation_id": "9e39ccc8-5eae-58c4-ad1c-798d074baed0",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "c2cfa836-e819-5cce-9710-18ef0296b480",
+"item_id": "ca39ea06-adc0-5e4f-97d0-b90d6cd6a3c1",
+"date": "2026-06-15",
+"quantity": -6300.0,
+"field_operation_id": "0460c68c-968f-5488-ae61-7e7ccf4ea210",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "3825dc79-fccc-5c3b-9fe5-623d0e20babe",
+"item_id": "a73bf15e-d24e-5a68-99cb-f527665e6a0c",
+"date": "2026-06-25",
+"quantity": -12.6,
+"field_operation_id": "7b1a5a3d-1e2f-5a65-b47c-96f23bb4c529",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "e747de3b-0ee3-5055-944f-f0bca39de70c",
+"item_id": "f7b0a548-f18a-515c-8a18-c1522d0b60e2",
+"date": "2026-07-19",
+"quantity": -33.6,
+"field_operation_id": "8c98691b-899a-5975-a54c-17871cf2735b",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "da239ea0-1bcc-5d03-9980-1389d36d6e68",
+"item_id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"date": "2026-04-11",
+"quantity": -65.0,
+"field_operation_id": "b0f947c6-315f-5251-a003-188dc6b8fd3b",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "faeebf3d-13e5-5d2f-9a76-97fa077498da",
+"item_id": "5a99b22b-77ef-563a-a83f-6e01c50cd1c5",
+"date": "2026-04-24",
+"quantity": -3900.0,
+"field_operation_id": "33107b10-3608-57a0-8efc-593b6ef84613",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "1f37268c-4ab8-5080-93d6-268213f18401",
+"item_id": "ca39ea06-adc0-5e4f-97d0-b90d6cd6a3c1",
+"date": "2026-06-16",
+"quantity": -4875.0,
+"field_operation_id": "b177940d-c201-5d88-88b6-13d15588b42a",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "8886f608-de60-5b52-a30e-190d4a2d7200",
+"item_id": "a73bf15e-d24e-5a68-99cb-f527665e6a0c",
+"date": "2026-06-26",
+"quantity": -9.8,
+"field_operation_id": "287596a4-6d72-520a-a263-b7d3057ad2f1",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "97ee92dd-d01b-5eb7-a1d5-8edbf591e105",
+"item_id": "f7b0a548-f18a-515c-8a18-c1522d0b60e2",
+"date": "2026-07-20",
+"quantity": -26.0,
+"field_operation_id": "ba3f3e10-cdbc-5b74-a9f9-3ace834c1be7",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "06656366-2be6-51a2-aefd-dc6c6e2d7bf8",
+"item_id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"date": "2026-03-15",
+"quantity": 600,
+"unit_cost": 95,
+"notes": "Bought for the 2026 season",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "fc9683c1-e626-5da7-a014-67ed5149ca64",
+"item_id": "f7b0a548-f18a-515c-8a18-c1522d0b60e2",
+"date": "2026-03-15",
+"quantity": 260,
+"unit_cost": 780,
+"notes": "Bought for the 2026 season",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "67a50e4d-5eea-55cc-a14f-f94c05c6ec87",
+"item_id": "a73bf15e-d24e-5a68-99cb-f527665e6a0c",
+"date": "2026-03-15",
+"quantity": 80,
+"unit_cost": 610,
+"notes": "Bought for the 2026 season",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "95586fd5-7001-56f0-80d0-321a7723ea15",
+"item_id": "5a99b22b-77ef-563a-a83f-6e01c50cd1c5",
+"date": "2026-03-15",
+"quantity": 32000,
+"unit_cost": 14.2,
+"notes": "Bought for the 2026 season",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "3cf45275-99ef-5990-80fe-af377be6661d",
+"item_id": "ca39ea06-adc0-5e4f-97d0-b90d6cd6a3c1",
+"date": "2026-03-15",
+"quantity": 36000,
+"unit_cost": 9.8,
+"notes": "Bought for the 2026 season",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "2ce4f3cd-82e2-59c9-beb4-3fa5b3bad5d9",
+"item_id": "b92ed6f6-c47a-567d-a6b5-30cb9de9912b",
+"date": "2026-03-15",
+"quantity": 12000,
+"unit_cost": 21.4,
+"notes": "Bought for the 2026 season",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "b8e5ff79-9238-5abf-90b9-c76de7b74036",
+"item_id": "be5eb153-53e5-5697-a869-2457fca92089",
+"date": "2026-03-15",
+"quantity": 4000,
+"unit_cost": 7.2,
+"notes": "Bought for the 2026 season",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "f0ecc819-9a8b-56ac-8140-9e444d44584e",
+"item_id": "ecbc431d-3933-5b41-99f6-f897455a6ac5",
+"date": "2026-09-30",
+"quantity": -6,
+"notes": "Stock-take: 6 L less than the records",
+"stock_take": true,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"record_templates": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "f8a63afd-7d9c-56bc-8c3f-037c6ee60ca5",
+"kind": "spray",
+"name": "Wheat pre-plant",
+"data": {
+"product": "Roundup",
+"rate": "2",
+"rateUnit": "L/ha"
+},
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "53a60c6f-3d22-5210-b721-1a159d81b8eb",
+"kind": "dosing",
+"name": "Ewes before lambing",
+"data": {
+"product": "Ivomec",
+"quantity": ""
+},
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"soil_tests": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "74f8e7d4-f39e-506c-b631-49cf2566b356",
+"field_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"date": "2026-02-12",
+"lab": "Example Soil Lab",
+"depth_cm": 15,
+"ph_kcl": 5.1,
+"p_mg_kg": 28,
+"k_mg_kg": 95,
+"ca_mg_kg": 620,
+"mg_mg_kg": 140,
+"organic_c_pct": 1.3,
+"clay_pct": 14,
+"acid_sat_pct": 3,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "3d6d94b0-3096-5f2a-87e0-e1f975c046ec",
+"field_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"date": "2026-02-12",
+"lab": "Example Soil Lab",
+"depth_cm": 15,
+"ph_kcl": 4.6,
+"p_mg_kg": 19,
+"k_mg_kg": 68,
+"ca_mg_kg": 410,
+"mg_mg_kg": 95,
+"organic_c_pct": 1.0,
+"clay_pct": 18,
+"acid_sat_pct": 9,
+"notes": "Low pH: lime before the next planting.",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "f07a80ab-e168-50e8-94bd-a3733a4bc207",
+"field_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"date": "2026-02-13",
+"lab": "Example Soil Lab",
+"depth_cm": 15,
+"ph_kcl": 5.6,
+"p_mg_kg": 34,
+"k_mg_kg": 120,
+"organic_c_pct": 1.6,
+"clay_pct": 24,
+"acid_sat_pct": 1,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"plant_checks": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "01772e22-ef5c-5f94-8ac2-56fae792d3ad",
+"field_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"date": "2026-08-14",
+"lat": -34.442,
+"lng": 19.924000000000003,
+"crop": "wheat",
+"growth_stage": "Tillering",
+"photo_paths": [],
+"diagnosis": "Septoria leaf blotch",
+"confirmed": true,
+"severity": "light",
+"notes": "Spots on the lower leaves along the bluegums. Sprayed Prosaro.",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+}
+],
+"crop_health": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"area_kind": "field",
+"date": "2026-04-20",
+"ndvi": 0.297,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"area_kind": "field",
+"date": "2026-05-06",
+"ndvi": 0.364,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"area_kind": "field",
+"date": "2026-05-22",
+"ndvi": 0.444,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"area_kind": "field",
+"date": "2026-06-07",
+"ndvi": 0.533,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"area_kind": "field",
+"date": "2026-06-23",
+"ndvi": 0.619,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"area_kind": "field",
+"date": "2026-07-09",
+"ndvi": 0.653,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"area_kind": "field",
+"date": "2026-07-25",
+"ndvi": 0.71,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"area_kind": "field",
+"date": "2026-08-10",
+"ndvi": 0.768,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"area_kind": "field",
+"date": "2026-08-26",
+"ndvi": 0.812,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"area_kind": "field",
+"date": "2026-09-11",
+"ndvi": 0.817,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"area_kind": "field",
+"date": "2026-09-27",
+"ndvi": 0.816,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"area_kind": "field",
+"date": "2026-10-13",
+"ndvi": 0.839,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"area_kind": "field",
+"date": "2026-10-29",
+"ndvi": 0.802,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"area_kind": "field",
+"date": "2026-11-14",
+"ndvi": 0.834,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"area_kind": "field",
+"date": "2026-11-30",
+"ndvi": 0.812,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"area_kind": "field",
+"date": "2026-04-20",
+"ndvi": 0.336,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"area_kind": "field",
+"date": "2026-05-06",
+"ndvi": 0.408,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"area_kind": "field",
+"date": "2026-05-22",
+"ndvi": 0.488,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"area_kind": "field",
+"date": "2026-06-07",
+"ndvi": 0.576,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"area_kind": "field",
+"date": "2026-06-23",
+"ndvi": 0.613,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"area_kind": "field",
+"date": "2026-07-09",
+"ndvi": 0.686,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"area_kind": "field",
+"date": "2026-07-25",
+"ndvi": 0.736,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"area_kind": "field",
+"date": "2026-08-10",
+"ndvi": 0.764,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"area_kind": "field",
+"date": "2026-08-26",
+"ndvi": 0.799,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"area_kind": "field",
+"date": "2026-09-11",
+"ndvi": 0.797,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"area_kind": "field",
+"date": "2026-09-27",
+"ndvi": 0.802,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"area_kind": "field",
+"date": "2026-10-13",
+"ndvi": 0.744,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"area_kind": "field",
+"date": "2026-10-29",
+"ndvi": 0.634,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"area_kind": "field",
+"date": "2026-11-14",
+"ndvi": 0.496,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"area_kind": "field",
+"date": "2026-11-30",
+"ndvi": 0.363,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"area_kind": "field",
+"date": "2026-04-20",
+"ndvi": 0.253,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"area_kind": "field",
+"date": "2026-05-06",
+"ndvi": 0.337,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"area_kind": "field",
+"date": "2026-05-22",
+"ndvi": 0.418,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"area_kind": "field",
+"date": "2026-06-07",
+"ndvi": 0.521,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"area_kind": "field",
+"date": "2026-06-23",
+"ndvi": 0.593,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"area_kind": "field",
+"date": "2026-07-09",
+"ndvi": 0.643,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"area_kind": "field",
+"date": "2026-07-25",
+"ndvi": 0.714,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"area_kind": "field",
+"date": "2026-08-10",
+"ndvi": 0.759,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"area_kind": "field",
+"date": "2026-08-26",
+"ndvi": 0.807,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"area_kind": "field",
+"date": "2026-09-11",
+"ndvi": 0.822,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"area_kind": "field",
+"date": "2026-09-27",
+"ndvi": 0.812,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"area_kind": "field",
+"date": "2026-10-13",
+"ndvi": 0.775,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"area_kind": "field",
+"date": "2026-10-29",
+"ndvi": 0.612,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"area_kind": "field",
+"date": "2026-11-14",
+"ndvi": 0.495,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"area_kind": "field",
+"date": "2026-11-30",
+"ndvi": 0.38,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"area_kind": "field",
+"date": "2026-04-20",
+"ndvi": 0.286,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"area_kind": "field",
+"date": "2026-05-06",
+"ndvi": 0.381,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"area_kind": "field",
+"date": "2026-05-22",
+"ndvi": 0.442,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"area_kind": "field",
+"date": "2026-06-07",
+"ndvi": 0.543,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"area_kind": "field",
+"date": "2026-06-23",
+"ndvi": 0.616,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"area_kind": "field",
+"date": "2026-07-09",
+"ndvi": 0.671,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"area_kind": "field",
+"date": "2026-07-25",
+"ndvi": 0.736,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"area_kind": "field",
+"date": "2026-08-10",
+"ndvi": 0.756,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"area_kind": "field",
+"date": "2026-08-26",
+"ndvi": 0.802,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"area_kind": "field",
+"date": "2026-09-11",
+"ndvi": 0.817,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"area_kind": "field",
+"date": "2026-09-27",
+"ndvi": 0.823,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"area_kind": "field",
+"date": "2026-10-13",
+"ndvi": 0.818,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"area_kind": "field",
+"date": "2026-10-29",
+"ndvi": 0.834,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"area_kind": "field",
+"date": "2026-11-14",
+"ndvi": 0.838,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "06a72059-6b91-57d8-bbcf-29b5abc8b064",
+"area_kind": "field",
+"date": "2026-11-30",
+"ndvi": 0.819,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"area_kind": "field",
+"date": "2026-04-20",
+"ndvi": 0.357,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"area_kind": "field",
+"date": "2026-05-06",
+"ndvi": 0.406,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"area_kind": "field",
+"date": "2026-05-22",
+"ndvi": 0.503,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"area_kind": "field",
+"date": "2026-06-07",
+"ndvi": 0.569,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"area_kind": "field",
+"date": "2026-06-23",
+"ndvi": 0.646,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"area_kind": "field",
+"date": "2026-07-09",
+"ndvi": 0.695,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"area_kind": "field",
+"date": "2026-07-25",
+"ndvi": 0.722,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"area_kind": "field",
+"date": "2026-08-10",
+"ndvi": 0.764,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"area_kind": "field",
+"date": "2026-08-26",
+"ndvi": 0.804,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"area_kind": "field",
+"date": "2026-09-11",
+"ndvi": 0.795,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"area_kind": "field",
+"date": "2026-09-27",
+"ndvi": 0.818,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"area_kind": "field",
+"date": "2026-10-13",
+"ndvi": 0.807,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"area_kind": "field",
+"date": "2026-10-29",
+"ndvi": 0.805,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"area_kind": "field",
+"date": "2026-11-14",
+"ndvi": 0.802,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "4c1e48a0-2b6d-5d13-9b37-e894b737b3df",
+"area_kind": "field",
+"date": "2026-11-30",
+"ndvi": 0.831,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"area_kind": "field",
+"date": "2026-04-20",
+"ndvi": 0.235,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"area_kind": "field",
+"date": "2026-05-06",
+"ndvi": 0.329,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"area_kind": "field",
+"date": "2026-05-22",
+"ndvi": 0.422,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"area_kind": "field",
+"date": "2026-06-07",
+"ndvi": 0.524,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"area_kind": "field",
+"date": "2026-06-23",
+"ndvi": 0.568,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"area_kind": "field",
+"date": "2026-07-09",
+"ndvi": 0.651,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"area_kind": "field",
+"date": "2026-07-25",
+"ndvi": 0.713,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"area_kind": "field",
+"date": "2026-08-10",
+"ndvi": 0.773,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"area_kind": "field",
+"date": "2026-08-26",
+"ndvi": 0.805,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"area_kind": "field",
+"date": "2026-09-11",
+"ndvi": 0.828,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"area_kind": "field",
+"date": "2026-09-27",
+"ndvi": 0.811,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"area_kind": "field",
+"date": "2026-10-13",
+"ndvi": 0.752,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"area_kind": "field",
+"date": "2026-10-29",
+"ndvi": 0.621,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"area_kind": "field",
+"date": "2026-11-14",
+"ndvi": 0.514,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "44c995be-229e-563b-b362-6b4b51d474aa",
+"area_kind": "field",
+"date": "2026-11-30",
+"ndvi": 0.388,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "adbe4652-abb1-55b9-9628-1ad3968fc736",
+"area_kind": "field",
+"date": "2026-04-20",
+"ndvi": 0.286,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "adbe4652-abb1-55b9-9628-1ad3968fc736",
+"area_kind": "field",
+"date": "2026-05-06",
+"ndvi": 0.35,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "adbe4652-abb1-55b9-9628-1ad3968fc736",
+"area_kind": "field",
+"date": "2026-05-22",
+"ndvi": 0.413,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "adbe4652-abb1-55b9-9628-1ad3968fc736",
+"area_kind": "field",
+"date": "2026-06-07",
+"ndvi": 0.471,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "adbe4652-abb1-55b9-9628-1ad3968fc736",
+"area_kind": "field",
+"date": "2026-06-23",
+"ndvi": 0.535,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "adbe4652-abb1-55b9-9628-1ad3968fc736",
+"area_kind": "field",
+"date": "2026-07-09",
+"ndvi": 0.586,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "adbe4652-abb1-55b9-9628-1ad3968fc736",
+"area_kind": "field",
+"date": "2026-07-25",
+"ndvi": 0.614,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "adbe4652-abb1-55b9-9628-1ad3968fc736",
+"area_kind": "field",
+"date": "2026-08-10",
+"ndvi": 0.637,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "adbe4652-abb1-55b9-9628-1ad3968fc736",
+"area_kind": "field",
+"date": "2026-08-26",
+"ndvi": 0.677,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "adbe4652-abb1-55b9-9628-1ad3968fc736",
+"area_kind": "field",
+"date": "2026-09-11",
+"ndvi": 0.69,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "adbe4652-abb1-55b9-9628-1ad3968fc736",
+"area_kind": "field",
+"date": "2026-09-27",
+"ndvi": 0.703,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "adbe4652-abb1-55b9-9628-1ad3968fc736",
+"area_kind": "field",
+"date": "2026-10-13",
+"ndvi": 0.718,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "adbe4652-abb1-55b9-9628-1ad3968fc736",
+"area_kind": "field",
+"date": "2026-10-29",
+"ndvi": 0.708,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "adbe4652-abb1-55b9-9628-1ad3968fc736",
+"area_kind": "field",
+"date": "2026-11-14",
+"ndvi": 0.701,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "adbe4652-abb1-55b9-9628-1ad3968fc736",
+"area_kind": "field",
+"date": "2026-11-30",
+"ndvi": 0.705,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "e6224a61-2c0f-511b-9135-21713f88d9db",
+"area_kind": "field",
+"date": "2026-04-20",
+"ndvi": 0.357,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "e6224a61-2c0f-511b-9135-21713f88d9db",
+"area_kind": "field",
+"date": "2026-05-06",
+"ndvi": 0.387,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "e6224a61-2c0f-511b-9135-21713f88d9db",
+"area_kind": "field",
+"date": "2026-05-22",
+"ndvi": 0.474,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "e6224a61-2c0f-511b-9135-21713f88d9db",
+"area_kind": "field",
+"date": "2026-06-07",
+"ndvi": 0.52,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "e6224a61-2c0f-511b-9135-21713f88d9db",
+"area_kind": "field",
+"date": "2026-06-23",
+"ndvi": 0.571,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "e6224a61-2c0f-511b-9135-21713f88d9db",
+"area_kind": "field",
+"date": "2026-07-09",
+"ndvi": 0.609,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "e6224a61-2c0f-511b-9135-21713f88d9db",
+"area_kind": "field",
+"date": "2026-07-25",
+"ndvi": 0.629,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "e6224a61-2c0f-511b-9135-21713f88d9db",
+"area_kind": "field",
+"date": "2026-08-10",
+"ndvi": 0.658,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "e6224a61-2c0f-511b-9135-21713f88d9db",
+"area_kind": "field",
+"date": "2026-08-26",
+"ndvi": 0.667,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "e6224a61-2c0f-511b-9135-21713f88d9db",
+"area_kind": "field",
+"date": "2026-09-11",
+"ndvi": 0.701,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "e6224a61-2c0f-511b-9135-21713f88d9db",
+"area_kind": "field",
+"date": "2026-09-27",
+"ndvi": 0.682,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "e6224a61-2c0f-511b-9135-21713f88d9db",
+"area_kind": "field",
+"date": "2026-10-13",
+"ndvi": 0.683,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "e6224a61-2c0f-511b-9135-21713f88d9db",
+"area_kind": "field",
+"date": "2026-10-29",
+"ndvi": 0.688,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "e6224a61-2c0f-511b-9135-21713f88d9db",
+"area_kind": "field",
+"date": "2026-11-14",
+"ndvi": 0.686,
+"cloud": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"area_id": "e6224a61-2c0f-511b-9135-21713f88d9db",
+"area_kind": "field",
+"date": "2026-11-30",
+"ndvi": 0.694,
+"cloud": 2
+}
+],
+"livestock_groups": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "0c9843ba-b3a0-5914-9d02-09933dffbcb9",
+"name": "Merino ewes",
+"species": "sheep",
+"breed": "Merino",
+"class": "ewes",
+"quantity": 420,
+"camp_id": "012c295e-a078-52e7-93a9-a4950ad81592",
+"tag": "Blue ear tag",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "deb490d0-8acb-59d3-b5bb-52e299578577",
+"name": "Merino rams",
+"species": "sheep",
+"breed": "Merino",
+"class": "rams",
+"quantity": 10,
+"camp_id": "f60ab73b-9066-58bc-9987-2d99688865a8",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "99fc6078-12f1-5ae0-96c2-ac8a1b33b93e",
+"name": "Lambs 2026",
+"species": "sheep",
+"breed": "Merino",
+"class": "lambs",
+"quantity": 365,
+"field_id": "e6224a61-2c0f-511b-9135-21713f88d9db",
+"tag": "Yellow ear tag",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "6285cd92-0224-50b9-9992-2a8d4c04fdbf",
+"name": "Bonsmara cows",
+"species": "cattle",
+"breed": "Bonsmara",
+"class": "cows",
+"quantity": 60,
+"camp_id": "7a31c84a-269d-5672-8366-80101c49fcc4",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "c3045427-b6d3-5d62-92a9-3f145fd78a5e",
+"name": "Bonsmara bulls",
+"species": "cattle",
+"breed": "Bonsmara",
+"class": "bulls",
+"quantity": 3,
+"camp_id": "f60ab73b-9066-58bc-9987-2d99688865a8",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "f9a474e8-7f16-5987-ad60-671b1491b720",
+"name": "Calves 2026",
+"species": "cattle",
+"breed": "Bonsmara",
+"class": "calves",
+"quantity": 48,
+"camp_id": "7a31c84a-269d-5672-8366-80101c49fcc4",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"animal_events": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "57716839-ce76-5342-a077-f50e685cc199",
+"group_id": "0c9843ba-b3a0-5914-9d02-09933dffbcb9",
+"type": "dosing",
+"date": "2026-11-05",
+"quantity": 420,
+"product": "Ivomec",
+"next_due": "2027-02-05",
+"created_by": "1bf240ef-c92b-5af1-8c83-453f92c338a3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "4e3bdca3-4151-511f-ae3a-11e023ed3620",
+"group_id": "0c9843ba-b3a0-5914-9d02-09933dffbcb9",
+"type": "vaccination",
+"date": "2026-10-20",
+"quantity": 420,
+"product": "Multivax P",
+"next_due": "2027-10-20",
+"created_by": "1bf240ef-c92b-5af1-8c83-453f92c338a3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "8102010f-69be-5c34-be8f-e7d85c1391d9",
+"group_id": "99fc6078-12f1-5ae0-96c2-ac8a1b33b93e",
+"type": "weighing",
+"date": "2026-11-28",
+"quantity": 365,
+"weight_kg": 34.5,
+"created_by": "1bf240ef-c92b-5af1-8c83-453f92c338a3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "ffef4673-6a71-5c5d-9352-aaa3894b403a",
+"group_id": "99fc6078-12f1-5ae0-96c2-ac8a1b33b93e",
+"type": "sale",
+"date": "2026-10-15",
+"quantity": 120,
+"notes": "120 lambs to the abattoir, see sales.",
+"created_by": "1bf240ef-c92b-5af1-8c83-453f92c338a3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "a1461bfb-3454-50e9-b542-8868be0b666b",
+"group_id": "99fc6078-12f1-5ae0-96c2-ac8a1b33b93e",
+"type": "birth",
+"date": "2026-06-20",
+"quantity": 485,
+"created_by": "1bf240ef-c92b-5af1-8c83-453f92c338a3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "4bc6f2d0-15ba-5f7b-8d6e-502c20798cf6",
+"group_id": "6285cd92-0224-50b9-9992-2a8d4c04fdbf",
+"type": "dosing",
+"date": "2026-11-12",
+"quantity": 60,
+"product": "Dectomax pour-on",
+"next_due": "2026-12-12",
+"created_by": "1bf240ef-c92b-5af1-8c83-453f92c338a3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "cf5efcbe-3d2d-59e7-981e-c06fb008769f",
+"group_id": "f9a474e8-7f16-5987-ad60-671b1491b720",
+"type": "birth",
+"date": "2026-09-25",
+"quantity": 50,
+"created_by": "1bf240ef-c92b-5af1-8c83-453f92c338a3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "8893fbc4-d725-5220-b039-1a853a28711e",
+"group_id": "f9a474e8-7f16-5987-ad60-671b1491b720",
+"type": "death",
+"date": "2026-10-02",
+"quantity": 2,
+"notes": "Two calves lost in the cold front.",
+"created_by": "1bf240ef-c92b-5af1-8c83-453f92c338a3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "0d171615-e3fe-5b46-94b4-38b1366e7596",
+"group_id": "6285cd92-0224-50b9-9992-2a8d4c04fdbf",
+"type": "vaccination",
+"date": "2026-08-01",
+"quantity": 60,
+"product": "Lumpy skin",
+"next_due": "2027-08-01",
+"created_by": "1bf240ef-c92b-5af1-8c83-453f92c338a3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "51d7e80a-639f-51a3-8f92-e6b6f56bfa8d",
+"group_id": "99fc6078-12f1-5ae0-96c2-ac8a1b33b93e",
+"type": "moved",
+"date": "2026-11-01",
+"quantity": 365,
+"from_camp_id": "012c295e-a078-52e7-93a9-a4950ad81592",
+"to_field_id": "e6224a61-2c0f-511b-9135-21713f88d9db",
+"notes": "Weaned onto the pasture.",
+"created_by": "1bf240ef-c92b-5af1-8c83-453f92c338a3"
+}
+],
+"breeding_plans": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "12bbfde8-4f76-5842-a123-e7bdfc1f56ac",
+"group_id": "0c9843ba-b3a0-5914-9d02-09933dffbcb9",
+"joining_start_date": "2026-11-15",
+"joining_end_date": "2026-12-20",
+"gestation_days": 150,
+"expected_birth_start": "2027-04-14",
+"expected_birth_end": "2027-05-19",
+"males_used": 8,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "ec7e1d44-6628-57eb-bb1a-04f786b4eb8d",
+"group_id": "6285cd92-0224-50b9-9992-2a8d4c04fdbf",
+"joining_start_date": "2026-12-01",
+"joining_end_date": "2027-02-28",
+"gestation_days": 283,
+"expected_birth_start": "2027-09-10",
+"expected_birth_end": "2027-12-07",
+"males_used": 3,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"shearing_plans": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "f495e3c3-a834-57df-b764-d3b8243570d6",
+"group_id": "0c9843ba-b3a0-5914-9d02-09933dffbcb9",
+"planned_date": "2026-08-20",
+"done_date": "2026-08-22",
+"kg_wool": 1890,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "93642951-9c5b-5f74-88e2-8ff38286b1fa",
+"group_id": "0c9843ba-b3a0-5914-9d02-09933dffbcb9",
+"planned_date": "2027-02-15",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"head_counts": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "6ea341d5-5fd6-5b8e-9352-37caa8c7cea7",
+"group_id": "0c9843ba-b3a0-5914-9d02-09933dffbcb9",
+"date": "2026-12-01",
+"counted": 418,
+"expected": 420,
+"camp_id": "012c295e-a078-52e7-93a9-a4950ad81592",
+"notes": "Two short: check the river fence.",
+"created_by": "1bf240ef-c92b-5af1-8c83-453f92c338a3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "d56904c5-8912-575b-81ab-7f6cd5d72f66",
+"group_id": "6285cd92-0224-50b9-9992-2a8d4c04fdbf",
+"date": "2026-12-01",
+"counted": 60,
+"expected": 60,
+"camp_id": "7a31c84a-269d-5672-8366-80101c49fcc4",
+"created_by": "1bf240ef-c92b-5af1-8c83-453f92c338a3"
+}
+],
+"pasture_tests": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "9010dd7d-3267-5be2-9a11-6157b4fa7bd4",
+"camp_id": "7a31c84a-269d-5672-8366-80101c49fcc4",
+"date": "2026-09-10",
+"protein_pct": 7.5,
+"phosphorus_pct": 0.11,
+"calcium_pct": 0.4,
+"magnesium_pct": 0.18,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"mineral_advice_rules": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "f1023042-b621-527e-89e7-fb3fa1842ecc",
+"species": "any",
+"nutrient": "phosphorus_pct",
+"comparison": "below",
+"threshold": 0.15,
+"suggestion": "Give a phosphate lick.",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"tasks": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "dc8723bb-b9e8-5e21-9ade-9aeaacdeb499",
+"title": "Check river fence: two ewes short",
+"due_date": "2026-12-10",
+"type": "general",
+"camp_id": "7a31c84a-269d-5672-8366-80101c49fcc4",
+"assigned_to": "1bf240ef-c92b-5af1-8c83-453f92c338a3",
+"status": "open",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "78a4490b-bc9f-5220-8040-232fc98abf7e",
+"title": "Harvest Land 1 – Windmill",
+"due_date": "2026-12-14",
+"type": "harvest",
+"field_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"assigned_to": "abede045-6eb0-5798-855e-ac3670154357",
+"status": "open",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "f813bb45-e13a-5df4-abe4-b8964acae67a",
+"title": "Pour-on for the cows",
+"due_date": "2026-12-12",
+"type": "general",
+"group_id": "6285cd92-0224-50b9-9992-2a8d4c04fdbf",
+"assigned_to": "1bf240ef-c92b-5af1-8c83-453f92c338a3",
+"status": "open",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "e2a2c01d-1dd2-5c3b-9b84-175b07449775",
+"title": "Service the John tractor (500 h)",
+"due_date": "2026-12-18",
+"type": "general",
+"assigned_to": "abede045-6eb0-5798-855e-ac3670154357",
+"status": "open",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "cfa9eb91-0a1a-5934-977a-d1e1471223dd",
+"title": "Clean the troughs in Camp A",
+"due_date": "2026-12-08",
+"type": "general",
+"camp_id": "012c295e-a078-52e7-93a9-a4950ad81592",
+"assigned_to": "0a50be36-d722-57a0-9b35-84a9bd89f090",
+"status": "open",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "5603b37a-1c3b-5493-b0ea-3be1fa745789",
+"title": "Harvest Land 2 – Long land",
+"due_date": "2026-11-16",
+"type": "harvest",
+"field_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"assigned_to": "abede045-6eb0-5798-855e-ac3670154357",
+"status": "done",
+"done_at": "2026-11-16T15:00:00Z",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "6066e01c-78e2-5a6c-960b-f39f0bfc6ac5",
+"title": "Weigh the lambs",
+"due_date": "2026-11-28",
+"type": "general",
+"group_id": "99fc6078-12f1-5ae0-96c2-ac8a1b33b93e",
+"assigned_to": "1bf240ef-c92b-5af1-8c83-453f92c338a3",
+"status": "done",
+"done_at": "2026-11-28T15:00:00Z",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"rain_readings": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "9bb8a58f-801b-5164-a040-66a07b1d278e",
+"date": "2026-01-11",
+"mm": 8.0,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "3b68a53d-e4c0-551c-86e3-6482ec90d603",
+"date": "2026-01-24",
+"mm": 5.0,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "80a7dc49-04c3-5928-b86e-e52e8aa20f69",
+"date": "2026-02-11",
+"mm": 6.0,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "83430864-0cdd-5d02-922d-89a182a74f41",
+"date": "2026-02-24",
+"mm": 3.0,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "78df4dad-1c5f-51a6-a475-efaaff117aa5",
+"date": "2026-03-11",
+"mm": 13.0,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "fa20ae90-8977-59d5-9217-77a26ef64dd7",
+"date": "2026-03-24",
+"mm": 10.0,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "61af71eb-bfa8-55f6-a818-08bad017bae6",
+"date": "2026-04-05",
+"mm": 14.7,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "a8b425c8-fee0-5032-9f58-3eb3b1b8c8b3",
+"date": "2026-04-14",
+"mm": 11.7,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "d01df780-8a5d-57d5-abe9-5622ba224adc",
+"date": "2026-04-23",
+"mm": 11.7,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "d5c57590-f491-55eb-9f5d-08f9efa1b210",
+"date": "2026-05-05",
+"mm": 22.3,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "09546bd4-9152-5945-a225-97529ab32cef",
+"date": "2026-05-14",
+"mm": 19.3,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "11215a77-b71b-562c-91d9-960dd943447c",
+"date": "2026-05-23",
+"mm": 19.3,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "efe56816-3835-585f-952f-40b37c51adfb",
+"date": "2026-06-05",
+"mm": 26.7,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "88e0992b-89bd-58ec-a02c-4b23879ec857",
+"date": "2026-06-14",
+"mm": 23.7,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "79f983ac-3792-5721-a994-558fedc23e04",
+"date": "2026-06-23",
+"mm": 23.7,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "1735fa72-9e55-5c4a-86e7-056cc6446d16",
+"date": "2026-07-05",
+"mm": 25.0,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "678f023f-8c00-520f-a40d-9465a7be2211",
+"date": "2026-07-14",
+"mm": 22.0,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "32df594b-3a37-592a-b3b8-8ff33bfb7424",
+"date": "2026-07-23",
+"mm": 22.0,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "5dcf8e59-78dc-5336-8f22-5730227db8b1",
+"date": "2026-08-05",
+"mm": 21.3,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "59d2b312-a0e5-59fa-8eca-62c201227686",
+"date": "2026-08-14",
+"mm": 18.3,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "0a6d06a6-8295-5829-9127-effced95219e",
+"date": "2026-08-23",
+"mm": 18.3,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "fb385cc9-b847-580f-b26c-15bb713a2131",
+"date": "2026-09-05",
+"mm": 15.7,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "816cf212-9b69-5fa7-adb9-8cd508b60afa",
+"date": "2026-09-14",
+"mm": 12.7,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "5fe909df-4e37-57d9-98af-4a3f6419401f",
+"date": "2026-09-23",
+"mm": 12.7,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "b65dda0a-e3cc-5630-963e-7b31be5ecd0c",
+"date": "2026-10-11",
+"mm": 15.5,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "a3b8aef9-bc9a-57dd-baf2-9fd5db86bd13",
+"date": "2026-10-24",
+"mm": 12.5,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "e0ea58bd-a0cb-56ae-9663-676257143a5b",
+"date": "2026-11-11",
+"mm": 10.0,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "04a42add-ceb1-5d88-b21c-3fd0e1aa49f1",
+"date": "2026-11-24",
+"mm": 7.0,
+"gauge": "House",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+}
+],
+"water_points": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "53730ba9-d367-5a1b-9ee9-7801002b7e95",
+"kind": "borehole",
+"name": "Borehole at the house",
+"lat": -34.457567567567565,
+"lng": 19.924369493301395,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"depth_m": 90,
+"sensor_kind": "pressure",
+"sensor_id": "REF-BH-1"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "1ddccbaf-0723-5061-b709-b0284f7904b2",
+"kind": "tank",
+"name": "Hill tank",
+"lat": -34.45801801801802,
+"lng": 19.93310847990418,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"capacity_litres": 20000,
+"stand_m": 2,
+"height_m": 210,
+"check_every_days": 7
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "20d92908-7b35-5e59-8f53-9740b1f9d604",
+"kind": "dam",
+"name": "Big dam",
+"lat": -34.44477477477477,
+"lng": 19.946763146471035,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"capacity_litres": 3000000
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "bd8450e7-d78e-582a-9a08-8300a68fdbf2",
+"kind": "trough",
+"name": "Trough Camp A",
+"lat": -34.45351351351351,
+"lng": 19.925461866626744,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"capacity_litres": 1500,
+"check_every_days": 3
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "43ba8205-2f22-5996-82cb-f4eed70f8a40",
+"kind": "trough",
+"name": "Trough Camp B",
+"lat": -34.454414414414416,
+"lng": 19.93529322655488,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"capacity_litres": 1500,
+"check_every_days": 3
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "9a4af67f-84ff-5428-ae12-aa9d627277f2",
+"kind": "valve",
+"name": "Valve at the kraal",
+"lat": -34.45531531531531,
+"lng": 19.928738986602788,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"notes": "Close the left handle to send all water to Camp B."
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "468bcaa8-de45-5f34-bc22-2b14af88608b",
+"kind": "windpump",
+"name": "Windpump Camp C",
+"lat": -34.45351351351351,
+"lng": 19.94512458648301,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"depth_m": 40
+}
+],
+"water_checks": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "34c0ffdc-f4ba-5a7f-9610-a375871e70e4",
+"water_point_id": "1ddccbaf-0723-5061-b709-b0284f7904b2",
+"date": "2026-12-08",
+"status": "ok",
+"level_pct": 80,
+"source": "manual",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "3588eb37-5768-52e9-87bf-8156e0706861",
+"water_point_id": "20d92908-7b35-5e59-8f53-9740b1f9d604",
+"date": "2026-12-05",
+"status": "low",
+"level_pct": 35,
+"source": "manual",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "5e117f89-2798-5ed6-a3b8-179444574213",
+"water_point_id": "bd8450e7-d78e-582a-9a08-8300a68fdbf2",
+"date": "2026-12-08",
+"status": "ok",
+"level_pct": 90,
+"source": "manual",
+"created_by": "1bf240ef-c92b-5af1-8c83-453f92c338a3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "2d7f3a6c-3f3a-5e5c-8d2d-99934395e1ae",
+"water_point_id": "43ba8205-2f22-5996-82cb-f4eed70f8a40",
+"date": "2026-12-07",
+"status": "broken",
+"level_pct": 10,
+"source": "manual",
+"notes": "Float valve stuck.",
+"created_by": "1bf240ef-c92b-5af1-8c83-453f92c338a3"
+}
+],
+"water_pipes": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "2df0e4f0-f715-5253-9dd4-b532aead2d01",
+"name": "Borehole to hill tank",
+"kind": "main",
+"diameter_mm": 50,
+"material": "50 mm HDPE",
+"line": {
+"type": "LineString",
+"coordinates": [
+[
+19.924369,
+-34.457568
+],
+[
+19.933108,
+-34.458018
+]
+]
+},
+"from_point_id": "53730ba9-d367-5a1b-9ee9-7801002b7e95",
+"to_point_id": "1ddccbaf-0723-5061-b709-b0284f7904b2",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "beffced3-e842-577c-bd0f-34115049a8d9",
+"name": "Tank to troughs",
+"kind": "branch",
+"diameter_mm": 32,
+"material": "32 mm HDPE",
+"line": {
+"type": "LineString",
+"coordinates": [
+[
+19.933108,
+-34.458018
+],
+[
+19.928739,
+-34.455315
+],
+[
+19.925462,
+-34.453514
+]
+]
+},
+"from_point_id": "1ddccbaf-0723-5061-b709-b0284f7904b2",
+"to_point_id": "bd8450e7-d78e-582a-9a08-8300a68fdbf2",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "5a929ad1-aad4-5489-9961-aa90c5f99737",
+"name": "Valve to Camp B",
+"kind": "branch",
+"diameter_mm": 32,
+"material": "32 mm HDPE",
+"line": {
+"type": "LineString",
+"coordinates": [
+[
+19.928739,
+-34.455315
+],
+[
+19.935293,
+-34.454414
+]
+]
+},
+"from_point_id": "9a4af67f-84ff-5428-ae12-aa9d627277f2",
+"to_point_id": "43ba8205-2f22-5996-82cb-f4eed70f8a40",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"map_pins": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "31232c17-e1e1-5845-8ec3-7f4e0d9dbd94",
+"kind": "fence",
+"title": "Fence down at the river",
+"lat": -34.457837837837836,
+"lng": 19.93420085322953,
+"notes": "Two poles out after the rain.",
+"created_by": "1bf240ef-c92b-5af1-8c83-453f92c338a3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "44258cf7-26a2-54ef-91a4-def993fe7c7c",
+"kind": "erosion",
+"title": "Wash-away in Land 5",
+"lat": -34.449009009009,
+"lng": 19.923277119976046,
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "1224930b-d2b3-5570-aee0-71a7d963d537",
+"kind": "weeds",
+"title": "Ryegrass patch",
+"lat": -34.442702702702704,
+"lng": 19.930923733253486,
+"resolved_at": "2026-07-01T10:00:00Z",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+}
+],
+"vehicles": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "684742f7-d31b-5a7f-afb6-0ec8d36f9738",
+"name": "Green tractor 6R",
+"kind": "tractor",
+"meter": "hours",
+"service_interval": 500,
+"registration": "REF 001",
+"fuel_item_id": "b92ed6f6-c47a-567d-a6b5-30cb9de9912b",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "77014693-0c63-50c3-b9a7-e26c4eb85cd7",
+"name": "Small tractor",
+"kind": "tractor",
+"meter": "hours",
+"service_interval": 250,
+"fuel_item_id": "b92ed6f6-c47a-567d-a6b5-30cb9de9912b",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "272074b4-7e71-5b41-9327-aa3449852c47",
+"name": "Farm bakkie",
+"kind": "bakkie",
+"meter": "km",
+"service_interval": 15000,
+"registration": "REF 123 WP",
+"fuel_item_id": "b92ed6f6-c47a-567d-a6b5-30cb9de9912b",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "4bc88dc0-52d8-5ed1-a886-5c3c2ce27e54",
+"name": "Combine harvester",
+"kind": "harvester",
+"meter": "hours",
+"service_interval": 300,
+"fuel_item_id": "b92ed6f6-c47a-567d-a6b5-30cb9de9912b",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"vehicle_logs": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "7c333d1c-c788-55eb-87d5-4a219cdc8bc6",
+"vehicle_id": "684742f7-d31b-5a7f-afb6-0ec8d36f9738",
+"kind": "fuel",
+"date": "2026-09-01",
+"litres": 180,
+"reading": 4160,
+"from_store": true,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "93b1525e-b411-50c6-b940-4e9620a7ec01",
+"vehicle_id": "684742f7-d31b-5a7f-afb6-0ec8d36f9738",
+"kind": "fuel",
+"date": "2026-09-25",
+"litres": 180,
+"reading": 4200,
+"from_store": true,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "4e913287-56db-59de-9d7a-502d8e1bce34",
+"vehicle_id": "684742f7-d31b-5a7f-afb6-0ec8d36f9738",
+"kind": "fuel",
+"date": "2026-10-19",
+"litres": 180,
+"reading": 4240,
+"from_store": true,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "608d2ea3-5cdf-554e-a9d2-d067237d779a",
+"vehicle_id": "684742f7-d31b-5a7f-afb6-0ec8d36f9738",
+"kind": "fuel",
+"date": "2026-11-12",
+"litres": 180,
+"reading": 4280,
+"from_store": true,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "29cf6809-9271-50ca-8b58-b0f40dc9b31f",
+"vehicle_id": "272074b4-7e71-5b41-9327-aa3449852c47",
+"kind": "fuel",
+"date": "2026-09-02",
+"litres": 150,
+"reading": 87100,
+"from_store": true,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "7dfcec5b-2b1b-511a-8b19-82a8019becd1",
+"vehicle_id": "272074b4-7e71-5b41-9327-aa3449852c47",
+"kind": "fuel",
+"date": "2026-09-26",
+"litres": 150,
+"reading": 88000,
+"from_store": true,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "d9355d01-e85a-5f9e-a300-556d9e53881c",
+"vehicle_id": "272074b4-7e71-5b41-9327-aa3449852c47",
+"kind": "fuel",
+"date": "2026-10-20",
+"litres": 150,
+"reading": 88900,
+"from_store": true,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "2b0bb5b0-32eb-54a2-ae21-0e5498045fa0",
+"vehicle_id": "272074b4-7e71-5b41-9327-aa3449852c47",
+"kind": "fuel",
+"date": "2026-11-13",
+"litres": 150,
+"reading": 89800,
+"from_store": true,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "cb569082-b7e7-5674-8c4e-7ea6b4a4714a",
+"vehicle_id": "4bc88dc0-52d8-5ed1-a886-5c3c2ce27e54",
+"kind": "fuel",
+"date": "2026-09-03",
+"litres": 120,
+"reading": 1520,
+"from_store": true,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "60acf0df-c461-5cd8-82b9-68271769453d",
+"vehicle_id": "4bc88dc0-52d8-5ed1-a886-5c3c2ce27e54",
+"kind": "fuel",
+"date": "2026-09-27",
+"litres": 120,
+"reading": 1560,
+"from_store": true,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "372d40ac-7988-5afb-8525-6f0eb292f3f0",
+"vehicle_id": "4bc88dc0-52d8-5ed1-a886-5c3c2ce27e54",
+"kind": "fuel",
+"date": "2026-10-21",
+"litres": 120,
+"reading": 1600,
+"from_store": true,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "6f65aa31-6d32-5dac-85c4-a9cbc729ca75",
+"vehicle_id": "4bc88dc0-52d8-5ed1-a886-5c3c2ce27e54",
+"kind": "fuel",
+"date": "2026-11-14",
+"litres": 120,
+"reading": 1640,
+"from_store": true,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "512d0df2-ed95-5879-a670-1c8d9c90c153",
+"vehicle_id": "77014693-0c63-50c3-b9a7-e26c4eb85cd7",
+"kind": "fuel",
+"date": "2026-09-04",
+"litres": 90,
+"reading": 2250,
+"from_store": true,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "b65421f3-da78-57e9-b5dd-8a5d1606fec6",
+"vehicle_id": "77014693-0c63-50c3-b9a7-e26c4eb85cd7",
+"kind": "fuel",
+"date": "2026-09-28",
+"litres": 90,
+"reading": 2290,
+"from_store": true,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "a9cb0150-199e-5107-a22e-ec6a79fe6231",
+"vehicle_id": "77014693-0c63-50c3-b9a7-e26c4eb85cd7",
+"kind": "fuel",
+"date": "2026-10-22",
+"litres": 90,
+"reading": 2330,
+"from_store": true,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "e9be7ea2-82ad-5c0a-9f6d-ee9201728659",
+"vehicle_id": "77014693-0c63-50c3-b9a7-e26c4eb85cd7",
+"kind": "fuel",
+"date": "2026-11-15",
+"litres": 90,
+"reading": 2370,
+"from_store": true,
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "99e9efd0-bf05-52e3-a084-8b0bc079965d",
+"vehicle_id": "684742f7-d31b-5a7f-afb6-0ec8d36f9738",
+"kind": "service",
+"date": "2026-07-10",
+"reading": 3800,
+"notes": "500-hour service: oil and filters.",
+"created_by": "abede045-6eb0-5798-855e-ac3670154357"
+}
+],
+"farm_assets": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "f8701565-df13-5a0a-8b0c-611457e360e1",
+"name": "Green tractor 6R",
+"kind": "tractor",
+"vehicle_id": "684742f7-d31b-5a7f-afb6-0ec8d36f9738",
+"bought_on": "2024-08-01",
+"cost": 1450000,
+"method": "12b"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "2e6a9482-261c-5e0e-a1d7-f11a0af4af8d",
+"name": "Combine harvester",
+"kind": "tractor",
+"vehicle_id": "4bc88dc0-52d8-5ed1-a886-5c3c2ce27e54",
+"bought_on": "2022-10-15",
+"cost": 2100000,
+"method": "12b"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "3d95b79b-210d-5615-a470-4bdb2bb5179f",
+"name": "Planter 6 m",
+"kind": "implement",
+"bought_on": "2025-03-20",
+"cost": 380000,
+"method": "12b"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "d931f747-6131-506c-b250-2187c139c434",
+"name": "Boom sprayer",
+"kind": "implement",
+"bought_on": "2026-05-02",
+"cost": 265000,
+"method": "12b"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "1a722c6f-6f98-51ad-91a0-cd711a2754d4",
+"name": "Farm bakkie",
+"kind": "vehicle",
+"vehicle_id": "272074b4-7e71-5b41-9327-aa3449852c47",
+"bought_on": "2023-06-01",
+"cost": 520000,
+"method": "straight",
+"years": 5
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "7b4b6e7a-7568-5bb3-8e4e-f11effc82028",
+"name": "Implement shed",
+"kind": "building",
+"bought_on": "2021-09-01",
+"cost": 640000,
+"method": "straight",
+"years": 20
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "eeca6744-48af-55f4-8b08-523e82cc5079",
+"name": "Chainsaw",
+"kind": "other",
+"bought_on": "2026-06-11",
+"cost": 6200,
+"method": "small"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "dfa4550d-9180-5355-855b-db50e3c8af1d",
+"name": "Old disc harrow",
+"kind": "implement",
+"bought_on": "2019-02-01",
+"cost": 90000,
+"method": "12b",
+"sold_on": "2026-05-10",
+"sold_for": 35000
+}
+],
+"customers": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "089902e9-af89-581b-9990-3f9de4a6c854",
+"name": "Example Grain Co-op",
+"contact_person": "Grain desk",
+"email": "grain@example.com",
+"phone": "000 000 0000",
+"vat_number": "4999999999",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "b84e4afa-ada4-5870-81c9-a37f39be2baa",
+"name": "Example Wool Brokers",
+"contact_person": "Wool office",
+"email": "wool@example.com",
+"phone": "000 000 0000",
+"vat_number": "4999999999",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "abdf007c-e14a-5a75-b192-e7a2bb352857",
+"name": "Example Abattoir",
+"contact_person": "Buying office",
+"email": "buy@example.com",
+"phone": "000 000 0000",
+"vat_number": "4999999999",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"sales": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "5daf675c-5652-51ab-816c-e58cafe6a8e9",
+"customer_id": "089902e9-af89-581b-9990-3f9de4a6c854",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"date": "2025-12-10",
+"description": "Wheat 2025",
+"category": "crop_sale",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "e0d578ed-947a-533e-9068-bf0ce548bfb2",
+"customer_id": "089902e9-af89-581b-9990-3f9de4a6c854",
+"season_id": "622b371b-34bb-59e1-8481-6edf585e6696",
+"date": "2025-12-18",
+"description": "Canola 2025",
+"category": "crop_sale",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "d4ab23ee-8743-5103-baaf-9591a898d925",
+"customer_id": "b84e4afa-ada4-5870-81c9-a37f39be2baa",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"date": "2026-09-30",
+"description": "Wool clip 2026",
+"category": "wool",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "20de0233-7c94-5647-b0f7-0cf15649e1fd",
+"customer_id": "abdf007c-e14a-5a75-b192-e7a2bb352857",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"date": "2026-10-15",
+"description": "Lambs to the abattoir",
+"category": "livestock_sale",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "db170288-d9f0-58ac-80c2-7469064fc6bd",
+"customer_id": "089902e9-af89-581b-9990-3f9de4a6c854",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"date": "2026-11-25",
+"description": "Canola 2026",
+"category": "crop_sale",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "273f92fc-3e7a-5c6a-a2f2-bc80a95974cd",
+"customer_id": "089902e9-af89-581b-9990-3f9de4a6c854",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"date": "2026-12-04",
+"description": "Barley 2026",
+"category": "crop_sale",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"sale_items": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "760a3632-269f-5546-a335-7c0cd753df2d",
+"sale_id": "5daf675c-5652-51ab-816c-e58cafe6a8e9",
+"description": "Wheat B2",
+"quantity": 210,
+"unit": "t",
+"unit_price": 5600,
+"vat_applicable": true,
+"field_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "93941dd0-7167-57a1-9e07-b1217c21480d",
+"sale_id": "e0d578ed-947a-533e-9068-bf0ce548bfb2",
+"description": "Canola",
+"quantity": 70,
+"unit": "t",
+"unit_price": 8900,
+"vat_applicable": true,
+"field_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "1df1630d-a13e-5cc1-99d9-48d49b26e139",
+"sale_id": "d4ab23ee-8743-5103-baaf-9591a898d925",
+"description": "Merino wool, 19 micron",
+"quantity": 1890,
+"unit": "kg",
+"unit_price": 98,
+"vat_applicable": true,
+"group_id": "0c9843ba-b3a0-5914-9d02-09933dffbcb9",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "d579e03b-7978-5063-b347-e3353823a1fb",
+"sale_id": "20de0233-7c94-5647-b0f7-0cf15649e1fd",
+"description": "Lambs, 120 head",
+"quantity": 120,
+"unit": "head",
+"unit_price": 1650,
+"vat_applicable": true,
+"group_id": "99fc6078-12f1-5ae0-96c2-ac8a1b33b93e",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "0ccbf4ee-c8f2-5fb4-a10d-0594e78b0f46",
+"sale_id": "db170288-d9f0-58ac-80c2-7469064fc6bd",
+"description": "Canola",
+"quantity": 72,
+"unit": "t",
+"unit_price": 9100,
+"vat_applicable": true,
+"field_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "1eeec30d-2cb3-5101-a219-b201ef0b5ed5",
+"sale_id": "273f92fc-3e7a-5c6a-a2f2-bc80a95974cd",
+"description": "Malting barley",
+"quantity": 140,
+"unit": "t",
+"unit_price": 4900,
+"vat_applicable": true,
+"field_id": "c38ff7e5-0786-52f2-87ef-fa28a8bcf133",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"invoices": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "a14682be-4ab5-52bf-a9d4-adb6e62b063e",
+"sale_id": "5daf675c-5652-51ab-816c-e58cafe6a8e9",
+"customer_id": "089902e9-af89-581b-9990-3f9de4a6c854",
+"invoice_number": "REF-0001",
+"issue_date": "2025-12-10",
+"due_date": "2026-01-09",
+"status": "paid",
+"vat_rate": 0.15,
+"subtotal": 1176000,
+"vat_amount": 176400.0,
+"total": 1352400.0,
+"sent_at": "2025-12-10T10:00:00Z",
+"paid_at": "2025-12-31T09:00:00Z",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "385c58bc-127b-5ba5-bf08-b49e6334820c",
+"sale_id": "e0d578ed-947a-533e-9068-bf0ce548bfb2",
+"customer_id": "089902e9-af89-581b-9990-3f9de4a6c854",
+"invoice_number": "REF-0002",
+"issue_date": "2025-12-18",
+"due_date": "2026-01-17",
+"status": "paid",
+"vat_rate": 0.15,
+"subtotal": 623000,
+"vat_amount": 93450.0,
+"total": 716450.0,
+"sent_at": "2025-12-18T10:00:00Z",
+"paid_at": "2026-01-08T09:00:00Z",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "98fb9f1b-3182-5b6e-94ab-fb78483e7f3d",
+"sale_id": "d4ab23ee-8743-5103-baaf-9591a898d925",
+"customer_id": "b84e4afa-ada4-5870-81c9-a37f39be2baa",
+"invoice_number": "REF-0003",
+"issue_date": "2026-09-30",
+"due_date": "2026-10-30",
+"status": "paid",
+"vat_rate": 0.15,
+"subtotal": 185220,
+"vat_amount": 27783.0,
+"total": 213003.0,
+"sent_at": "2026-09-30T10:00:00Z",
+"paid_at": "2026-10-21T09:00:00Z",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "40a7fca1-b202-5f5f-b765-0247dc17bf17",
+"sale_id": "20de0233-7c94-5647-b0f7-0cf15649e1fd",
+"customer_id": "abdf007c-e14a-5a75-b192-e7a2bb352857",
+"invoice_number": "REF-0004",
+"issue_date": "2026-10-15",
+"due_date": "2026-11-14",
+"status": "paid",
+"vat_rate": 0.15,
+"subtotal": 198000,
+"vat_amount": 29700.0,
+"total": 227700.0,
+"sent_at": "2026-10-15T10:00:00Z",
+"paid_at": "2026-11-05T09:00:00Z",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "688ad8b6-892f-57af-b6a8-d497ba3d76a3",
+"sale_id": "db170288-d9f0-58ac-80c2-7469064fc6bd",
+"customer_id": "089902e9-af89-581b-9990-3f9de4a6c854",
+"invoice_number": "REF-0005",
+"issue_date": "2026-11-25",
+"due_date": "2026-12-25",
+"status": "sent",
+"vat_rate": 0.15,
+"subtotal": 655200,
+"vat_amount": 98280.0,
+"total": 753480.0,
+"sent_at": "2026-11-25T10:00:00Z",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "404553bf-881e-56d1-98de-55cff3e18edd",
+"sale_id": "273f92fc-3e7a-5c6a-a2f2-bc80a95974cd",
+"customer_id": "089902e9-af89-581b-9990-3f9de4a6c854",
+"invoice_number": "REF-0006",
+"issue_date": "2026-12-04",
+"due_date": "2027-01-03",
+"status": "sent",
+"vat_rate": 0.15,
+"subtotal": 686000,
+"vat_amount": 102900.0,
+"total": 788900.0,
+"sent_at": "2026-12-04T10:00:00Z",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"payments": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "3c950992-e750-5dc9-a6e6-9370347656fe",
+"invoice_id": "a14682be-4ab5-52bf-a9d4-adb6e62b063e",
+"date": "2025-12-31",
+"amount": 1352400.0,
+"method": "eft",
+"reference": "REF-0001",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "020b12b9-64bf-5f5c-9efe-5773894d5cc0",
+"invoice_id": "385c58bc-127b-5ba5-bf08-b49e6334820c",
+"date": "2026-01-08",
+"amount": 716450.0,
+"method": "eft",
+"reference": "REF-0002",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "aa91054c-6737-5bf4-9d7b-94a1f9685743",
+"invoice_id": "98fb9f1b-3182-5b6e-94ab-fb78483e7f3d",
+"date": "2026-10-21",
+"amount": 213003.0,
+"method": "eft",
+"reference": "REF-0003",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "f18b5b5e-8a53-5d81-880a-0da7782dd67f",
+"invoice_id": "40a7fca1-b202-5f5f-b765-0247dc17bf17",
+"date": "2026-11-05",
+"amount": 227700.0,
+"method": "eft",
+"reference": "REF-0004",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"staff": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "b37ae26b-cf67-5d58-9137-107db92044b2",
+"user_id": "0a50be36-d722-57a0-9b35-84a9bd89f090",
+"full_name": "Sipho Mokoena",
+"job_title": "Foreman",
+"phone": "000 000 0000",
+"employment_type": "permanent",
+"start_date": "2022-03-01",
+"work_days": [
+1,
+2,
+3,
+4,
+5
+],
+"annual_leave_days": 15,
+"sick_leave_days": 10,
+"family_leave_days": 3,
+"active": true,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "45d8be53-6b84-5d9d-93f0-c99a2caa6531",
+"user_id": "abede045-6eb0-5798-855e-ac3670154357",
+"full_name": "Johan Pieterse",
+"job_title": "Tractor driver",
+"phone": "000 000 0000",
+"employment_type": "permanent",
+"start_date": "2022-03-01",
+"work_days": [
+1,
+2,
+3,
+4,
+5
+],
+"annual_leave_days": 15,
+"sick_leave_days": 10,
+"family_leave_days": 3,
+"active": true,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "5bd117c1-a385-564d-b25d-7b74aec5c955",
+"user_id": "1bf240ef-c92b-5af1-8c83-453f92c338a3",
+"full_name": "Anna Jacobs",
+"job_title": "Livestock",
+"phone": "000 000 0000",
+"employment_type": "permanent",
+"start_date": "2022-03-01",
+"work_days": [
+1,
+2,
+3,
+4,
+5
+],
+"annual_leave_days": 15,
+"sick_leave_days": 10,
+"family_leave_days": 3,
+"active": true,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "f29788f7-aa7b-5290-baa7-7c11170f4d38",
+"full_name": "Piet Koopman",
+"job_title": "General worker",
+"phone": "000 000 0000",
+"employment_type": "seasonal",
+"start_date": "2026-10-01",
+"work_days": [
+1,
+2,
+3,
+4,
+5
+],
+"annual_leave_days": 15,
+"sick_leave_days": 10,
+"family_leave_days": 3,
+"active": true,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"staff_pay": [
+{
+"staff_id": "b37ae26b-cf67-5d58-9137-107db92044b2",
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"pay_basis": "monthly",
+"rate": 9800,
+"uif": true,
+"paye": 0,
+"account_holder": "Sipho Mokoena",
+"bank_name": "Example Bank",
+"account_number": "000000002",
+"branch_code": "000000",
+"account_type": "savings"
+},
+{
+"staff_id": "45d8be53-6b84-5d9d-93f0-c99a2caa6531",
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"pay_basis": "monthly",
+"rate": 8200,
+"uif": true,
+"paye": 0,
+"account_holder": "Johan Pieterse",
+"bank_name": "Example Bank",
+"account_number": "000000003",
+"branch_code": "000000",
+"account_type": "savings"
+},
+{
+"staff_id": "5bd117c1-a385-564d-b25d-7b74aec5c955",
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"pay_basis": "daily",
+"rate": 380,
+"uif": true,
+"paye": 0,
+"account_holder": "Anna Jacobs",
+"bank_name": "Example Bank",
+"account_number": "000000004",
+"branch_code": "000000",
+"account_type": "savings"
+},
+{
+"staff_id": "f29788f7-aa7b-5290-baa7-7c11170f4d38",
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"pay_basis": "daily",
+"rate": 320,
+"uif": true,
+"paye": 0,
+"account_holder": "Piet Koopman",
+"bank_name": "Example Bank",
+"account_number": "000000005",
+"branch_code": "000000",
+"account_type": "savings"
+}
+],
+"costs": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "c5c4feac-42e1-5e56-a0a7-dd132dc40cdb",
+"date": "2026-03-15",
+"division": "crops",
+"category": "fertiliser",
+"amount": 870000,
+"vat_amount": 113478.26,
+"supplier": "Example Fertiliser Co",
+"description": "MAP and LAN for 2026",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "f8d1920e-c4b2-5964-8ef7-8019acae0df1",
+"date": "2026-03-15",
+"division": "crops",
+"category": "herbicide",
+"amount": 120000,
+"vat_amount": 15652.17,
+"supplier": "Example Agri Supplies",
+"description": "Roundup and Lontrel",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "8da618e3-b017-5d96-91d1-3b47c09a8512",
+"date": "2026-03-18",
+"division": "crops",
+"category": "fungicide",
+"amount": 203000,
+"vat_amount": 26478.26,
+"supplier": "Example Agri Supplies",
+"description": "Prosaro",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "bfa2ad88-85aa-5d2a-9849-9b989ed3b3bf",
+"date": "2026-04-02",
+"division": "crops",
+"category": "seed",
+"amount": 268000,
+"vat_amount": 34956.52,
+"supplier": "Example Seed Co",
+"description": "Seed for 2026",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "9a379466-9e49-5a06-a72c-a43150a8463e",
+"date": "2026-02-20",
+"division": "crops",
+"category": "lime",
+"amount": 64000,
+"vat_amount": 8347.83,
+"supplier": "Example Lime Works",
+"description": "Lime for Land 2",
+"field_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "4fd409b5-dca5-571b-ae43-077c322eb5a2",
+"date": "2026-11-20",
+"division": "crops",
+"category": "contract_work",
+"amount": 48000,
+"vat_amount": 6260.87,
+"supplier": "Example Contractors",
+"description": "Harvesting help, canola",
+"field_id": "2ae76ae5-9709-5d67-bf13-59a7a83d03ac",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "98cde452-0a5c-51b4-b2c6-e22ca894161f",
+"date": "2026-05-04",
+"division": "livestock",
+"category": "lick",
+"amount": 28800,
+"vat_amount": 3756.52,
+"supplier": "Example Feeds",
+"description": "Winter lick, 4 t",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "c5626488-a108-53fc-8a87-2be7aa7c2838",
+"date": "2026-10-20",
+"division": "livestock",
+"category": "vaccines",
+"amount": 6400,
+"vat_amount": 834.78,
+"supplier": "Example Vet Supplies",
+"description": "Multivax P",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "7e89d99e-bad1-5d49-a4f4-cfb64aab16fb",
+"date": "2026-11-05",
+"division": "livestock",
+"category": "dosing",
+"amount": 5200,
+"vat_amount": 678.26,
+"supplier": "Example Vet Supplies",
+"description": "Ivomec",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "17a01cc2-cf84-556c-a36f-30fabbd0efec",
+"date": "2026-08-22",
+"division": "livestock",
+"category": "shearing",
+"amount": 18900,
+"vat_amount": 2465.22,
+"supplier": "Example Shearing Team",
+"description": "Shearing 420 ewes",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "02f73a07-0d08-553d-ab1e-7aaf995a9e50",
+"date": "2026-09-01",
+"division": "vehicles",
+"category": "fuel",
+"amount": 256800,
+"vat_amount": 33495.65,
+"supplier": "Example Fuel Depot",
+"description": "Diesel 12 000 L",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "9d01e4cb-9e73-5c7d-8854-eda492dd4b83",
+"date": "2026-07-10",
+"division": "vehicles",
+"category": "repairs",
+"amount": 23500,
+"vat_amount": 3065.22,
+"supplier": "Example Tractor Workshop",
+"description": "500-hour service",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "3dff5c05-22ce-51d9-96cb-4dbea2bda912",
+"date": "2026-06-14",
+"division": "vehicles",
+"category": "tyres",
+"amount": 18400,
+"vat_amount": 2400.0,
+"supplier": "Example Tyres",
+"description": "Two bakkie tyres",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "ff95513d-647c-5d92-a437-420cca8560ba",
+"date": "2026-04-28",
+"division": "infrastructure",
+"category": "fencing",
+"amount": 34500,
+"vat_amount": 4500.0,
+"supplier": "Example Hardware",
+"description": "Fence wire and droppers, Camp B",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "23b11fd2-f2ec-54f7-8095-9e6e9776055a",
+"date": "2026-08-05",
+"division": "infrastructure",
+"category": "water",
+"amount": 9800,
+"vat_amount": 1278.26,
+"supplier": "Example Hardware",
+"description": "Float valves and pipe fittings",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "87029309-dcf2-5210-869a-cff476255cbe",
+"date": "2026-10-01",
+"division": "infrastructure",
+"category": "electricity",
+"amount": 7300,
+"vat_amount": 952.17,
+"supplier": "Example Power",
+"description": "Electricity, September",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "0bdcc7d9-1703-5d79-9a4f-bad6423dbcf8",
+"date": "2026-01-15",
+"division": "general",
+"category": "insurance",
+"amount": 42000,
+"vat_amount": 5478.26,
+"supplier": "Example Insurance",
+"description": "Crop and vehicle insurance",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "9da932c7-1b6c-51c1-8fb0-b45fa2c14be7",
+"date": "2026-03-01",
+"division": "general",
+"category": "office",
+"amount": 1850,
+"vat_amount": 241.3,
+"supplier": "Example Telecom",
+"description": "Phone and data",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "fe168b13-a492-50f8-9431-fada382173fc",
+"date": "2026-09-30",
+"division": "labour",
+"category": "wages",
+"amount": 26239.8,
+"vat_amount": 0,
+"description": "Wages and UIF, September 2026",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"pay_run_id": "5a32bffc-b18a-5a25-a0fe-566f76b0fcee",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "61c7db7f-76aa-5900-a2e9-7967dab4e273",
+"date": "2026-10-31",
+"division": "labour",
+"category": "wages",
+"amount": 32057.4,
+"vat_amount": 0,
+"description": "Wages and UIF, October 2026",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"pay_run_id": "abcc56f0-ab18-5ddb-9e8f-74845b34b2d5",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "5c8a61fa-1cd7-5049-b982-8aebffc0ac9a",
+"date": "2026-11-30",
+"division": "labour",
+"category": "wages",
+"amount": 32713.9,
+"vat_amount": 0,
+"description": "Wages and UIF, November 2026",
+"season_id": "796a9ae0-1b69-5c09-a944-9ab434b454c6",
+"pay_run_id": "b77f25ba-9aa5-5f70-96f4-a30f57d550a6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"pay_runs": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "5a32bffc-b18a-5a25-a0fe-566f76b0fcee",
+"period_start": "2026-09-01",
+"period_end": "2026-09-30",
+"pay_date": "2026-09-30",
+"status": "final",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "abcc56f0-ab18-5ddb-9e8f-74845b34b2d5",
+"period_start": "2026-10-01",
+"period_end": "2026-10-31",
+"pay_date": "2026-10-31",
+"status": "final",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "b77f25ba-9aa5-5f70-96f4-a30f57d550a6",
+"period_start": "2026-11-01",
+"period_end": "2026-11-30",
+"pay_date": "2026-11-30",
+"status": "final",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "0b0f3649-d55f-5b72-8216-c1ad9022f4a0",
+"period_start": "2026-12-01",
+"period_end": "2026-12-31",
+"pay_date": "2026-12-31",
+"status": "draft",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"pay_lines": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "ef28b2ff-687b-53ce-be1b-3121d853194b",
+"pay_run_id": "5a32bffc-b18a-5a25-a0fe-566f76b0fcee",
+"staff_id": "b37ae26b-cf67-5d58-9137-107db92044b2",
+"pay_basis": "monthly",
+"rate": 9800,
+"units": 1,
+"basic": 9800,
+"overtime": 0,
+"bonus": 0,
+"deductions": 0,
+"uif_employee": 98.0,
+"uif_employer": 98.0,
+"paye": 0,
+"gross": 9800,
+"net": 9702.0
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "a0378f4f-99e4-51a4-b4ee-21f2e632f993",
+"pay_run_id": "5a32bffc-b18a-5a25-a0fe-566f76b0fcee",
+"staff_id": "45d8be53-6b84-5d9d-93f0-c99a2caa6531",
+"pay_basis": "monthly",
+"rate": 8200,
+"units": 1,
+"basic": 8200,
+"overtime": 0,
+"bonus": 0,
+"deductions": 0,
+"uif_employee": 82.0,
+"uif_employer": 82.0,
+"paye": 0,
+"gross": 8200,
+"net": 8118.0
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "cd369d4c-f18f-5f95-9bd9-d88c9c5c1d01",
+"pay_run_id": "5a32bffc-b18a-5a25-a0fe-566f76b0fcee",
+"staff_id": "5bd117c1-a385-564d-b25d-7b74aec5c955",
+"pay_basis": "daily",
+"rate": 380,
+"units": 21,
+"basic": 7980,
+"overtime": 0,
+"bonus": 0,
+"deductions": 0,
+"uif_employee": 79.8,
+"uif_employer": 79.8,
+"paye": 0,
+"gross": 7980,
+"net": 7900.2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "7d6f9219-51de-50eb-87e0-5d75cc158163",
+"pay_run_id": "abcc56f0-ab18-5ddb-9e8f-74845b34b2d5",
+"staff_id": "b37ae26b-cf67-5d58-9137-107db92044b2",
+"pay_basis": "monthly",
+"rate": 9800,
+"units": 1,
+"basic": 9800,
+"overtime": 0,
+"bonus": 0,
+"deductions": 0,
+"uif_employee": 98.0,
+"uif_employer": 98.0,
+"paye": 0,
+"gross": 9800,
+"net": 9702.0
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "d5707d59-d14b-5fa5-aa0a-3699c1d6d47e",
+"pay_run_id": "abcc56f0-ab18-5ddb-9e8f-74845b34b2d5",
+"staff_id": "45d8be53-6b84-5d9d-93f0-c99a2caa6531",
+"pay_basis": "monthly",
+"rate": 8200,
+"units": 1,
+"basic": 8200,
+"overtime": 0,
+"bonus": 0,
+"deductions": 0,
+"uif_employee": 82.0,
+"uif_employer": 82.0,
+"paye": 0,
+"gross": 8200,
+"net": 8118.0
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "466d92d3-d421-58ff-ada6-4b5d67ad5068",
+"pay_run_id": "abcc56f0-ab18-5ddb-9e8f-74845b34b2d5",
+"staff_id": "5bd117c1-a385-564d-b25d-7b74aec5c955",
+"pay_basis": "daily",
+"rate": 380,
+"units": 21,
+"basic": 7980,
+"overtime": 0,
+"bonus": 0,
+"deductions": 0,
+"uif_employee": 79.8,
+"uif_employer": 79.8,
+"paye": 0,
+"gross": 7980,
+"net": 7900.2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "0c96de68-ccfb-5f04-a3b4-15687e2fd044",
+"pay_run_id": "abcc56f0-ab18-5ddb-9e8f-74845b34b2d5",
+"staff_id": "f29788f7-aa7b-5290-baa7-7c11170f4d38",
+"pay_basis": "daily",
+"rate": 320,
+"units": 18,
+"basic": 5760,
+"overtime": 0,
+"bonus": 0,
+"deductions": 0,
+"uif_employee": 57.6,
+"uif_employer": 57.6,
+"paye": 0,
+"gross": 5760,
+"net": 5702.4
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "23f7e34a-d6d7-5c06-9808-12c27ba4d46e",
+"pay_run_id": "b77f25ba-9aa5-5f70-96f4-a30f57d550a6",
+"staff_id": "b37ae26b-cf67-5d58-9137-107db92044b2",
+"pay_basis": "monthly",
+"rate": 9800,
+"units": 1,
+"basic": 9800,
+"overtime": 0,
+"bonus": 0,
+"deductions": 0,
+"uif_employee": 98.0,
+"uif_employer": 98.0,
+"paye": 0,
+"gross": 9800,
+"net": 9702.0
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "71855b32-1f81-583d-9781-e97394f38ce1",
+"pay_run_id": "b77f25ba-9aa5-5f70-96f4-a30f57d550a6",
+"staff_id": "45d8be53-6b84-5d9d-93f0-c99a2caa6531",
+"pay_basis": "monthly",
+"rate": 8200,
+"units": 1,
+"basic": 8200,
+"overtime": 650,
+"bonus": 0,
+"deductions": 0,
+"uif_employee": 88.5,
+"uif_employer": 88.5,
+"paye": 0,
+"gross": 8850,
+"net": 8761.5
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "6962d057-b83b-5595-8edf-4bc15ac8f027",
+"pay_run_id": "b77f25ba-9aa5-5f70-96f4-a30f57d550a6",
+"staff_id": "5bd117c1-a385-564d-b25d-7b74aec5c955",
+"pay_basis": "daily",
+"rate": 380,
+"units": 21,
+"basic": 7980,
+"overtime": 0,
+"bonus": 0,
+"deductions": 0,
+"uif_employee": 79.8,
+"uif_employer": 79.8,
+"paye": 0,
+"gross": 7980,
+"net": 7900.2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "e1132c82-4c4a-524d-84b9-129eedae0fdc",
+"pay_run_id": "b77f25ba-9aa5-5f70-96f4-a30f57d550a6",
+"staff_id": "f29788f7-aa7b-5290-baa7-7c11170f4d38",
+"pay_basis": "daily",
+"rate": 320,
+"units": 18,
+"basic": 5760,
+"overtime": 0,
+"bonus": 0,
+"deductions": 0,
+"uif_employee": 57.6,
+"uif_employer": 57.6,
+"paye": 0,
+"gross": 5760,
+"net": 5702.4
+}
+],
+"shifts": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "c6c96432-3eee-5601-b806-6ef95ecf2129",
+"staff_id": "b37ae26b-cf67-5d58-9137-107db92044b2",
+"date": "2026-12-07",
+"start_time": "07:00",
+"end_time": "16:00",
+"work": "Fences and water",
+"camp_id": "7a31c84a-269d-5672-8366-80101c49fcc4",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "a1d7e104-df99-57d5-9455-823e586a5f13",
+"staff_id": "45d8be53-6b84-5d9d-93f0-c99a2caa6531",
+"date": "2026-12-07",
+"start_time": "06:30",
+"end_time": "17:00",
+"work": "Service the tractor",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "978869c6-cc19-5fc2-ac74-a219bbf1548c",
+"staff_id": "5bd117c1-a385-564d-b25d-7b74aec5c955",
+"date": "2026-12-07",
+"start_time": "07:00",
+"end_time": "15:30",
+"work": "Animals: count and check",
+"camp_id": "012c295e-a078-52e7-93a9-a4950ad81592",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "a3b40d4a-381d-5fb4-a7f4-1cc38f3cc045",
+"staff_id": "b37ae26b-cf67-5d58-9137-107db92044b2",
+"date": "2026-12-08",
+"start_time": "07:00",
+"end_time": "16:00",
+"work": "Fences and water",
+"camp_id": "7a31c84a-269d-5672-8366-80101c49fcc4",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "770354c6-3e7c-531a-8263-688e349292b1",
+"staff_id": "45d8be53-6b84-5d9d-93f0-c99a2caa6531",
+"date": "2026-12-08",
+"start_time": "06:30",
+"end_time": "17:00",
+"work": "Service the tractor",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "fa92f890-99b3-5b2a-8e94-b5080566c847",
+"staff_id": "5bd117c1-a385-564d-b25d-7b74aec5c955",
+"date": "2026-12-08",
+"start_time": "07:00",
+"end_time": "15:30",
+"work": "Animals: count and check",
+"camp_id": "012c295e-a078-52e7-93a9-a4950ad81592",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "8efe90a6-053c-5da1-a5f5-fd399f3a681e",
+"staff_id": "b37ae26b-cf67-5d58-9137-107db92044b2",
+"date": "2026-12-09",
+"start_time": "07:00",
+"end_time": "16:00",
+"work": "Fences and water",
+"camp_id": "7a31c84a-269d-5672-8366-80101c49fcc4",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "16c8a09a-127b-5b13-9f26-8fc7a3ce73d9",
+"staff_id": "45d8be53-6b84-5d9d-93f0-c99a2caa6531",
+"date": "2026-12-09",
+"start_time": "06:30",
+"end_time": "17:00",
+"work": "Service the tractor",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "b200d3cc-5cbe-5f02-ba20-9f6f38833b9d",
+"staff_id": "5bd117c1-a385-564d-b25d-7b74aec5c955",
+"date": "2026-12-09",
+"start_time": "07:00",
+"end_time": "15:30",
+"work": "Animals: count and check",
+"camp_id": "012c295e-a078-52e7-93a9-a4950ad81592",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "0d628777-4f5f-5d27-9fab-e1c592cdbf99",
+"staff_id": "b37ae26b-cf67-5d58-9137-107db92044b2",
+"date": "2026-12-10",
+"start_time": "07:00",
+"end_time": "16:00",
+"work": "Fences and water",
+"camp_id": "7a31c84a-269d-5672-8366-80101c49fcc4",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "dc1da837-6bce-578d-a5f8-bdc399d62c09",
+"staff_id": "45d8be53-6b84-5d9d-93f0-c99a2caa6531",
+"date": "2026-12-10",
+"start_time": "06:30",
+"end_time": "17:00",
+"work": "Harvest",
+"field_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "49ece78c-8bdd-55f2-b784-3b4425c99623",
+"staff_id": "5bd117c1-a385-564d-b25d-7b74aec5c955",
+"date": "2026-12-10",
+"start_time": "07:00",
+"end_time": "15:30",
+"work": "Animals: count and check",
+"camp_id": "012c295e-a078-52e7-93a9-a4950ad81592",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "c3078ffd-512f-5c93-9c5c-687be679a564",
+"staff_id": "b37ae26b-cf67-5d58-9137-107db92044b2",
+"date": "2026-12-11",
+"start_time": "07:00",
+"end_time": "16:00",
+"work": "Fences and water",
+"camp_id": "7a31c84a-269d-5672-8366-80101c49fcc4",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "c91290c3-38c6-511b-8b6b-6b7129bf56b1",
+"staff_id": "45d8be53-6b84-5d9d-93f0-c99a2caa6531",
+"date": "2026-12-11",
+"start_time": "06:30",
+"end_time": "17:00",
+"work": "Harvest",
+"field_id": "95693dc2-d672-5b18-982c-748eb0e070b5",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "190f85a7-6ef1-535c-9160-37eda615fe44",
+"staff_id": "5bd117c1-a385-564d-b25d-7b74aec5c955",
+"date": "2026-12-11",
+"start_time": "07:00",
+"end_time": "15:30",
+"work": "Animals: count and check",
+"camp_id": "012c295e-a078-52e7-93a9-a4950ad81592",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"leave_requests": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "bd07a99d-a4dc-5f50-8c68-3d6857aea8ac",
+"staff_id": "b37ae26b-cf67-5d58-9137-107db92044b2",
+"type": "annual",
+"start_date": "2026-12-21",
+"end_date": "2026-12-24",
+"days": 4,
+"status": "pending",
+"reason": "Christmas with family",
+"created_by": "0a50be36-d722-57a0-9b35-84a9bd89f090"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "9b4d52a9-0ca4-52ee-bcd9-15e8aa71c74f",
+"staff_id": "5bd117c1-a385-564d-b25d-7b74aec5c955",
+"type": "sick",
+"start_date": "2026-11-17",
+"end_date": "2026-11-18",
+"days": 2,
+"status": "approved",
+"reason": "Flu",
+"decided_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"decided_at": "2026-11-17T08:00:00Z",
+"created_by": "1bf240ef-c92b-5af1-8c83-453f92c338a3"
+}
+],
+"work_diary": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "4d1f50b1-7c68-5be3-a3d6-8d3919008cd7",
+"staff_id": "45d8be53-6b84-5d9d-93f0-c99a2caa6531",
+"date": "2026-12-01",
+"hours": 9,
+"notes": "Harvesting Land 6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "7d2ecaa8-7246-5a9a-b8ec-41a93f5acc7a",
+"staff_id": "5bd117c1-a385-564d-b25d-7b74aec5c955",
+"date": "2026-12-01",
+"hours": 8,
+"notes": "Moved lambs, checked troughs",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "6d10cf52-3e97-5c51-9e79-43b54b400610",
+"staff_id": "f29788f7-aa7b-5290-baa7-7c11170f4d38",
+"date": "2026-12-01",
+"hours": 8,
+"notes": "Cleaned the shed",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "c920cbec-6236-52d1-9961-56759df5afbe",
+"staff_id": "45d8be53-6b84-5d9d-93f0-c99a2caa6531",
+"date": "2026-12-02",
+"hours": 9,
+"notes": "Harvesting Land 6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "038bad3f-7a14-5bd7-a416-858eeca65747",
+"staff_id": "5bd117c1-a385-564d-b25d-7b74aec5c955",
+"date": "2026-12-02",
+"hours": 8,
+"notes": "Moved lambs, checked troughs",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "3648bbc4-8270-59bb-845e-8e8ecadb3dad",
+"staff_id": "f29788f7-aa7b-5290-baa7-7c11170f4d38",
+"date": "2026-12-02",
+"hours": 8,
+"notes": "Cleaned the shed",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "8ae61745-6d7e-540a-a6ee-6e2d8d079f8e",
+"staff_id": "45d8be53-6b84-5d9d-93f0-c99a2caa6531",
+"date": "2026-12-03",
+"hours": 9,
+"notes": "Harvesting Land 6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "6c1e48f4-dff7-590d-94d8-5741b2a3bd33",
+"staff_id": "5bd117c1-a385-564d-b25d-7b74aec5c955",
+"date": "2026-12-03",
+"hours": 8,
+"notes": "Moved lambs, checked troughs",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "e1c57614-b262-5da5-9138-e06d9a181dc3",
+"staff_id": "f29788f7-aa7b-5290-baa7-7c11170f4d38",
+"date": "2026-12-03",
+"hours": 8,
+"notes": "Cleaned the shed",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "54aac70b-3afd-57cd-93af-c11a16783dc0",
+"staff_id": "45d8be53-6b84-5d9d-93f0-c99a2caa6531",
+"date": "2026-12-04",
+"hours": 9,
+"notes": "Harvesting Land 6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "afb58aae-fcbe-5245-b599-67fd91c7289e",
+"staff_id": "5bd117c1-a385-564d-b25d-7b74aec5c955",
+"date": "2026-12-04",
+"hours": 8,
+"notes": "Moved lambs, checked troughs",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "557bc584-9591-5bb4-8a5b-1723787b219c",
+"staff_id": "f29788f7-aa7b-5290-baa7-7c11170f4d38",
+"date": "2026-12-04",
+"hours": 8,
+"notes": "Cleaned the shed",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "ad20e0f3-a64c-50b2-8768-7adbcd797570",
+"staff_id": "45d8be53-6b84-5d9d-93f0-c99a2caa6531",
+"date": "2026-12-07",
+"hours": 9,
+"notes": "Harvesting Land 6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "e56c59d8-91b1-5dd6-a649-5dd504247ad9",
+"staff_id": "5bd117c1-a385-564d-b25d-7b74aec5c955",
+"date": "2026-12-07",
+"hours": 8,
+"notes": "Moved lambs, checked troughs",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "0f204a54-2c11-5290-abea-8f2d85539221",
+"staff_id": "f29788f7-aa7b-5290-baa7-7c11170f4d38",
+"date": "2026-12-07",
+"hours": 8,
+"notes": "Cleaned the shed",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "35349c79-2c33-535a-a353-fe2c53005ff4",
+"staff_id": "45d8be53-6b84-5d9d-93f0-c99a2caa6531",
+"date": "2026-12-08",
+"hours": 9,
+"notes": "Harvesting Land 6",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "2ce2cd71-73be-5f5a-aa3a-7d143f343dd6",
+"staff_id": "5bd117c1-a385-564d-b25d-7b74aec5c955",
+"date": "2026-12-08",
+"hours": 8,
+"notes": "Moved lambs, checked troughs",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "1cfc30c5-ab1a-5a38-b8db-39a3474d26e6",
+"staff_id": "f29788f7-aa7b-5290-baa7-7c11170f4d38",
+"date": "2026-12-08",
+"hours": 8,
+"notes": "Cleaned the shed",
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"messages": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "dc50dd87-c472-59d6-a354-3700de8be558",
+"sender_id": "0a50be36-d722-57a0-9b35-84a9bd89f090",
+"recipient_id": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"created_at": "2026-12-08T06:45:00Z",
+"body": "Morning! Trough in Camp B is broken again, the float valve is stuck."
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "2a58f026-12a8-581c-801a-a109301fd3a0",
+"sender_id": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"recipient_id": "0a50be36-d722-57a0-9b35-84a9bd89f090",
+"created_at": "2026-12-08T06:52:00Z",
+"body": "Thanks Sipho. There are spare valves in the store, second shelf."
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "0275a169-9c63-5a5f-8f72-c09bbb7ba1f5",
+"sender_id": "0a50be36-d722-57a0-9b35-84a9bd89f090",
+"recipient_id": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"created_at": "2026-12-08T09:30:00Z",
+"body": "Fixed. Water is running again."
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "7af63e37-9bca-5f90-a97c-909930f677b0",
+"sender_id": "abede045-6eb0-5798-855e-ac3670154357",
+"recipient_id": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"created_at": "2026-12-08T15:10:00Z",
+"body": "Land 6 is done, 74 t lupins. Starting Land 1 on Thursday if the weather holds."
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "7be25882-934b-5aa5-88a1-564f9c022fc6",
+"sender_id": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"recipient_id": "abede045-6eb0-5798-855e-ac3670154357",
+"created_at": "2026-12-08T15:20:00Z",
+"body": "Great work Johan. Please do the 500-hour service before Land 1."
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "6f21af1e-de76-5ff9-8265-2101db066b11",
+"sender_id": "1bf240ef-c92b-5af1-8c83-453f92c338a3",
+"recipient_id": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"created_at": "2026-12-01T16:05:00Z",
+"body": "Counted the ewes: 418 of 420. I think two went through the river fence."
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "e9417247-8be6-52d6-997f-eb55dde27445",
+"sender_id": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"recipient_id": "1bf240ef-c92b-5af1-8c83-453f92c338a3",
+"created_at": "2026-12-01T16:20:00Z",
+"body": "Pin it on the map please, I added a job to fix the fence."
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "c4cc21ec-f4bd-55cb-8955-43e164351c13",
+"sender_id": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"created_at": "2026-12-07T05:30:00Z",
+"body": "Everyone: harvest starts this week. Toolbox talk at the shed at 07:00 on Monday."
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "9815616d-176c-5ddf-8668-73cb1faff50c",
+"sender_id": "0a50be36-d722-57a0-9b35-84a9bd89f090",
+"created_at": "2026-12-07T05:41:00Z",
+"body": "Will be there."
+}
+],
+"budget_years": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"year": 2026,
+"opening_balance": 350000,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"year": 2027,
+"opening_balance": 520000,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"budget_lines": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "bfef8dfb-b3d5-5582-8b8a-8d670469c495",
+"year": 2026,
+"kind": "income",
+"category": "crops",
+"label": "Wheat",
+"amount": 2150000,
+"months": [
+12
+],
+"sort": 0,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "208f0f8f-dfa2-5a48-8d5b-ba7b3d53f583",
+"year": 2026,
+"kind": "income",
+"category": "crops",
+"label": "Canola",
+"amount": 760000,
+"months": [
+11,
+12
+],
+"sort": 1,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "7ae121a1-d30d-5d2c-aa66-cbf22f9e33c0",
+"year": 2026,
+"kind": "income",
+"category": "wool",
+"label": "Wool clip",
+"amount": 185000,
+"months": [
+9
+],
+"sort": 2,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "265d0955-0ee0-5996-a99b-5532552c70e7",
+"year": 2026,
+"kind": "income",
+"category": "livestock",
+"label": "Lambs",
+"amount": 390000,
+"months": [
+10,
+11
+],
+"sort": 3,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "8fea1576-fbdc-5cad-9032-fc1e48c89ebc",
+"year": 2026,
+"kind": "expense",
+"category": "fertiliser",
+"label": "Fertiliser",
+"amount": 870000,
+"months": [
+3,
+6
+],
+"sort": 4,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "a5f7f485-68fd-53c0-a867-e13d210af419",
+"year": 2026,
+"kind": "expense",
+"category": "herbicide",
+"label": "Sprays",
+"amount": 323000,
+"months": [
+3,
+7
+],
+"sort": 5,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "e767fb2d-b4cc-5f07-ad97-161dbbbf481e",
+"year": 2026,
+"kind": "expense",
+"category": "seed",
+"label": "Seed",
+"amount": 268000,
+"months": [
+4
+],
+"sort": 6,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "6d25bac3-4ac9-5eb3-80fe-4f29bc9b2ac9",
+"year": 2026,
+"kind": "expense",
+"category": "fuel",
+"label": "Diesel",
+"amount": 300000,
+"months": [
+3,
+9
+],
+"sort": 7,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "2ddc82cc-65dc-5ed2-bc35-e82dd062db31",
+"year": 2026,
+"kind": "expense",
+"category": "wages",
+"label": "Wages",
+"amount": 420000,
+"months": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12
+],
+"sort": 8,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "4d328316-06cc-5b14-9ec4-8cf1e123597c",
+"year": 2026,
+"kind": "expense",
+"category": "insurance",
+"label": "Insurance",
+"amount": 42000,
+"months": [
+1
+],
+"sort": 9,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"planning_estimates": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "3bb515c0-f2dc-55db-b991-a31259b5e820",
+"kind": "crop",
+"name": "wheat",
+"yield_t_per_ha": 3.6,
+"price_per_t": 5600,
+"input_cost_per_ha": 7800,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "3aac5f73-a400-5764-8534-7a526a0d0632",
+"kind": "crop",
+"name": "canola",
+"yield_t_per_ha": 1.7,
+"price_per_t": 9000,
+"input_cost_per_ha": 7200,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "8cbcd473-75f9-5c46-8c31-cba954976479",
+"kind": "crop",
+"name": "barley",
+"yield_t_per_ha": 3.9,
+"price_per_t": 4900,
+"input_cost_per_ha": 7000,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "fcac7dd0-445c-5418-b900-d3696722b4d2",
+"kind": "livestock",
+"name": "sheep",
+"cost_per_head_per_year": 420,
+"weaning_pct": 115,
+"price_per_head": 1650,
+"wool_kg_per_head": 4.5,
+"wool_price_per_kg": 98,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"id": "2de385c4-9b87-501e-ac74-875618f56c1e",
+"kind": "livestock",
+"name": "cattle",
+"cost_per_head_per_year": 2600,
+"weaning_pct": 85,
+"price_per_head": 9500,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3"
+}
+],
+"tax_livestock": [
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"as_at": "2026-02-28",
+"species": "sheep",
+"class": "ewes",
+"quantity": 400,
+"value_each": 6
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"as_at": "2026-02-28",
+"species": "sheep",
+"class": "rams",
+"quantity": 10,
+"value_each": 6
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"as_at": "2026-02-28",
+"species": "sheep",
+"class": "lambs",
+"quantity": 0,
+"value_each": 2
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"as_at": "2026-02-28",
+"species": "cattle",
+"class": "cows",
+"quantity": 58,
+"value_each": 40
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"as_at": "2026-02-28",
+"species": "cattle",
+"class": "bulls",
+"quantity": 3,
+"value_each": 50
+},
+{
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"as_at": "2026-02-28",
+"species": "cattle",
+"class": "calves",
+"quantity": 0,
+"value_each": 4
+}
+],
+"payees": [
+{
+"id": "be3fb587-d8ea-55bb-9378-6e80ea51bf98",
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"name": "Example Fertiliser Co",
+"bank_name": "Example Bank",
+"account_number": "0000000101",
+"branch_code": "000000",
+"account_type": "cheque",
+"reference": "REF FARM"
+},
+{
+"id": "8b0f6c91-7a0f-5c18-8c8f-888324559228",
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"name": "Example Fuel Depot",
+"bank_name": "Example Bank",
+"account_number": "0000000102",
+"branch_code": "000000",
+"account_type": "cheque",
+"reference": "REF FARM"
+}
+],
+"bank_lines": [
+{
+"id": "7b3e3804-bfb7-56d5-a5f3-ff6c2551d39f",
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"account_label": "Cheque",
+"date": "2026-12-01",
+"description": "EXAMPLE FUEL DEPOT",
+"amount": -256800,
+"line_key": "ref-0",
+"status": "open"
+},
+{
+"id": "52983628-ce61-51db-8333-0b917fa90074",
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"account_label": "Cheque",
+"date": "2026-12-02",
+"description": "EXAMPLE ABATTOIR PAYMENT",
+"amount": 227700,
+"line_key": "ref-1",
+"status": "open"
+},
+{
+"id": "40dade69-ba43-54a6-a40e-90e85931c865",
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"account_label": "Cheque",
+"date": "2026-12-03",
+"description": "BANK FEES",
+"amount": -185,
+"line_key": "ref-2",
+"status": "open"
+},
+{
+"id": "ad9bec91-7316-57c9-95f5-1395255f2f2e",
+"farm_id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"account_label": "Cheque",
+"date": "2026-11-30",
+"description": "SALARIES NOV",
+"amount": -27900,
+"line_key": "ref-3",
+"status": "open"
+}
+],
+"farm": {
+"id": "0891d579-9755-59c6-bf02-83cd0b67b593",
+"name": "Reference farm",
+"location_text": "Made-up farm for showing the app (Overberg)",
+"total_hectares": 420,
+"map_center_lat": -34.449,
+"map_center_lng": 19.935000000000002,
+"map_zoom": 14,
+"created_by": "d439c69e-91a6-4922-8964-bdf5a4bc1fa3",
+"setup_completed_at": "2026-01-10T08:00:00Z"
+}
+}

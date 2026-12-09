@@ -46,6 +46,12 @@ export default defineConfig({
         globIgnores: ['tesseract/**'],
         runtimeCaching: [
           {
+            // How to use pictures: downloaded when a guide is opened, then kept for offline.
+            urlPattern: ({ url }) => url.pathname.startsWith('/help/') && url.pathname.endsWith('.webp'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'help-pictures', expiration: { maxEntries: 120 } },
+          },
+          {
             urlPattern: ({ url }) => url.pathname.startsWith('/tesseract/'),
             handler: 'CacheFirst',
             options: { cacheName: 'text-reader', expiration: { maxEntries: 10 } },

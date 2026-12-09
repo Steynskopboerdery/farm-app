@@ -1,6 +1,10 @@
 const { chromium } = require('playwright');
 const fx = require('./fixtures.json');
-const FARM = fx.farm, UID = 'd439c69e-91a6-4922-8964-bdf5a4bc1fa3';
+// REF (on unless REF=0): pages show the made-up Reference farm (reference-farm.json, made by
+// scripts/reference-farm/make_reference_farm.py --json), never a real farm's data.
+const REFD = process.env.REF !== '0' ? require('./reference-farm.json') : null;
+if (REFD) REFD.farm = { created_at: '2026-01-10T08:00:00Z', hero_photo_path: null, deleted_at: null, ...REFD.farm };
+const FARM = REFD ? REFD.farm : fx.farm, UID = 'd439c69e-91a6-4922-8964-bdf5a4bc1fa3';
 const user = { id: UID, aud: 'authenticated', role: 'authenticated', email: 'owner@example.com', user_metadata: process.env.TOUR === 'new' ? { full_name: 'Nicholas' } : process.env.TOUR === 'old' ? { tour_seen: true, tour_version: +(process.env.TOURV || 1), full_name: 'Nicholas' } : { tour_seen: true, tour_version: 99, full_name: 'Nicholas' }, app_metadata: {}, created_at: '2026-10-01T00:00:00Z' };
 const session = { access_token: 'x', refresh_token: 'y', token_type: 'bearer', expires_in: 360000, expires_at: Math.floor(Date.now()/1000) + 360000, user };
 const groups = [
@@ -51,6 +55,44 @@ const record_templates = [{ ...base, id: 't1', kind: 'spray', name: 'Canola voor
 const soil_tests = [{ ...base, id: 'st1', field_id: F0, date: '2026-02-10', lab: 'Bemlab', depth_cm: 15, ph_kcl: 4.6, ph_water: null, p_mg_kg: 18, k_mg_kg: 70, ca_mg_kg: null, mg_mg_kg: null, na_mg_kg: null, s_mg_kg: null, zn_mg_kg: null, cu_mg_kg: null, b_mg_kg: null, organic_c_pct: 1.1, clay_pct: 15, acid_sat_pct: 4, resistance_ohm: null, notes: null }];
 const plantings = [{ ...base, id: 'pl1', field_id: F0, season_id: 's26', crop: 'barley', planting_date: '2026-04-20' }, { ...base, id: 'pl0', field_id: F0, season_id: 's25', crop: 'lucerne', planting_date: '2021-04-20' }];
 const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inventory_movements, field_operations, record_templates, water_points, water_checks, water_pipes, breeding_plans, shearing_plans, app_feedback: process.env.ADMIN === '1' ? FB : [], weather_log: [{ hour: new Date(Date.now() - 86400000).toISOString().slice(0, 10) + 'T06:00:00+00:00', wind_kmh: 11, gust_kmh: 19, wind_dir: 160, temp_c: 18.4, humidity: 71 }], fields: fx.fields, farms: [FARM], livestock_groups: groups, tasks, pay_runs: [{ id: 'pr1', farm_id: FARM.id, period_start: '2026-10-01', period_end: '2026-10-31', pay_date: '2026-10-31', status: 'final' }, { id: 'pr2', farm_id: FARM.id, period_start: '2026-11-01', period_end: '2026-11-30', pay_date: '2026-11-30', status: 'final' }], pay_lines: [{ pay_run_id: 'pr1', farm_id: FARM.id, gross: 7200, paye: 0, uif_employee: 72, uif_employer: 72, net: 7128 }, { pay_run_id: 'pr1', farm_id: FARM.id, gross: 18000, paye: 950, uif_employee: 177.12, uif_employer: 177.12, net: 16872 }, { pay_run_id: 'pr2', farm_id: FARM.id, gross: 7600, paye: 0, uif_employee: 76, uif_employer: 76, net: 7524 }], farm_assets: [{ id: 'as1', farm_id: FARM.id, name: 'John Deere 6930', kind: 'tractor', bought_on: '2025-08-15', cost: 1450000, method: '12b', years: null, sold_on: null, sold_for: null }, { id: 'as2', farm_id: FARM.id, name: 'Implement shed', kind: 'building', bought_on: '2026-05-01', cost: 240000, method: 'straight', years: 10, sold_on: null, sold_for: null }, { id: 'as3', farm_id: FARM.id, name: 'Old bakkie', kind: 'vehicle', bought_on: '2026-04-01', cost: 0, method: 'straight', years: 5, sold_on: null, sold_for: null }] };
+if (REFD) { for (const [k, v] of Object.entries(REFD)) if (Array.isArray(v)) T[k] = v; T.farms = [FARM]; }
+const stamp = (r) => ({ created_at: '2026-11-01T08:00:00Z', updated_at: '2026-11-01T08:00:00Z', deleted_at: null, ...r });
+for (const k of Object.keys(T)) if (Array.isArray(T[k])) T[k] = T[k].map(stamp);
+// A small PostgREST stand-in: eq/neq/in/is/gt/gte/lt/lte filters, order, limit and simple embeds (alias:table(cols)).
+function pgFilter(rows, url, table) {
+  for (const [key, val] of url.searchParams) {
+    if (['select', 'order', 'limit', 'offset', 'or', 'and', 'on_conflict', 'columns'].includes(key) || key.includes('.')) continue;
+    const m = val.match(/^(not\.)?(eq|neq|in|is|gt|gte|lt|lte|like|ilike)\.(.*)$/); if (!m) continue;
+    const [, not, op, raw] = m;
+    const test = (x) => {
+      const v = x == null ? null : String(x);
+      if (op === 'eq') return v === raw; if (op === 'neq') return v !== raw;
+      if (op === 'is') return raw === 'null' ? x == null : String(x) === raw;
+      if (op === 'in') return raw.replace(/^\(|\)$/g, '').split(',').map((t) => t.replace(/^"|"$/g, '')).includes(v);
+      if (v == null) return false;
+      const a = isNaN(+v) || isNaN(+raw) ? v : +v, b = isNaN(+v) || isNaN(+raw) ? raw : +raw;
+      if (op === 'gt') return a > b; if (op === 'gte') return a >= b; if (op === 'lt') return a < b; if (op === 'lte') return a <= b;
+      return true;
+    };
+    rows = rows.filter((r) => (not ? !test(r[key]) : test(r[key])));
+  }
+  const order = url.searchParams.get('order');
+  if (order) { const [col, dir] = order.split(',')[0].split('.'); rows = [...rows].sort((a, b) => (a[col] ?? '') < (b[col] ?? '') ? (dir === 'desc' ? 1 : -1) : (a[col] ?? '') > (b[col] ?? '') ? (dir === 'desc' ? -1 : 1) : 0); }
+  const sel = url.searchParams.get('select') || '';
+  const embeds = [...sel.matchAll(/(?:(\w+):)?(\w+)(?:!\w+)?\(([^()]*)\)/g)];
+  if (embeds.length) rows = rows.map((r) => {
+    const o = { ...r };
+    for (const [, alias, tbl] of embeds) {
+      const name = alias || tbl, rel = T[tbl] || [];
+      const fk = [name + '_id', tbl.replace(/s$/, '') + '_id', tbl.replace(/ies$/, 'y') + '_id'].find((k) => k in r);
+      if (fk) o[name] = rel.find((x) => x.id === r[fk]) || null;
+      else { const back = table.replace(/s$/, '') + '_id'; o[name] = rel.filter((x) => x[back] === r.id); }
+    }
+    return o;
+  });
+  const limit = +url.searchParams.get('limit'); if (limit) rows = rows.slice(0, limit);
+  return rows;
+}
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ acceptDownloads: true, viewport: { width: +(process.env.VW||390), height: +(process.env.VH||844) }, deviceScaleFactor: +(process.env.DSF||2) });
@@ -65,14 +107,16 @@ const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inve
     if (p.startsWith('/auth/v1/user')) return json(user);
     if (p.startsWith('/auth/')) return json(session);
     if (p.endsWith('/rpc/is_app_admin')) return json(process.env.ADMIN === '1');
+    if (p.endsWith('/rpc/staff_directory')) return json((T.staff || []).map(({ id, full_name, job_title, user_id, active }) => ({ id, full_name, job_title, user_id, active: active ?? true })));
     if (p.startsWith('/rest/v1/rpc/')) return json(p.endsWith('accept_invites') ? 0 : []);
     if (p.startsWith('/rest/v1/')) {
       const table = p.split('/')[3];
       if (req.method() === 'POST' && table === 'crop_health') { const body = JSON.parse(req.postData() || '[]'); for (const r of [].concat(body)) { T.crop_health = (T.crop_health || []).filter((x) => !(x.area_id === r.area_id && x.date === r.date)).concat(r); } T.crop_health.sort((a, b) => a.date < b.date ? -1 : 1); return json([]); }
       if (req.method() !== 'GET' && req.method() !== 'HEAD') return json([]);
       let rows = T[table] || [];
-      if (table === 'farm_members') rows = (url.searchParams.get('select')||'').includes('farm') ? [{ role: 'owner', permissions: {}, farm: FARM, created_at: FARM.created_at }] : [];
-      const idEq = url.searchParams.get('id'); if (idEq && idEq.startsWith('eq.')) rows = rows.filter(r => r.id === idEq.slice(3));
+      if (table === 'farm_members' && /farm[:(]|farms\(/.test(url.searchParams.get('select') || '')) rows = [{ role: 'owner', permissions: {}, farm: FARM, created_at: FARM.created_at }];
+      else if (table === 'farm_members') rows = pgFilter((T.farm_members || []).map((m, i) => ({ id: 'm' + i, permissions: {}, ...m })), url, table);
+      else rows = pgFilter(rows, url, table);
       const one = (req.headers()['accept'] || '').includes('vnd.pgrst.object');
       if (one) return rows.length ? json(rows[0]) : json({ code: 'PGRST116', message: 'none' }, 406);
       return json(rows, 200, { 'content-range': `0-${Math.max(rows.length-1,0)}/${rows.length}` });
@@ -100,6 +144,34 @@ const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inve
   // every crash or console error is printed with the screen it happened on
   page.on('pageerror', (e) => console.log('[PAGE ERROR', global.CUR, ']', e.message.slice(0, 300)));
   page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|tile|arcgisonline|net::ERR/.test(m.text())) console.log('[CONSOLE', global.CUR, ']', m.text().slice(0, 300)); });
+  // HELP=1: pictures for the How to use page. Reads help-shots.json, saves <id>.png and boxes.json in the
+  // current folder (the box is the thing to circle). make-help-images.py then marks, crops and shrinks them.
+  if (process.env.HELP) {
+    const spec = require('./help-shots.json').filter((x) => !process.env.ONLY || process.env.ONLY.split(',').includes(x.id));
+    const boxes = {};
+    const loc = (t) => {
+      const re = (x) => new RegExp(x);
+      if (t.section) return page.locator('section, .card').filter({ has: page.locator('h2, h3', { hasText: re(t.section) }) }).locator(t.css).filter({ hasText: re(t.hasText) }).first();
+      if (t.css) return t.hasText ? page.locator(t.css).filter({ hasText: re(t.hasText) }).first() : page.locator(t.css).first();
+      if (t.role) return page.getByRole(t.role, { name: re(t.name) }).first();
+      if (t.label) return page.getByLabel(re(t.label)).first();
+      return page.getByText(re(t.text)).first();
+    };
+    for (const x of spec) {
+      global.CUR = x.id;
+      await page.goto('http://localhost:4192' + x.path); await page.waitForTimeout(+(process.env.WAIT || 2500));
+      try {
+        for (const a of x.pre || []) { if (a.click.css === '.area-label') { const bb = await loc(a.click).boundingBox(); await page.mouse.click(bb.x + bb.width / 2, bb.y + bb.height + 14); } else await loc(a.click).click({ timeout: 8000 }); await page.waitForTimeout(800); }
+        const el = loc(x.t); await el.waitFor({ timeout: 10000 });
+        await el.evaluate((e) => e.scrollIntoView({ block: 'center' })); await page.waitForTimeout(500);
+        const b = await el.boundingBox();
+        boxes[x.id] = { n: x.n, box: b };
+      } catch (e) { console.log('NOT FOUND', x.id, String(e.message).split('\n')[0]); boxes[x.id] = { n: x.n, box: null }; }
+      await page.screenshot({ path: x.id + '.png' });
+    }
+    require('fs').writeFileSync('boxes.json', JSON.stringify(boxes, null, 1));
+    await b.close(); return;
+  }
   const shots = process.argv.slice(2);
   for (const s of shots) {
     const [path, name, full] = s.split('|');
@@ -114,6 +186,14 @@ const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inve
         console.log('downloaded', path, fs.statSync(path).size, 'bytes');
       }
       await page.locator('h2', { hasText: /Where to read more/ }).scrollIntoViewIfNeeded(); await page.waitForTimeout(400);
+      await page.screenshot({ path: name + '.png' }); continue;
+    }
+    if (full && full.startsWith('search:')) { // type in the How to use search box
+      await page.getByRole('searchbox').or(page.locator('input[type=search]')).first().fill(full.slice(7)); await page.waitForTimeout(500);
+      console.log('results', await page.locator('a.help-row').count()); await page.screenshot({ path: name + '.png' }); continue;
+    }
+    if (full && full.startsWith('jump:')) { // tap a group chip on How to use
+      await page.getByRole('link', { name: new RegExp(full.slice(5)) }).first().click(); await page.waitForTimeout(800);
       await page.screenshot({ path: name + '.png' }); continue;
     }
     if (full === 'zoom') {
@@ -425,7 +505,7 @@ const T = { soil_tests, plantings, animal_events, seasons, inventory_items, inve
       await page.waitForTimeout(500);
       await page.screenshot({ path: name + '_4.png' });
     } else await page.screenshot({ path: name + '.png', fullPage: full === 'full' });
-    console.log(name, (await page.locator('body').innerText()).slice(0, 150).replace(/\n/g, ' / '));
+    console.log(name, (await page.locator('body').innerText()).slice(0, +(process.env.TXT || 150)).replace(/\n/g, ' / '));
   }
   await b.close();
 })();
