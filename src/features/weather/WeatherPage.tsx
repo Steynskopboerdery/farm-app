@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ErrorText, Loading } from '../../components/ui'
+import { Loading } from '../../components/ui'
 import { todayIso } from '../../lib/calc/dates'
 import { formatDateTime } from '../../lib/format'
 import { useI18n, type DictKey } from '../../lib/i18n'
@@ -14,7 +14,14 @@ export function WeatherPage() {
   const today = todayIso()
 
   if (weather.isLoading) return <Loading />
-  if (!weather.data) return <div className="page"><ErrorText error={weather.error} /></div>
+  if (!weather.data) return (
+    <div className="page stack">
+      <Link to="/" className="back">‹ {t('navHome')}</Link>
+      <h1>⛅ {t('weather')}</h1>
+      <p className="notice">{t('weatherError')}</p>
+      <button className="btn" onClick={() => weather.refetch()}>↻ {t('outboxRetry')}</button>
+    </div>
+  )
   const { hours, days, sprayWindows } = weather.data
   const next48 = hours.slice(0, 48)
   const maxRain = Math.max(2, ...next48.map((h) => h.rainMm ?? 0))

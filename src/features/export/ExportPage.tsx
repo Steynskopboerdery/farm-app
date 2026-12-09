@@ -131,7 +131,7 @@ export function ExportPage() {
       <p className="small"><Link to="/tax">🧮 {t('tax_exportLink')} ›</Link></p>
       <section className="card stack">
         <h2>{t('exp_period')}</h2>
-        <div className="chips">
+        <div className="chips wrap">
           {(Object.keys(ranges) as Exclude<Preset, 'custom'>[]).map((p) => (
             <button key={p} className={`chip ${preset === p ? 'on' : ''}`} onClick={() => setPreset(p)}>{ranges[p].label}</button>
           ))}

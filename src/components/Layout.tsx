@@ -1,5 +1,5 @@
 import { useMutationState } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useScreenUsage } from '../lib/usage'
 import { AREA_OF_PATH, useFarm } from '../farm/FarmProvider'
@@ -41,7 +41,11 @@ export function Layout() {
   useMessagesLive()
   const unread = useUnread()
   const waiting = useMutationState({ filters: { status: 'pending' }, select: (m) => m.state.isPaused }).filter(Boolean).length
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
+  // A new page always opens at the top (links to a spot on a page, like #reminders, scroll there themselves).
+  useEffect(() => {
+    if (!hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
+  }, [pathname]) // eslint-disable-line react-hooks/exhaustive-deps
   useScreenUsage(farm?.id, pathname, previewingWorker)
   const [adding, setAdding] = useState(false)
   const tourNeeded = useTourNeeded()

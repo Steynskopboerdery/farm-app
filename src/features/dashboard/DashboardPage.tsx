@@ -289,8 +289,11 @@ function HomeTasks({ tasks, done, busy }: { tasks: Tables<'tasks'>[]; done: (id:
   const today = todayIso()
   const soon = addDays(today, 14)
   const [all, setAll] = useState(false)
-  const near = tasks.filter((x) => !x.due_date || x.due_date <= soon)
-  const shown = all ? tasks : near
+  // Overdue first, then by date (morning before afternoon), jobs without a date last.
+  const sorted = [...tasks].sort((a, b) => (a.due_date ?? '9999').localeCompare(b.due_date ?? '9999')
+    || (a.time_of_day === 'morning' ? 0 : a.time_of_day === 'afternoon' ? 2 : 1) - (b.time_of_day === 'morning' ? 0 : b.time_of_day === 'afternoon' ? 2 : 1))
+  const near = sorted.filter((x) => !x.due_date || x.due_date <= soon)
+  const shown = all ? sorted : near
   const overdue = tasks.filter((x) => x.due_date && x.due_date < today)
   const mayClear = can('tasks')
 

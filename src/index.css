@@ -993,3 +993,9 @@ fieldset.chips legend { width: 100%; margin-bottom: 4px; padding: 0; }
 .cal-day h3 { margin: 4px 0 0; }
 @media (min-width: 1024px) { .tasks-page { max-width: 860px; } .cal-cell { aspect-ratio: auto; min-height: 64px; } }
 .page-head { align-items: center; gap: 10px; }
+
+/* Chip rows that wrap instead of scrolling sideways (nothing hidden off the edge) */
+.chips.wrap { flex-wrap: wrap; overflow: visible; }
+/* Plain "choose a file" boxes look like the app's buttons */
+input[type=file] { font: inherit; font-size: .9rem; max-width: 100%; color: var(--muted); }
+input[type=file]::file-selector-button { font: inherit; font-weight: 700; color: var(--brand); background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: 10px 16px; margin-right: 10px; cursor: pointer; }

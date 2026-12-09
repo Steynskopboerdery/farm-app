@@ -223,6 +223,12 @@ function pgFilter(rows, url, table) {
       await page.getByRole('button', { name: /^Save$/ }).click(); await page.waitForTimeout(1200);
       console.log('saved', saves.join(' | ')); continue;
     }
+    if (full === 'scrolltop') { // scroll down, tap a link to another page: the new page must start at the top
+      await page.mouse.wheel(0, 3000); await page.waitForTimeout(400);
+      const before = await page.evaluate(() => window.scrollY);
+      await page.locator('a[href^="/settings/"]').last().click(); await page.waitForTimeout(600);
+      console.log('scroll before', before, '| after opening', page.url().split('4192')[1], await page.evaluate(() => window.scrollY)); continue;
+    }
     if (full === 'cleartasks') { // Home: tap ✕ on one task, then Clear all missed; log the saves
       page.on('dialog', (d) => d.accept());
       const saves = []; page.on('request', (r) => { if (r.method() === 'PATCH' && r.url().includes('/rest/v1/tasks')) saves.push(r.postData()); });

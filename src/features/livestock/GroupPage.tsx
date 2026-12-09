@@ -1,3 +1,4 @@
+import { halfLabel } from '../tasks/TaskWhen'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { AnimalIcon } from '../../components/AnimalIcon'
@@ -85,7 +86,7 @@ export function GroupPage() {
               <li key={task.id} className="row">
                 <div className="grow">
                   <div>{task.title}</div>
-                  <div className={`small ${task.due_date && task.due_date < today ? 'warn-text' : 'muted'}`}>{formatDateShort(task.due_date, lang)}</div>
+                  <div className={`small ${task.due_date && task.due_date < today ? 'warn-text' : 'muted'}`}>{halfLabel(t, task.time_of_day)}{formatDateShort(task.due_date, lang)}</div>
                 </div>
                 <button className="btn small" disabled={done.isPending} onClick={() => done.mutate(task.id)}>✓ {t('markDone')}</button>
               </li>
