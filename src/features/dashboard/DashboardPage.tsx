@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { supabase } from '../../lib/supabase'
+import { supabase, type Tables } from '../../lib/supabase'
 import { GettingStarted } from './GettingStarted'
 import { Link } from 'react-router-dom'
 import { ErrorText, Loading, Section } from '../../components/ui'
@@ -94,7 +94,9 @@ export function DashboardPage() {
     .filter(({ p }) => p?.expected_harvest_date && p.expected_harvest_date >= addDays(today, -14) && p.expected_harvest_date <= addDays(today, 45))
     .sort((a, b) => a.p!.expected_harvest_date!.localeCompare(b.p!.expected_harvest_date!))
 
-  const upcoming = calendar.filter((i) => i.kind !== 'task').slice(0, 5)
+  // Animal plans that already have a task on the same day show once, as the task.
+  const taskDays = new Set((tasks.data ?? []).map((x) => x.due_date))
+  const upcoming = calendar.filter((i) => i.kind !== 'task' && !taskDays.has(i.start)).slice(0, 5)
 
   return (
     <div className="page stack home">
@@ -117,24 +119,7 @@ export function DashboardPage() {
         <div className="home-col home-main">
           <div className="home-jobs">
               <Section title={t('tasksDue')}>
-                {(tasks.data ?? []).length === 0 ? <p className="muted">{t('noTasks')}</p> : (
-                  <ul className="list">
-                    {tasks.data!.map((task) => (
-                      <li key={task.id}>
-                        <label className="row job-row">
-                          <input type="checkbox" className="job-tick" checked={false} disabled={done.isPending}
-                            onChange={() => done.mutate(task.id)} aria-label={t('home_tick', { job: task.title })} />
-                          <span className="grow">
-                            <span className="block">{task.title}</span>
-                            <span className={`small ${task.due_date && task.due_date < today ? 'warn-text' : 'muted'}`}>
-                              {task.due_date && task.due_date < today ? `${t('overdue')} · ` : ''}{formatDateShort(task.due_date, lang)}
-                            </span>
-                          </span>
-                        </label>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                <HomeTasks tasks={tasks.data ?? []} done={(id) => done.mutate(id)} busy={done.isPending} />
                 <ErrorText error={done.error} />
                 <CompletedJobs />
               </Section>
@@ -293,6 +278,72 @@ function UnpaidInvoicesCard() {
 }
 
 /** Jobs ticked off in the last 60 days, folded away under the open jobs; untick to put one back. */
+/** Home task list: overdue and the next 14 days, the rest behind "Show all". Owners (and workers allowed to
+ *  manage tasks) can clear one that was missed or isn't needed, or all overdue ones at once. Cleared tasks
+ *  get status 'cancelled' and show in Completed jobs, where they can be put back. */
+function HomeTasks({ tasks, done, busy }: { tasks: Tables<'tasks'>[]; done: (id: string) => void; busy: boolean }) {
+  const { t, lang } = useI18n()
+  const { can } = useFarm()
+  const qc = useQueryClient()
+  const today = todayIso()
+  const soon = addDays(today, 14)
+  const [all, setAll] = useState(false)
+  const near = tasks.filter((x) => !x.due_date || x.due_date <= soon)
+  const shown = all ? tasks : near
+  const overdue = tasks.filter((x) => x.due_date && x.due_date < today)
+  const mayClear = can('tasks')
+
+  const clear = useMutation({
+    networkMode: 'always',
+    mutationFn: async (ids: string[]) => {
+      const at = new Date().toISOString()
+      for (const id of ids) await updateRow('tasks', id, { status: 'cancelled', done_at: at })
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['tasks'] }),
+  })
+
+  return (
+    <>
+      {shown.length === 0 ? <p className="muted">{tasks.length ? t('home_nothingSoon') : t('noTasks')}</p> : (
+        <ul className="list">
+          {shown.map((task) => (
+            <li key={task.id} className="row job-line">
+              <label className="row job-row grow">
+                <input type="checkbox" className="job-tick" checked={false} disabled={busy}
+                  onChange={() => done(task.id)} aria-label={t('home_tick', { job: task.title })} />
+                <span className="grow">
+                  <span className="block">{task.title}</span>
+                  <span className={`small ${task.due_date && task.due_date < today ? 'warn-text' : 'muted'}`}>
+                    {task.due_date && task.due_date < today ? `${t('overdue')} · ` : ''}{formatDateShort(task.due_date, lang)}
+                  </span>
+                </span>
+              </label>
+              {mayClear && (
+                <button type="button" className="job-clear" disabled={clear.isPending} title={t('home_clear')}
+                  aria-label={`${t('home_clear')}: ${task.title}`} onClick={() => clear.mutate([task.id])}>✕</button>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="row wrap job-actions">
+        {tasks.length > near.length && (
+          <button type="button" className="btn small" onClick={() => setAll(!all)}>
+            {all ? t('home_showSoon') : t('home_showAll', { n: tasks.length })}
+          </button>
+        )}
+        {mayClear && overdue.length > 0 && (
+          <button type="button" className="btn small danger" disabled={clear.isPending}
+            onClick={() => confirm(t('home_clearMissedConfirm', { n: overdue.length })) && clear.mutate(overdue.map((x) => x.id))}>
+            ✕ {t('home_clearMissed', { n: overdue.length })}
+          </button>
+        )}
+      </div>
+      <ErrorText error={clear.error} />
+    </>
+  )
+}
+
 function CompletedJobs() {
   const { t, lang } = useI18n()
   const farmId = useFarmId()
@@ -302,7 +353,7 @@ function CompletedJobs() {
   const doneTasks = useQuery({
     queryKey: ['tasks', farmId, 'done'],
     queryFn: async () => {
-      const { data, error } = await supabase.from('tasks').select('id, title, done_at, due_date').eq('farm_id', farmId).eq('status', 'done')
+      const { data, error } = await supabase.from('tasks').select('id, title, done_at, due_date, status').eq('farm_id', farmId).in('status', ['done', 'cancelled'])
         .is('deleted_at', null).gte('done_at', since).order('done_at', { ascending: false }).limit(100)
       if (error) throw error
       return data ?? []
@@ -326,7 +377,7 @@ function CompletedJobs() {
                   onChange={() => undo.mutate(task.id)} aria-label={`${t('home_undo')}: ${task.title}`} />
                 <span className="grow">
                   <span className="block">{task.title}</span>
-                  <span className="small muted">{t('home_doneOn', { date: formatDateShort(task.done_at?.slice(0, 10) ?? null, lang) })}</span>
+                  <span className="small muted">{t(task.status === 'cancelled' ? 'home_clearedOn' : 'home_doneOn', { date: formatDateShort(task.done_at?.slice(0, 10) ?? null, lang) })}</span>
                 </span>
               </label>
             </li>

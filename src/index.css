@@ -957,3 +957,10 @@ fieldset.chips legend { width: 100%; margin-bottom: 4px; padding: 0; }
 .settings-section.single > .card > h2:first-child, .settings-section.single > .card > .card-head:first-child > h2 { display: none; }
 .settings-section.single > .card > .card-head:first-child:not(:has(> :nth-child(2))) { display: none; }
 .settings-list li + li { border-top: 1px solid var(--line); }
+
+/* Home tasks: clear (✕) button and actions */
+.job-line { align-items: flex-start; gap: 4px; }
+.job-clear { flex: none; width: 44px; height: 44px; margin-top: 2px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 1.05rem; cursor: pointer; }
+.job-clear:hover, .job-clear:focus-visible { background: var(--soft); color: var(--danger, #b42318); }
+.job-actions { gap: 8px; margin-top: 6px; }
+.job-actions:empty { display: none; }

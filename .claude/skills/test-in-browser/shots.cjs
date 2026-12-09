@@ -196,6 +196,15 @@ function pgFilter(rows, url, table) {
       await page.getByRole('link', { name: new RegExp(full.slice(5)) }).first().click(); await page.waitForTimeout(800);
       await page.screenshot({ path: name + '.png' }); continue;
     }
+    if (full === 'cleartasks') { // Home: tap ✕ on one task, then Clear all missed; log the saves
+      page.on('dialog', (d) => d.accept());
+      const saves = []; page.on('request', (r) => { if (r.method() === 'PATCH' && r.url().includes('/rest/v1/tasks')) saves.push(r.postData()); });
+      await page.getByRole('button', { name: /^Clear: missed or not needed: Pour-on/ }).click(); await page.waitForTimeout(800);
+      await page.getByRole('button', { name: /Clear all missed/ }).click(); await page.waitForTimeout(800);
+      console.log('task saves', saves.length, saves.join(' | '));
+      await page.locator('.completed-jobs summary').click(); await page.waitForTimeout(300);
+      await page.locator('.completed-jobs').scrollIntoViewIfNeeded(); await page.screenshot({ path: name + '.png' }); continue;
+    }
     if (full === 'zoom') {
       await page.screenshot({ path: name + '_fit.png' });
       for (const [k, n] of [['out1', 1], ['out2', 1], ['in', 4]]) {

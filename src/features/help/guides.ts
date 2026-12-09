@@ -95,7 +95,8 @@ export const GUIDES: Guide[] = [
     where: w('Bottom bar → 🏠 Home', 'Onderste balk → 🏠 Tuis'), whereComputer: w('Green menu → Farm → Home', 'Groen kieslys → Plaas → Tuis'), to: '/', keywords: 'tasks jobs today tick done',
     steps: [
       s('Home shows the jobs that are due. Tick a job when it is done; it moves to Completed jobs (untick to reopen it).', 'Tuis wys die take wat moet gebeur. Merk ’n taak af wanneer dit klaar is; dit skuif na Voltooide take (haal die merk af om dit weer oop te maak).', 'home-jobs'),
-      s('The farm photo at the top has the Menu (☰) and, for owners, the 🧾 receipt button. Change the photo in Settings → Home screen photo.', 'Die plaasfoto bo het die Kieslys (☰) en, vir eienaars, die 🧾-strokie-knoppie. Verander die foto in Instellings → Tuisskermfoto.', 'home-banner'),
+      s('Home shows overdue jobs and the next 2 weeks; tap Show all tasks for the rest. Tap ✕ next to a job that was missed or isn’t needed, or Clear all missed to clear every overdue one. Cleared jobs go to Completed jobs, where you can put one back.', 'Tuis wys agterstallige take en die volgende 2 weke; tik Wys alle take vir die res. Tik ✕ langs ’n taak wat gemis is of nie nodig is nie, of Vee alle gemiste uit om al die agterstallige uit te vee. Uitgeveede take gaan na Klaar take, waar jy een kan terugsit.'),
+      s('The farm photo at the top has the Menu (☰) and, for owners, the 🧾 receipt button. Change the photo in Settings → 🏡 Farm.', 'Die plaasfoto bo het die Kieslys (☰) en, vir eienaars, die 🧾-strokie-knoppie. Verander die foto in Instellings → 🏡 Plaas.', 'home-banner'),
       s('Scroll down for the weather, alerts (late doses, low stock) and what is planned.', 'Rol af vir die weer, waarskuwings (laat doserings, min voorraad) en wat beplan is.'),
     ],
   },
