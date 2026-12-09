@@ -1,10 +1,14 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { readFileSync } from 'node:fs'
 import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 // The host sets the GitHub commit being built (Cloudflare: WORKERS_CI_COMMIT_SHA, Netlify: COMMIT_REF); shown in the app so we can tell which version is live.
-const version = (process.env.WORKERS_CI_COMMIT_SHA ?? process.env.CF_PAGES_COMMIT_SHA ?? process.env.COMMIT_REF ?? 'local').slice(0, 7)
+const commit = (process.env.WORKERS_CI_COMMIT_SHA ?? process.env.CF_PAGES_COMMIT_SHA ?? process.env.COMMIT_REF ?? 'local').slice(0, 7)
+// Release number from package.json (major.minor; minor follows the What's new tour version), then the commit.
+const release = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version.split('.').slice(0, 2).join('.')
+const version = `${release} · ${commit}`
 
 export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify(version) },

@@ -32,7 +32,7 @@ const SLIDES: { emoji: string; title: DictKey; text: DictKey; ownerOnly?: boolea
   { emoji: '📅', title: 'tour_tasksTitle', text: 'tour_tasksText', since: 11 },
   { emoji: '📝', title: 'tour_stockTitle', text: 'tour_stockText', since: 6, ownerOnly: true },
   { emoji: '📲', title: 'tour_inviteTitle', text: 'tour_inviteText', since: 6, ownerOnly: true },
-  { emoji: '⚙️', title: 'tour_settingsTitle', text: 'tour_settingsText', since: 2 },
+  { emoji: '⚙️', title: 'tour_settingsTitle', text: 'tour_settingsText', since: 11 },
   { emoji: '📶', title: 'tour7Title', text: 'tour7Text' },
 ]
 
