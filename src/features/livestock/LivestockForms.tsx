@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { AutoTaskWhen, useAutoTaskWhen } from '../tasks/TaskWhen'
 import { PlaceOptions } from '../../components/PlaceOptions'
 import { placeColumns, placeKey, usePlaces } from '../../lib/places'
 import { useState, type FormEvent, type ReactNode } from 'react'
@@ -148,6 +149,7 @@ function EventForm({ group, recordId }: { group: Group; recordId?: string }) {
   const qty = f.animal ? 1 : numOrNull(f.quantity)
   const newCount = countAfter(group.quantity, type, qty)
 
+  const doseWhen = useAutoTaskWhen(f.nextDue, !existing && (type === 'vaccination' || type === 'dosing') && !!f.nextDue)
   const save = useMutation({
     mutationFn: async () => {
       const row = {
@@ -183,7 +185,7 @@ function EventForm({ group, recordId }: { group: Group; recordId?: string }) {
       }
       if ((type === 'vaccination' || type === 'dosing') && f.nextDue) {
         const { error } = await supabase.from('tasks').insert({
-          farm_id: farmId, group_id: group.id, type, due_date: f.nextDue,
+          farm_id: farmId, group_id: group.id, type, due_date: doseWhen.date, time_of_day: doseWhen.half,
           title: `${t(`ev_${type}` as DictKey)}: ${group.name}${f.product ? ` (${f.product})` : ''}`,
         })
         if (error) throw error
@@ -203,7 +205,7 @@ function EventForm({ group, recordId }: { group: Group; recordId?: string }) {
   return (
     <FormShell back={back} subtitle={group.name} title={existing ? `${t('editRecord')}: ${t(`ev_${type}` as DictKey)}` : t('addEvent')}>
       <p className="muted">{group.name} · {group.quantity} {t('head')}</p>
-      <form className="card stack" onSubmit={(e) => { e.preventDefault(); save.mutate() }}>
+      <form className="card stack" onSubmit={(e) => { e.preventDefault(); if (doseWhen.ready()) save.mutate() }}>
         <fieldset className="crop-picker four" disabled={!canEdit}>
           <legend>{t('eventType')}</legend>
           {EVENT_TYPES.map((k) => (
@@ -256,6 +258,7 @@ function EventForm({ group, recordId }: { group: Group; recordId?: string }) {
         {(type === 'vaccination' || type === 'dosing') && (
           <label>{t('nextDue')}<DateInput value={f.nextDue} onChange={(e) => setF({ ...f, nextDue: e.target.value })} /></label>
         )}
+        {(type === 'vaccination' || type === 'dosing') && <AutoTaskWhen when={doseWhen} />}
         {(type === 'vaccination' || type === 'dosing') && <p className="advice">{t('vetAdvice')}</p>}
         <label>{t('grp_description')}<VoiceTextarea rows={2} value={f.notes} disabled={!canEdit} onChange={(e) => setF({ ...f, notes: e.target.value })} /></label>
         {existing && <p className="tiny muted">{formatDate(existing.date, lang)} · {t('editNoRecount')}</p>}
@@ -293,6 +296,7 @@ function BreedingForm({ group, recordId }: { group: Group; recordId?: string }) 
   const birthStart = touched ? f.birthStart : calc?.birthStart ?? ''
   const birthEnd = touched ? f.birthEnd : calc?.birthEnd ?? ''
   const what = group.species === 'cattle' ? t('cal_calving').toLowerCase() : t('cal_lambing').toLowerCase()
+  const prepWhen = useAutoTaskWhen(calc?.prepareBy ?? '', !existing && reminder && !!calc)
 
   const save = useMutation({
     mutationFn: async () => {
@@ -308,7 +312,7 @@ function BreedingForm({ group, recordId }: { group: Group; recordId?: string }) 
       if (!existing && reminder && calc) {
         const { error } = await supabase.from('tasks').insert({
           farm_id: farmId, group_id: group.id, type: group.species === 'cattle' ? 'calving' : 'lambing',
-          due_date: calc.prepareBy, title: `${t('prepareFor', { what })}: ${group.name}`,
+          due_date: prepWhen.date, time_of_day: prepWhen.half, title: `${t('prepareFor', { what })}: ${group.name}`,
         })
         if (error) throw error
       }
@@ -325,7 +329,7 @@ function BreedingForm({ group, recordId }: { group: Group; recordId?: string }) 
 
   return (
     <FormShell back={back} subtitle={group.name} title={existing ? `${t('editPlan')}: ${t('cal_joining')}` : t('addBreeding')}>
-      <form className="card stack" onSubmit={(e) => { e.preventDefault(); save.mutate() }}>
+      <form className="card stack" onSubmit={(e) => { e.preventDefault(); if (prepWhen.ready()) save.mutate() }}>
         <div className="grid2">
           <label>{t('joiningStart')}<DateInput required value={f.start} disabled={!canEdit} onChange={(e) => setF({ ...f, start: e.target.value })} /></label>
           <label>{t('joiningEnd')}<DateInput value={f.end} disabled={!canEdit} onChange={(e) => setF({ ...f, end: e.target.value })} /></label>
@@ -344,6 +348,7 @@ function BreedingForm({ group, recordId }: { group: Group; recordId?: string }) 
         {!existing && calc && (
           <label className="check"><input type="checkbox" checked={reminder} onChange={(e) => setReminder(e.target.checked)} /> {t('prepareReminder', { what, date: formatDate(calc.prepareBy, lang) })}</label>
         )}
+        {!existing && calc && reminder && <AutoTaskWhen when={prepWhen} />}
         <label>{t('grp_description')}<VoiceTextarea rows={2} value={f.notes} disabled={!canEdit} onChange={(e) => setF({ ...f, notes: e.target.value })} /></label>
         {canEdit && <button className="btn primary" disabled={save.isPending}>{save.isPending ? t('saving') : t('save')}</button>}
         <ErrorText error={save.error} />

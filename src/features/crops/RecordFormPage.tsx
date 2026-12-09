@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { AutoTaskWhen, useAutoTaskWhen } from '../tasks/TaskWhen'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ErrorText, Loading, numOrNull, textOrNull } from '../../components/ui'
@@ -161,6 +162,7 @@ function RecordForm({ type, field, seasonId: initialSeason, existing }: {
   const harvestDate = type === 'harvest' ? f.date : type === 'planting' ? f.expected : ''
   const conflicts = harvestDate ? withholdingConflicts(seasonSprays, harvestDate) : []
 
+  const reminderWhen = useAutoTaskWhen(f.expected, type === 'planting' && !existing && f.reminder === 'yes' && !!f.expected)
   const save = useMutation({
     mutationFn: async () => {
       const seasonId = season.startsWith('new:')
@@ -179,7 +181,7 @@ function RecordForm({ type, field, seasonId: initialSeason, existing }: {
           : await supabase.from('plantings').insert(row))
         if (!error && f.reminder === 'yes' && f.expected) {
           ;({ error } = await supabase.from('tasks').insert({
-            farm_id: farmId, type: 'harvest', field_id: field.id, due_date: f.expected,
+            farm_id: farmId, type: 'harvest', field_id: field.id, due_date: reminderWhen.date, time_of_day: reminderWhen.half,
             title: `${t('task_harvest')}: ${field.name} (${w(row.crop)})`,
           }))
         }
@@ -253,6 +255,7 @@ function RecordForm({ type, field, seasonId: initialSeason, existing }: {
 
   function submit(e: FormEvent) {
     e.preventDefault()
+    if (!reminderWhen.ready()) return
     save.mutate()
   }
 
@@ -317,6 +320,7 @@ function RecordForm({ type, field, seasonId: initialSeason, existing }: {
                 {t('harvestReminder')}
               </label>
             )}
+            {f.reminder === 'yes' && <AutoTaskWhen when={reminderWhen} />}
           </>
         )}
 

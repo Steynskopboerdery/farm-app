@@ -212,6 +212,17 @@ function pgFilter(rows, url, table) {
       console.log('saved', saves.join(' | '));
       await page.screenshot({ path: name + '.png', fullPage: true }); continue;
     }
+    if (full === 'dosetask') { // Animal event: next dose on a busy day; warning, add-too, save
+      const saves = []; page.on('request', (r) => { if (r.method() === 'POST' && r.url().includes('/rest/v1/tasks')) saves.push(r.postData()); });
+      await page.getByLabel(/Remind me about the next one/).fill('2026-12-12'); await page.waitForTimeout(400);
+      console.log('warning', (await page.locator('.clash-box').innerText().catch(() => 'none')).replace(/\n+/g, ' / '));
+      await page.screenshot({ path: name + '_warn.png', fullPage: true });
+      await page.getByRole('button', { name: /^Save$/ }).click(); await page.waitForTimeout(300);
+      console.log('saves after first tap', saves.length, '| nudge', await page.locator('.clash-box.nudge').count());
+      await page.getByRole('button', { name: /Add it to this day too/ }).click(); await page.waitForTimeout(200);
+      await page.getByRole('button', { name: /^Save$/ }).click(); await page.waitForTimeout(1200);
+      console.log('saved', saves.join(' | ')); continue;
+    }
     if (full === 'cleartasks') { // Home: tap ✕ on one task, then Clear all missed; log the saves
       page.on('dialog', (d) => d.accept());
       const saves = []; page.on('request', (r) => { if (r.method() === 'PATCH' && r.url().includes('/rest/v1/tasks')) saves.push(r.postData()); });
