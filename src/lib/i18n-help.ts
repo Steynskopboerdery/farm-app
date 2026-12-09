@@ -18,6 +18,7 @@ export const enHelp = {
   help_open: 'Open {what}',
   help_next: 'Next',
   help_pictures: 'Pictures are from a test farm, so names and numbers differ from yours. The red box shows where to tap.',
+  help_stepOf: 'Step {n} of {total}',
   help_tour: 'Want the short welcome tour again? Menu → ❓ How the app works.',
 }
 
@@ -39,5 +40,6 @@ export const afHelp: Record<keyof typeof enHelp, string> = {
   help_open: 'Maak {what} oop',
   help_next: 'Volgende',
   help_pictures: 'Prente is van ’n toetsplaas, so name en getalle verskil van joune. Die rooi blokkie wys waar om te tik.',
+  help_stepOf: 'Stap {n} van {total}',
   help_tour: 'Wil jy die kort welkom-toer weer sien? Kieslys → ❓ Hoe die app werk.',
 }

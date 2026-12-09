@@ -110,9 +110,14 @@ export function HelpGuidePage() {
       </div>
       <ol className="help-steps">
         {g.steps.map((s, n) => (
-          <li key={n}>
-            <div className="help-step"><span className="help-num">{n + 1}</span><p>{s[lang]}</p></div>
-            {s.shot && <img className="help-shot" src={`/help/${s.shot}.webp`} alt="" loading="lazy" decoding="async" />}
+          <li key={n} className="help-card">
+            <div className="help-card-head"><span className="help-num">{n + 1}</span><span>{t('help_stepOf', { n: n + 1, total: g.steps.length })}</span></div>
+            {s.shot && (
+              <figure className="help-figure">
+                <img className="help-shot" src={`/help/${s.shot}.webp`} alt={s[lang]} loading="lazy" decoding="async" />
+              </figure>
+            )}
+            <p className="help-text">{s.shot ? '👆 ' : ''}{s[lang]}</p>
           </li>
         ))}
       </ol>
