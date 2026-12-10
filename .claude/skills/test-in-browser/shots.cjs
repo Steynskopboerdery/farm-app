@@ -219,6 +219,16 @@ function pgFilter(rows, url, table) {
       await page.getByRole('link', { name: new RegExp(full.slice(5)) }).first().click(); await page.waitForTimeout(800);
       await page.screenshot({ path: name + '.png' }); continue;
     }
+    if (full && full.startsWith('inject:')) { // try a look: load <file>.css (and <file>.js if there) into the page, then screenshot
+      const fs = require('fs'), base = full.slice(7);
+      if (process.env.ZOOMIN) for (let z = 0; z < +process.env.ZOOMIN; z++) { await page.locator('.leaflet-control-zoom-in').click(); await page.waitForTimeout(700); }
+      if (process.env.PANY) { await page.mouse.move(200, 500); await page.mouse.down(); await page.mouse.move(200, 500 - +process.env.PANY, { steps: 12 }); await page.mouse.up(); await page.waitForTimeout(1500); }
+      await page.addStyleTag({ content: fs.readFileSync(base + '.css', 'utf8') });
+      if (fs.existsSync(base + '.js')) await page.evaluate(fs.readFileSync(base + '.js', 'utf8'));
+      if (process.env.CLICKLABEL) { await page.locator('.area-label', { hasText: new RegExp('^' + process.env.CLICKLABEL + '$') }).first().click({ force: true }).catch(() => {}); await page.waitForTimeout(900);
+        await page.addStyleTag({ content: fs.readFileSync(base + '.css', 'utf8') }); if (fs.existsSync(base + '.js')) await page.evaluate(fs.readFileSync(base + '.js', 'utf8')); }
+      await page.waitForTimeout(2500); await page.screenshot({ path: name + '.png' }); continue;
+    }
     if (full === 'addtask') { // Tasks page: add a task on a busy day, see the warning, move it, save
       const saves = []; page.on('request', (r) => { if (r.method() === 'POST' && r.url().includes('/rest/v1/tasks')) saves.push(r.postData()); });
       await page.getByRole('button', { name: /^\+ Add task$/ }).click(); await page.waitForTimeout(300);
