@@ -11,6 +11,7 @@ import { useFarm, useFarmId } from '../../farm/FarmProvider'
 import { hectaresFromBoundary, type Boundary } from '../../lib/calc/area'
 import { CAMP_COLOUR, cropColour } from '../../lib/crops'
 import { formatDate, formatHa, formatNumber } from '../../lib/format'
+import { useLivePicture } from '../../lib/liveSatellite'
 import { useI18n } from '../../lib/i18n'
 import { useCamps, useCurrentPlantings, useFields } from '../../lib/queries'
 import { supabase } from '../../lib/supabase'
@@ -119,6 +120,13 @@ export function MapPage() {
     return a.hectares ? `${what} · ${formatHa(a.hectares, lang)}` : what
   }
 
+  // Fit the fields into the part of the map not covered by the cards at the bottom.
+  const bottomRef = useRef<HTMLDivElement | null>(null)
+  const fitPad = (): L.FitBoundsOptions => {
+    const h = bottomRef.current ? bottomRef.current.getBoundingClientRect().height + (window.innerWidth < 1024 ? 0 : 24) : 0
+    return { paddingTopLeft: [30, 30], paddingBottomRight: [30, 30 + h] }
+  }
+
   const selectedArea = selected ? areas.find((a) => a.kind === selected.kind && a.id === selected.id) ?? null : null
 
   // Create the map once.
@@ -130,6 +138,7 @@ export function MapPage() {
     // Extra layers sit under the field outlines so fields stay easy to tap.
     map.createPane('geo').style.zIndex = '350'
     // The greenness picture lies over the fields but lets taps through to them.
+    const lp = map.createPane('live'); lp.style.zIndex = '250'; lp.style.pointerEvents = 'none'
     const gp = map.createPane('green'); gp.style.zIndex = '450'; gp.style.pointerEvents = 'none'
     groupRef.current = L.featureGroup().addTo(map)
     pinGroupRef.current = L.layerGroup().addTo(map)
@@ -210,6 +219,15 @@ export function MapPage() {
   const showIdx = days.length ? Math.min(slide ?? days.length - 1, days.length - 1) : -1
   const picDay = days.length && dayIdx != null ? days[Math.min(dayIdx, days.length - 1)].date : null
   const farmPic = useFarmPicture(farmId, greenAreas, greenOn, picDay)
+  const framedRef = useRef(false)
+  useEffect(() => {
+    if (!greenOn) { framedRef.current = false; return }
+    if (framedRef.current || !farmPic.data) return
+    framedRef.current = true
+    const g = groupRef.current
+    if (g && g.getLayers().length) setTimeout(() => mapRef.current?.fitBounds(g.getBounds(), fitPad()), 50)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [greenOn, farmPic.data])
   const dayHealth = showIdx >= 0
     ? farmHealth(areas.filter((a) => a.kind === 'field' && !a.grazing).map((a) => ({ hectares: a.hectares, ndvi: days[showIdx].ndvi.get(a.id) ?? null })))
     : null
@@ -220,6 +238,18 @@ export function MapPage() {
     if (!map || !greenOn || !farmPic.data) return
     greenRef.current = L.imageOverlay(greenView === 'patch' ? farmPic.data.patchUrl : farmPic.data.greenUrl, farmPic.data.bounds, { pane: 'green', interactive: false, className: 'green-img' }).addTo(map)
   }, [greenOn, farmPic.data, greenView])
+  // Live satellite: the newest clear real-colour picture around the farm, over the normal (older, sharper) photo.
+  const LIVE_LAYER = 'live_satellite'
+  const liveOn = shownLayers.includes(LIVE_LAYER)
+  const livePic = useLivePicture(farmId, greenAreas, liveOn)
+  const liveRef = useRef<L.ImageOverlay | null>(null)
+  useEffect(() => {
+    const map = mapRef.current
+    liveRef.current?.remove()
+    liveRef.current = null
+    if (!map || !liveOn || !livePic.data) return
+    liveRef.current = L.imageOverlay(livePic.data.url, livePic.data.bounds, { pane: 'live', interactive: false, className: 'live-img' }).addTo(map)
+  }, [liveOn, livePic.data])
   const setView = (v: 'green' | 'patch') => { setGreenView(v); localStorage.setItem('farm.greenView', v) }
 
   // Once a week the saved greenness brings itself up to date when the map is opened (only new pictures are read).
@@ -318,7 +348,7 @@ export function MapPage() {
       layersRef.current.set(`${a.kind}:${a.id}`, layer)
     }
     if (!fittedRef.current && group.getLayers().length > 0 && !params.get('focus')) {
-      map.fitBounds(group.getBounds(), { padding: [30, 30] })
+      map.fitBounds(group.getBounds(), fitPad())
       fittedRef.current = true
     }
     fitLabels()
@@ -596,7 +626,7 @@ export function MapPage() {
 
   function fitAll() {
     const g = groupRef.current
-    if (g && g.getLayers().length) { mapRef.current?.fitBounds(g.getBounds(), { padding: [30, 30] }); return }
+    if (g && g.getLayers().length) { mapRef.current?.fitBounds(g.getBounds(), fitPad()); return }
     // No outlines yet: show the switched-on extra layers instead.
     const extra = [...extraRef.current.values()].map((l) => (l as L.GeoJSON).getBounds?.()).filter((b) => b?.isValid())
     if (extra.length) mapRef.current?.fitBounds(extra.reduce((a, b) => a.extend(b)), { padding: [30, 30], maxZoom: 15 })
@@ -629,6 +659,15 @@ export function MapPage() {
         )}
       </div>
 
+      {liveOn && mode === 'view' && (
+        <div className={`live-chip ${livePic.data ? '' : 'busy'}`}>
+          {livePic.isFetching && !livePic.data ? t('live_loading')
+            : livePic.isError ? t('live_failed')
+            : livePic.data ? <><b>🛰 {t('live_chip', { date: formatDate(livePic.data.date, lang) })}</b><span>{t('live_hint')}</span></>
+            : t('live_none')}
+        </div>
+      )}
+
       {layersOpen && mode === 'view' && (
         <div className="map-sheet layer-sheet">
           <div className="card-head"><h2>🗺 {t('mapLayers')}</h2><button className="btn small" onClick={() => setLayersOpen(false)} aria-label={t('close')}>✕</button></div>
@@ -648,6 +687,13 @@ export function MapPage() {
               <input type="checkbox" checked={shownLayers.includes(WATER_LAYER)} onChange={() => toggleLayer(WATER_LAYER)} />
               <span className="layer-swatches"><i style={{ background: '#1565c0' }} /><i style={{ background: '#29b6f6' }} /></span>
               <span><strong>💧 {t('w_layer')}</strong><span className="tiny muted block">{t('w_layerNote')}</span></span>
+            </label>
+          )}
+          {areas.some((a) => a.boundary && !a.isSample) && (
+            <label className="layer-row">
+              <input type="checkbox" checked={liveOn} onChange={() => toggleLayer(LIVE_LAYER)} />
+              <span className="layer-swatches"><i style={{ background: '#6f8f4e' }} /><i style={{ background: '#b9a47a' }} /><i style={{ background: '#3d6b8a' }} /></span>
+              <span><strong>🛰 {t('live_layer')}</strong><span className="tiny muted block">{t('live_layerNote')}</span></span>
             </label>
           )}
           {areas.some((a) => a.boundary && !a.isSample) && (
@@ -677,7 +723,7 @@ export function MapPage() {
       )}
 
       {mode === 'view' && !selectedArea && !selectedPin && !layersOpen && (
-        <div className="map-bottom">
+        <div className="map-bottom" ref={bottomRef}>
         {!greenOn && <MapSummary areas={areas} greens={greens.data} />}
         {greenOn && (
         <div className="green-card">

@@ -126,11 +126,12 @@ export const GUIDES: Guide[] = [
   {
     id: 'map-layers', group: 'farm', emoji: '🗺️', title: w('Map layers: greenness, water, geology', 'Kaartlae: groenheid, water, geologie'),
     summary: w('Show crop greenness and weak spots, water pipes and tanks, and other layers on the map.', 'Wys gewasgroenheid en swak kolle, waterpype en tenks, en ander lae op die kaart.'),
-    where: w('Map → 🗺 Layers', 'Kaart → 🗺 Lae'), to: '/map', area: 'map', keywords: 'layers greenness ndvi weak spots satellite water geology',
+    where: w('Map → 🗺 Layers', 'Kaart → 🗺 Lae'), to: '/map', area: 'map', keywords: 'layers greenness ndvi weak spots satellite live recent true colour water geology',
     steps: [
       s('On the Map tap 🗺 Layers.', 'Tik 🗺 Lae op die Kaart.', 'map-layers'),
       s('Tick what you want to see, for example 🌱 Crop greenness or Water. Close the list to look at the map.', 'Merk wat jy wil sien, byvoorbeeld 🌱 Gewasgroenheid of Water. Maak die lys toe om na die kaart te kyk.', 'map-layersheet'),
-      s('With Crop greenness on, the small card switches between Greenness and Weak spots (parts weaker than the rest of that field). Grey is cloud. It updates itself every week.', 'Met Gewasgroenheid aan wissel die klein kaartjie tussen Groenheid en Swak kolle (dele swakker as die res van daardie land). Grys is wolke. Dit werk elke week self by.', 'map-green'),
+      s('With Crop greenness on, the card at the bottom has a date slider: slide or tap ‹ › to see an earlier satellite picture of the whole farm, with the crop health bar for that day. Switch between Greenness and Weak spots (parts weaker than the rest of that field). Grey is cloud. New pictures are fetched every week.', 'Met Gewasgroenheid aan het die kaart onder ’n datumskuifbalk: skuif of tik ‹ › om ’n vroeër satellietfoto van die hele plaas te sien, met die gewasgesondheidsbalk vir daardie dag. Wissel tussen Groenheid en Swak kolle (dele swakker as die res van daardie land). Grys is wolke. Nuwe foto’s word elke week gehaal.', 'map-green'),
+      s('Tick 🛰 Live satellite (recent) to see the newest clear satellite picture of the farm, a few days old. It is blurrier than the normal photo (10 m squares) but shows this week: harvested lands, green lands, full dams. The date is shown top left.', 'Merk 🛰 Lewendige satelliet (onlangs) om die nuutste helder satellietfoto van die plaas te sien, ’n paar dae oud. Dit is vaer as die gewone foto (10 m-blokkies) maar wys hierdie week: geoeste lande, groen lande, vol damme. Die datum wys links bo.', 'map-live'),
       s('Tap any field to see its name, size and latest greenness, and open its details.', 'Tik enige land om sy naam, grootte en jongste groenheid te sien, en sy besonderhede oop te maak.', 'map-field'),
     ],
   },

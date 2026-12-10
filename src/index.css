@@ -1056,3 +1056,13 @@ input[type=file]::file-selector-button { font: inherit; font-weight: 700; color:
 .gd-slider { gap: 2px; }
 .gd-slider input[type=range]:focus-visible { outline: 2px solid #c6f36b; outline-offset: 2px; border-radius: 8px; }
 .map-bottom .green-card { gap: 8px; }
+
+/* Live satellite: newest clear picture over the farm, with its date */
+.live-img { image-rendering: auto; filter: saturate(1.08) contrast(1.06);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse at center, #000 62%, transparent 100%); }
+.live-chip { position: absolute; top: 128px; left: 12px; z-index: 950; align-items: flex-start !important; text-align: left !important;
+  background: rgba(20, 29, 23, 0.86); color: #fff; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-radius: 999px; padding: 6px 14px; font-size: 0.82rem; display: flex; flex-direction: column; align-items: center; line-height: 1.25;
+  box-shadow: 0 4px 14px rgba(0,0,0,.25); pointer-events: none; max-width: calc(100% - 200px); text-align: center; border-radius: 14px; }
+.live-chip b { font-weight: 600; }
+.live-chip span { opacity: .75; font-size: 0.72rem; }
