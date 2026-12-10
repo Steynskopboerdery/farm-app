@@ -980,9 +980,11 @@ fieldset.chips legend { width: 100%; margin-bottom: 4px; padding: 0; }
 .cal-head { align-items: center; gap: 8px; }
 .cal-month { text-align: center; margin: 0; text-transform: capitalize; }
 .cal-today { align-self: center; }
-.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .cal-wd { text-align: center; font-size: .8rem; font-weight: 700; color: var(--muted); padding: 2px 0; }
-.cal-cell { position: relative; aspect-ratio: 1; min-height: 42px; border: 0; border-radius: 10px; background: var(--soft); font: inherit; color: var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.cal-cell { position: relative; aspect-ratio: 1; min-height: 42px; border-radius: 10px; background: var(--soft); color: var(--ink); }
+.cal-btn { width: 100%; height: 100%; border: 0; background: transparent; font: inherit; color: inherit; cursor: pointer; display: grid; place-items: center; padding: 0; border-radius: inherit; min-height: 0; }
+.cal-items, .cal-pop { display: none; }
 .cal-cell.empty { background: transparent; cursor: default; }
 .cal-cell.has { background: #dfeccf; font-weight: 750; }
 .cal-cell.late { background: var(--warn-bg); color: var(--warn); }
@@ -991,7 +993,30 @@ fieldset.chips legend { width: 100%; margin-bottom: 4px; padding: 0; }
 .cal-count { position: absolute; top: 3px; right: 4px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--brand-2); color: #fff; font-size: .72rem; font-weight: 800; display: grid; place-items: center; }
 .cal-cell.sel .cal-count { background: #fff; color: var(--brand); }
 .cal-day h3 { margin: 4px 0 0; }
-@media (min-width: 1024px) { .tasks-page { max-width: 860px; } .cal-cell { aspect-ratio: auto; min-height: 64px; } }
+@media (min-width: 760px) {
+  .tasks-page { max-width: 1400px; }
+  .cal-grid { gap: 6px; }
+  .cal-cell { aspect-ratio: auto; min-height: 112px; }
+  .cal-btn { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; text-align: left; padding: 6px 8px; gap: 3px; }
+  .cal-num { font-size: .95rem; }
+  .cal-count { top: 6px; right: 6px; }
+  .cal-items { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .cal-item { display: block; font-size: .74rem; font-weight: 600; line-height: 1.25; background: rgba(255,255,255,.75); color: var(--ink); border-radius: 6px; padding: 2px 6px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cal-cell.sel .cal-item { background: rgba(255,255,255,.18); color: #fff; }
+  .cal-more { font-size: .72rem; opacity: .8; padding-left: 4px; }
+  .cal-pop { display: flex; flex-direction: column; gap: 10px; position: absolute; top: -6px; left: -6px; z-index: 30; width: max(300px, 200%);
+    background: #fff; color: var(--ink); border-radius: 14px; padding: 14px; box-shadow: 0 14px 40px rgba(0,0,0,.22), 0 0 0 2px var(--brand); }
+  .cal-pop.right { left: auto; right: -6px; }
+  .cal-pop-head { align-items: center; gap: 8px; }
+  .cal-pop-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow: auto; }
+  .cal-pop-list li { border-left: 3px solid var(--brand-2); padding: 2px 0 2px 10px; font-weight: 600; line-height: 1.35; }
+  .cal-pop .btn { align-self: flex-start; }
+  .cal-day { display: none; }
+}
+.day-head { align-items: center; gap: 10px; }
+.day-title h1 { margin: 0; }
+.day-title { text-align: center; }
 .page-head { align-items: center; gap: 10px; }
 
 /* Chip rows that wrap instead of scrolling sideways (nothing hidden off the edge) */

@@ -15,6 +15,7 @@ import { LandPage } from './features/land/LandPage'
 import { MapImportPage } from './features/land/MapImportPage'
 import { SettingsPage } from './features/settings/SettingsPage'
 import { TasksPage } from './features/tasks/TasksPage'
+import { TaskDayPage } from './features/tasks/TaskDayPage'
 import { WeatherPage } from './features/weather/WeatherPage'
 import { GroupPage } from './features/livestock/GroupPage'
 import { LivestockFormPage } from './features/livestock/LivestockForms'
@@ -96,6 +97,7 @@ export default function App() {
           <Route path="land/:kind/:id" element={<LandDetailPage />} />
           <Route path="land/field/:id/record/:type/:recordId?" element={<RecordFormPage />} />
           <Route path="tasks" element={<TasksPage />} />
+          <Route path="tasks/:date" element={<TaskDayPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="settings/:section" element={<SettingsPage />} />
           <Route path="weather" element={<WeatherPage />} />

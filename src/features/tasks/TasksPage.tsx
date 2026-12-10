@@ -22,6 +22,7 @@ export function TasksPage() {
   const [month, setMonth] = useState(today.slice(0, 7))
   const [day, setDay] = useState(today)
   const [adding, setAdding] = useState(false)
+  const [open, setOpen] = useState(false)
 
   if (tasks.isLoading) return <Loading />
   const all = tasks.data ?? []
@@ -68,19 +69,50 @@ export function TasksPage() {
           {weekdays.map((w, i) => <div key={i} className="cal-wd" aria-hidden>{w}</div>)}
           {weeks.flat().map((d, i) => {
             if (!d) return <div key={i} className="cal-cell empty" />
-            const list = byDay.get(d) ?? []
+            const list = (byDay.get(d) ?? []).slice().sort((p, q) => order(p.time_of_day) - order(q.time_of_day))
             const cls = ['cal-cell', d === today ? 'today' : '', d === day ? 'sel' : '', list.length ? 'has' : '', d < today && list.length ? 'late' : ''].join(' ')
+            const col = i % 7
             return (
-              <button key={d} type="button" className={cls} onClick={() => setDay(d)}
-                aria-label={`${formatDate(d, lang)}: ${list.length}`} aria-pressed={d === day}>
-                <span className="cal-num">{Number(d.slice(8))}</span>
-                {list.length > 0 && <span className="cal-count">{list.length}</span>}
-              </button>
+              <div key={d} className={cls}>
+                <button type="button" className="cal-btn" onClick={() => { setDay(d); setOpen(d === day ? !open : true) }}
+                  aria-label={`${formatDate(d, lang)}: ${list.length}`} aria-pressed={d === day} aria-expanded={d === day && open}>
+                  <span className="cal-num">{Number(d.slice(8))}</span>
+                  {list.length > 0 && <span className="cal-count">{list.length}</span>}
+                  {list.length > 0 && (
+                    <span className="cal-items">
+                      {list.slice(0, 3).map((x) => <span key={x.id} className="cal-item">{x.title}</span>)}
+                      {list.length > 3 && <span className="cal-more">{t('tk_moreN', { n: list.length - 3 })}</span>}
+                    </span>
+                  )}
+                </button>
+                {d === day && open && (
+                  <div className={`cal-pop ${col >= 4 ? 'right' : ''}`} role="dialog" aria-label={formatDate(d, lang)}>
+                    <div className="row cal-pop-head">
+                      <b className="grow">{formatDate(d, lang)}</b>
+                      <button type="button" className="job-clear" aria-label={t('tk_close')} onClick={() => setOpen(false)}>✕</button>
+                    </div>
+                    {list.length === 0 ? <p className="small muted">{t('tk_dayNone')}</p> : (
+                      <ul className="cal-pop-list">
+                        {list.map((x) => (
+                          <li key={x.id}>
+                            {x.time_of_day && <span className="small muted block">{halfLabel(t, x.time_of_day).replace(/ · $/, '')}</span>}
+                            <span className="block">{x.title}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <Link to={`/tasks/${d}`} className="btn primary small">{t('tk_openDay')} ›</Link>
+                  </div>
+                )}
+              </div>
             )
           })}
         </div>
         <div className="stack cal-day">
-          <h3>{formatDate(day, lang)}</h3>
+          <div className="row">
+            <h3 className="grow">{formatDate(day, lang)}</h3>
+            <Link to={`/tasks/${day}`} className="btn small">{t('tk_openDay')} ›</Link>
+          </div>
           {dayTasks.length === 0 ? <p className="small muted">{t('tk_dayNone')}</p> : <TaskList tasks={dayTasks} />}
         </div>
       </section>
@@ -92,10 +124,10 @@ export function TasksPage() {
   )
 }
 
-const order = (h: string | null) => (h === 'morning' ? 0 : h === 'afternoon' ? 2 : 1)
+export const order = (h: string | null) => (h === 'morning' ? 0 : h === 'afternoon' ? 2 : 1)
 
 /** Tick done, or ✕ clear (missed or not needed), like on Home. */
-function TaskList({ tasks, showDate }: { tasks: Tables<'tasks'>[]; showDate?: boolean }) {
+export function TaskList({ tasks, showDate }: { tasks: Tables<'tasks'>[]; showDate?: boolean }) {
   const { t, lang } = useI18n()
   const { can } = useFarm()
   const qc = useQueryClient()
@@ -116,8 +148,7 @@ function TaskList({ tasks, showDate }: { tasks: Tables<'tasks'>[]; showDate?: bo
                 <span className="block">{task.title}</span>
                 {(showDate || task.time_of_day || task.notes) && (
                   <span className="small muted">
-                    {halfLabel(t, task.time_of_day)}{showDate ? formatDateShort(task.due_date, lang) : ''}
-                    {task.notes ? `${showDate || task.time_of_day ? ' · ' : ''}${task.notes}` : ''}
+                    {[halfLabel(t, task.time_of_day).replace(/ · $/, ''), showDate ? formatDateShort(task.due_date, lang) : '', task.notes ?? ''].filter(Boolean).join(' · ')}
                   </span>
                 )}
               </span>
@@ -134,7 +165,7 @@ function TaskList({ tasks, showDate }: { tasks: Tables<'tasks'>[]; showDate?: bo
   )
 }
 
-function AddTask({ initialDate, onDone }: { initialDate: string; onDone: () => void }) {
+export function AddTask({ initialDate, onDone }: { initialDate: string; onDone: () => void }) {
   const { t } = useI18n()
   const { isOwner } = useFarm()
   const farmId = useFarmId()
