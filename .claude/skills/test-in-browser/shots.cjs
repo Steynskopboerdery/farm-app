@@ -176,6 +176,7 @@ function pgFilter(rows, url, table) {
           if (a.offline) { await ctx.setOffline(true); continue; }
           if (a.plant) { global.PLANT = true; continue; }
           if (a.waitFor) { await loc(a.waitFor).waitFor({ timeout: a.timeout || 60000 }); await page.waitForTimeout(800); continue; }
+          if (a.press) { const el = loc(a.press); await el.focus(); for (const k of a.keys) { await page.keyboard.press(k); await page.waitForTimeout(80); } await page.waitForTimeout(a.after || 500); continue; }
           if (a.wait) { await page.waitForTimeout(a.wait); continue; }
           if (a.fill) { await loc(a.fill).fill(a.value); await page.waitForTimeout(300); continue; }
           if (a.select) { await loc(a.select).selectOption(a.value); await page.waitForTimeout(300); continue; }

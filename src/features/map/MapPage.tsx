@@ -21,14 +21,15 @@ import { PIN_EMOJI, usePins } from '../../lib/farmRecords'
 import { PinDetails, PinForm } from './PinSheets'
 import { MapSidePanel } from './MapSidePanel'
 import { cardFits, cardName, shortName } from './labels'
-import { MapSummary } from './MapSummary'
+import { HealthBar, MapSummary } from './MapSummary'
+import { farmHealth } from '../../lib/calc/farmHealth'
 import { thinRing, type Pt } from './thinDots'
 import { addHole } from './holes'
 import { buildLayer, LEGEND, loadShownLayers, saveShownLayers, useMapLayers } from './mapLayers'
 import { makeFarmLayers, type Progress } from '../../lib/terrain/makeLayers'
 import { useLatestChecks, useWaterPipes, useWaterPoints } from '../../lib/water'
 import { buildWaterLayer, WATER_LAYER } from '../water/waterLayer'
-import { greennessHistory, PATCH_COLOURS, saveGreenness, savedKeys, useFarmPicture, useLatestGreenness } from '../../lib/greenness'
+import { greennessHistory, PATCH_COLOURS, saveGreenness, savedKeys, useFarmPicture, useGreennessDays, useLatestGreenness } from '../../lib/greenness'
 import { ndviColour } from '../../lib/calc/cropHealth'
 import { useQueryClient } from '@tanstack/react-query'
 
@@ -200,7 +201,18 @@ export function MapPage() {
   const [greenView, setGreenView] = useState<'green' | 'patch'>(() => (localStorage.getItem('farm.greenView') === 'patch' ? 'patch' : 'green'))
   const greenAreas = useMemo(() => areas.filter((a) => a.boundary && !a.isSample).map((a) => ({ id: a.id, kind: a.kind, boundary: a.boundary as never })), [areas])
   const greenOn = shownLayers.includes(GREEN_LAYER) && mode === 'view'
-  const farmPic = useFarmPicture(farmId, greenAreas, greenOn)
+  // The date slider: every day with saved greenness in the last year; the newest is shown first.
+  const greenDays = useGreennessDays(farmId, greenOn)
+  const days = greenDays.data ?? []
+  const [slide, setSlide] = useState<number | null>(null)          // where the slider is (null = newest)
+  const [dayIdx, setDayIdx] = useState<number | null>(null)        // the day being fetched, set a moment after sliding stops
+  useEffect(() => { const h = setTimeout(() => setDayIdx(slide), 450); return () => clearTimeout(h) }, [slide])
+  const showIdx = days.length ? Math.min(slide ?? days.length - 1, days.length - 1) : -1
+  const picDay = days.length && dayIdx != null ? days[Math.min(dayIdx, days.length - 1)].date : null
+  const farmPic = useFarmPicture(farmId, greenAreas, greenOn, picDay)
+  const dayHealth = showIdx >= 0
+    ? farmHealth(areas.filter((a) => a.kind === 'field' && !a.grazing).map((a) => ({ hectares: a.hectares, ndvi: days[showIdx].ndvi.get(a.id) ?? null })))
+    : null
   useEffect(() => {
     const map = mapRef.current
     greenRef.current?.remove()
@@ -667,13 +679,49 @@ export function MapPage() {
       {mode === 'view' && !selectedArea && !selectedPin && !layersOpen && (
         <div className="map-bottom">
         {!greenOn && <MapSummary areas={areas} greens={greens.data} />}
-        <div className="map-sheet compact">
+        {greenOn && (
+        <div className="green-card">
+          {days.length > 1 && (
+            <div className="gd-slider">
+              <div className="gd-head">
+                <button type="button" className="gd-step" disabled={showIdx <= 0} onClick={() => setSlide(Math.max(0, showIdx - 1))} aria-label={t('map_dayEarlier')}>‹</button>
+                <b>🛰 {formatDate(days[showIdx].date, lang)}</b>
+                <button type="button" className="gd-step" disabled={showIdx >= days.length - 1} onClick={() => setSlide(Math.min(days.length - 1, showIdx + 1))} aria-label={t('map_dayLater')}>›</button>
+              </div>
+              <input type="range" min={0} max={days.length - 1} step={1} value={showIdx} aria-label={t('map_dayPick')}
+                onChange={(e) => setSlide(Number(e.target.value))} />
+              <div className="gd-ends tiny"><span>{formatDate(days[0].date, lang)}</span><span>{t('map_dayNewest')}</span></div>
+            </div>
+          )}
+          {farmPic.isFetching && <p className="tiny">🛰 {t('chh_picLoading')}</p>}
+          {farmPic.isError && <p className="tiny">{t('ch_failed', { msg: String((farmPic.error as Error)?.message ?? '') })}</p>}
+          {farmPic.data === null && !farmPic.isFetching && <p className="tiny">{t(picDay ? 'map_dayCloudy' : 'ch_none')}</p>}
+          {farmPic.data && (
+            <>
+              <div className="segmented" role="group">
+                <button type="button" className={greenView === 'green' ? 'on' : ''} onClick={() => setView('green')}>{t('chh_viewGreen')}</button>
+                <button type="button" className={greenView === 'patch' ? 'on' : ''} onClick={() => setView('patch')}>{t('chh_viewPatch')}</button>
+              </div>
+              <p className="tiny green-legend">
+                {greenView === 'green'
+                  ? <>{[0.15, 0.4, 0.6, 0.85].map((v) => <i key={v} className="ch-swatch" style={{ background: `rgb(${ndviColour(v).join(',')})` }} />)} {t('chh_legendGreen')}</>
+                  : (['weaker', 'same', 'stronger'] as const).map((k) => <span key={k} className="nowrap"><i className="ch-swatch" style={{ background: `rgb(${PATCH_COLOURS[k].join(',')})` }} />{t(`chh_p_${k}`)} </span>)}
+              </p>
+              {farmPic.data.date !== days[showIdx]?.date && <p className="tiny muted">{t('chh_picDate', { date: formatDate(farmPic.data.date, lang) })}</p>}
+            </>
+          )}
+          {dayHealth && dayHealth.ha > 0 && (
+            <div className="gd-health"><b className="tiny">{t('map_health')}</b><HealthBar health={dayHealth} /></div>
+          )}
+        </div>
+        )}
+        {!greenOn && <div className="map-sheet compact">
           <div className="btn-row">
             {isOwner && <button className="btn primary" onClick={() => startDrawing(null)}>✎ {t('mapDraw')}</button>}
             <button className={`btn ${isOwner ? '' : 'primary'}`} onClick={() => { setNewPin(null); setMode('pin') }}>📍 {t('pinAdd')}</button>
           </div>
           <p className="tiny muted">{t('mapAttribution')}</p>
-        </div>
+        </div>}
         </div>
       )}
 
@@ -772,27 +820,6 @@ export function MapPage() {
             {isOwner && <button className="btn" onClick={startEditing}>{t('mapEditOutline')}</button>}
             {isOwner && <button className="btn danger" onClick={removeOutline}>{t('mapDeleteOutline')}</button>}
           </div>
-        </div>
-      )}
-      {greenOn && !selectedArea && !layersOpen && (
-        <div className="green-card">
-          {farmPic.isFetching && !farmPic.data && <p className="tiny">🛰 {t('chh_picLoading')}</p>}
-          {farmPic.isError && <p className="tiny">{t('ch_failed', { msg: String((farmPic.error as Error)?.message ?? '') })}</p>}
-          {farmPic.data === null && <p className="tiny">{t('ch_none')}</p>}
-          {farmPic.data && (
-            <>
-              <div className="segmented" role="group">
-                <button type="button" className={greenView === 'green' ? 'on' : ''} onClick={() => setView('green')}>{t('chh_viewGreen')}</button>
-                <button type="button" className={greenView === 'patch' ? 'on' : ''} onClick={() => setView('patch')}>{t('chh_viewPatch')}</button>
-              </div>
-              <p className="tiny green-legend">
-                {greenView === 'green'
-                  ? <>{[0.15, 0.4, 0.6, 0.85].map((v) => <i key={v} className="ch-swatch" style={{ background: `rgb(${ndviColour(v).join(',')})` }} />)} {t('chh_legendGreen')}</>
-                  : (['weaker', 'same', 'stronger'] as const).map((k) => <span key={k} className="nowrap"><i className="ch-swatch" style={{ background: `rgb(${PATCH_COLOURS[k].join(',')})` }} />{t(`chh_p_${k}`)} </span>)}
-              </p>
-              <p className="tiny muted">{t('chh_picDate', { date: formatDate(farmPic.data.date, lang) })}</p>
-            </>
-          )}
         </div>
       )}
       {error != null && <div className="map-error"><ErrorText error={error} /></div>}

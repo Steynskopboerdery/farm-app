@@ -32,17 +32,17 @@ function utmRings(b: Polygon | MultiPolygon, zone: number): Ring[][] {
 const inField = (p: [number, number], polys: Ring[][]) => polys.some(([outer, ...holes]) => insideRing(p, outer) && !holes.some((h) => insideRing(p, h)))
 
 /** Picture dates for a tile from `from` (YYYY-MM-DD) to today, newest first. */
-export async function listPictures(tile: { zone: number; band: string; square: string }, from: string): Promise<{ id: string; date: string }[]> {
+export async function listPictures(tile: { zone: number; band: string; square: string }, from: string, to?: string): Promise<{ id: string; date: string }[]> {
   const out: { id: string; date: string }[] = []
   const d = new Date(`${from.slice(0, 7)}-01T00:00:00Z`)
-  const now = new Date()
+  const now = to ? new Date(`${to}T23:59:59Z`) : new Date()
   const months: string[] = []
   while (d <= now) { months.push(`${d.getUTCFullYear()}/${d.getUTCMonth() + 1}`); d.setUTCMonth(d.getUTCMonth() + 1) }
   for (const m of months.reverse()) {
     const prefix = `${ROOT}/${tile.zone}/${tile.band}/${tile.square}/${m}/`
     const res = await fetch(`${STORE}/?list-type=2&delimiter=/&prefix=${encodeURIComponent(prefix)}`)
     if (!res.ok) throw new Error(`Satellite pictures not available (${res.status})`)
-    out.push(...scenesFromListing(await res.text()).filter((s) => s.date >= from))
+    out.push(...scenesFromListing(await res.text()).filter((s) => s.date >= from && (!to || s.date <= to)))
   }
   return out
 }

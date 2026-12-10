@@ -144,7 +144,7 @@ export interface FarmPicture {
  * The newest clear picture over all the fields, drawn on a map-aligned grid (about 10 m) with only the inside of the
  * fields coloured. Cloudy spots are left grey. Runs on the phone; takes a few seconds.
  */
-export async function latestFarmPicture(areas: GreenArea[], opts: { days?: number; maxCloud?: number } = {}): Promise<FarmPicture | null> {
+export async function latestFarmPicture(areas: GreenArea[], opts: { days?: number; maxCloud?: number; date?: string } = {}): Promise<FarmPicture | null> {
   if (!areas.length) return null
   const pts = areas.flatMap((a) => (a.boundary.type === 'Polygon' ? [a.boundary.coordinates] : a.boundary.coordinates).flatMap((p) => p[0]).map(([lng, lat]) => ({ lat, lng })))
   const tile = tileFor(pts)
@@ -153,8 +153,13 @@ export async function latestFarmPicture(areas: GreenArea[], opts: { days?: numbe
   const all = polys.flatMap((pp) => pp.flatMap((poly) => poly[0]))
   const minE = Math.min(...all.map((p) => p[0])) - 30, maxE = Math.max(...all.map((p) => p[0])) + 30
   const minN = Math.min(...all.map((p) => p[1])) - 30, maxN = Math.max(...all.map((p) => p[1])) + 30
-  const from = new Date(Date.now() - (opts.days ?? 45) * 86400000).toISOString().slice(0, 10)
-  const pictures = await listPictures(tile, from)
+  // A chosen day: only that day's picture, and some cloud is allowed (it is left grey).
+  // For a chosen day, pictures up to 4 days either side are tried, closest first.
+  const shift = (d: string, n: number) => new Date(Date.parse(`${d}T12:00:00Z`) + n * 86400000).toISOString().slice(0, 10)
+  const from = opts.date ? shift(opts.date, -4) : new Date(Date.now() - (opts.days ?? 45) * 86400000).toISOString().slice(0, 10)
+  let pictures = await listPictures(tile, from, opts.date ? shift(opts.date, 4) : undefined)
+  if (opts.date) { const at = Date.parse(opts.date); pictures = [...pictures].sort((x, y) => Math.abs(Date.parse(x.date) - at) - Math.abs(Date.parse(y.date) - at)) }
+  const maxCloud = opts.maxCloud ?? (opts.date ? 0.7 : 0.15)
 
   // Map-aligned output grid (about 10 m) and which field each cell belongs to.
   const lats = pts.map((p) => p.lat), lngs = pts.map((p) => p.lng)
@@ -185,7 +190,7 @@ export async function latestFarmPicture(areas: GreenArea[], opts: { days?: numbe
     let cloudy = 0
     for (const i of inside) if (isCloudy(sAt(utmE[i], utmN[i]))) cloudy++
     const cloud = inside.length ? cloudy / inside.length : 1
-    if (cloud > (opts.maxCloud ?? 0.15)) continue
+    if (cloud > maxCloud) continue
     const meta = await fetch(`${base}/${pic.id}.json`).then((r) => r.json()).catch(() => null) as { assets?: Record<string, { 'raster:bands'?: { scale?: number; offset?: number }[] }> } | null
     const band = meta?.assets?.red?.['raster:bands']?.[0]
     const saidDn = -((band?.offset ?? (pic.date >= '2022-01-25' ? -0.1 : 0)) / (band?.scale ?? 0.0001))
@@ -230,15 +235,16 @@ export async function latestFarmPicture(areas: GreenArea[], opts: { days?: numbe
 }
 
 /** The newest clear picture of the farm's fields for the map (kept for a few hours, not stored on the phone). */
-export function useFarmPicture(farmId: string | undefined, areas: GreenArea[], enabled: boolean) {
+export function useFarmPicture(farmId: string | undefined, areas: GreenArea[], enabled: boolean, date?: string | null) {
   const key = areas.map((a) => a.id).sort().join(',')
   return useQuery({
-    queryKey: ['farm-picture', farmId, key],
+    queryKey: ['farm-picture', farmId, key, date ?? 'newest'],
     enabled: enabled && !!farmId && areas.length > 0,
     staleTime: 6 * 3600_000,
     gcTime: 12 * 3600_000,
     retry: 1,
-    queryFn: () => latestFarmPicture(areas),
+    queryFn: () => latestFarmPicture(areas, date ? { date } : {}),
+    placeholderData: (prev) => prev,
   })
 }
 
@@ -292,4 +298,23 @@ export async function saveGreenness(farmId: string, rows: GreenRow[]) {
     const { error } = await supabase.from('crop_health').upsert(rows.slice(i, i + 500).map((r) => ({ ...r, farm_id: farmId })), { onConflict: 'area_id,date' })
     if (error) throw new Error(error.message)
   }
+}
+
+/** Days with saved greenness for the farm in the last year, oldest first, each with the reading of every field seen that day. */
+export function useGreennessDays(farmId: string | undefined, enabled: boolean) {
+  return useQuery({
+    queryKey: ['crop_health', 'days', farmId],
+    enabled: enabled && !!farmId,
+    queryFn: async () => {
+      const since = new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10)
+      const { data, error } = await supabase.from('crop_health').select('area_id, date, ndvi').eq('farm_id', farmId!).gte('date', since).order('date').limit(20000)
+      if (error) throw new Error(error.message)
+      const days = new Map<string, Map<string, number>>()
+      for (const r of data ?? []) {
+        if (!days.has(r.date)) days.set(r.date, new Map())
+        days.get(r.date)!.set(r.area_id, Number(r.ndvi))
+      }
+      return [...days.entries()].map(([date, ndvi]) => ({ date, ndvi }))
+    },
+  })
 }

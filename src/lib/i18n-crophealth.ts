@@ -87,6 +87,11 @@ export const enCropHealth = {
   map_h_bare: 'Bare / stubble',
   map_hide: 'Hide the summary',
   map_show: 'Show the summary',
+  map_dayEarlier: 'Earlier picture',
+  map_dayLater: 'Later picture',
+  map_dayPick: 'Choose the date of the satellite picture',
+  map_dayNewest: 'Newest',
+  map_dayCloudy: 'Too much cloud on this day. Slide to another date.',
 }
 
 export const afCropHealth: Record<keyof typeof enCropHealth, string> = {
@@ -178,4 +183,9 @@ export const afCropHealth: Record<keyof typeof enCropHealth, string> = {
   map_h_bare: 'Kaal / stoppels',
   map_hide: 'Steek die opsomming weg',
   map_show: 'Wys die opsomming',
+  map_dayEarlier: 'Vroeër foto',
+  map_dayLater: 'Later foto',
+  map_dayPick: 'Kies die datum van die satellietfoto',
+  map_dayNewest: 'Nuutste',
+  map_dayCloudy: 'Te veel wolke op hierdie dag. Skuif na ’n ander datum.',
 }

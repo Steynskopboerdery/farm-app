@@ -56,18 +56,27 @@ export function MapSummary({ areas, greens }: { areas: Area[]; greens: Map<strin
           {health.ha > 0 && (
             <div className="ms-health">
               <div className="ms-health-head"><b>{t('map_health')}</b> <span className="ms-muted">· {t('map_healthDate', { date: formatDate(newest, lang) })}</span></div>
-              <div className="ms-bar" role="img" aria-label={t('map_health')}>
-                {(['weak', 'watch', 'good', 'bare'] as const).map((k) => health[k] > 0 && <span key={k} style={{ width: `${health[k] * 100}%`, background: HEALTH_COLOURS[k] }} />)}
-              </div>
-              <div className="ms-legend">
-                {(['weak', 'watch', 'good', 'bare'] as const).filter((k) => health[k] > 0).map((k) => (
-                  <span key={k}><i style={{ background: HEALTH_COLOURS[k] }} />{t(`map_h_${k}`)} {Math.round(health[k] * 100)}%</span>
-                ))}
-              </div>
+              <HealthBar health={health} />
             </div>
           )}
         </>
       )}
     </div>
+  )
+}
+
+/** The coloured bar and its key: share of the hectares that is weak, to watch, good or bare. */
+export function HealthBar({ health }: { health: ReturnType<typeof farmHealth> }) {
+  const { t } = useI18n()
+  const keys = (['weak', 'watch', 'good', 'bare'] as const).filter((k) => health[k] > 0)
+  return (
+    <>
+      <div className="ms-bar" role="img" aria-label={keys.map((k) => `${t(`map_h_${k}`)} ${Math.round(health[k] * 100)}%`).join(', ')}>
+        {keys.map((k) => <span key={k} style={{ width: `${health[k] * 100}%`, background: HEALTH_COLOURS[k] }} />)}
+      </div>
+      <div className="ms-legend">
+        {keys.map((k) => <span key={k}><i style={{ background: HEALTH_COLOURS[k] }} />{t(`map_h_${k}`)} {Math.round(health[k] * 100)}%</span>)}
+      </div>
+    </>
   )
 }
