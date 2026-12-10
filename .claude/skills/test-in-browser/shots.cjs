@@ -190,6 +190,7 @@ function pgFilter(rows, url, table) {
         const b = await el.boundingBox();
         boxes[x.id] = { n: x.n, box: b };
       } catch (e) { console.log('NOT FOUND', x.id, String(e.message).split('\n')[0]); boxes[x.id] = { n: x.n, box: null }; }
+      if (process.env.LOGCARD) console.log(x.id, (await page.locator(process.env.LOGCARD).first().innerText().catch(() => '-')).replace(/\n/g, ' | ').slice(0, 200));
       await page.screenshot({ path: x.id + '.png' });
       await ctx.setOffline(false); global.PLANT = false; await page.unroute('**/api/read-photo').catch(() => {});
     }

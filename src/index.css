@@ -1011,7 +1011,7 @@ input[type=file]::file-selector-button { font: inherit; font-weight: 700; color:
 .area-label .al-s { display: block; font-weight: 500; font-size: 10.5px; color: #4a5a4f; white-space: nowrap; margin-top: 1px; }
 .map-page .map-tools .btn, .map-page .leaflet-control-zoom a { background: rgba(18,26,20,.58) !important; color: #fff !important; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.18) !important; box-shadow: 0 6px 20px rgba(0,0,0,.3) !important; }
 .map-page .map-tools .btn.on, .map-page .map-tools .btn.primary { background: rgba(31,81,48,.85) !important; }
-.map-bottom { position: absolute; left: 10px; right: 10px; bottom: calc(var(--tabbar) + 24px + env(safe-area-inset-bottom)); z-index: 900; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.map-bottom { position: absolute; left: 10px; right: 10px; bottom: calc(var(--tabbar) + 58px + env(safe-area-inset-bottom)); z-index: 900; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
 .map-bottom > * { pointer-events: auto; }
 .map-bottom .map-sheet { position: static; max-height: none; }
 .map-summary { background: #141d17; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.16); color: #fff; border-radius: 18px; padding: 10px 12px; box-shadow: 0 10px 30px rgba(0,0,0,.35); display: grid; gap: 8px; }
