@@ -219,6 +219,7 @@ function pgFilter(rows, url, table) {
       await page.getByRole('link', { name: new RegExp(full.slice(5)) }).first().click(); await page.waitForTimeout(800);
       await page.screenshot({ path: name + '.png' }); continue;
     }
+    if (full && full.startsWith('eval:')) { await page.waitForTimeout(1500); console.log(name, JSON.stringify(await page.evaluate(full.slice(5)))); continue; }
     if (full && full.startsWith('inject:')) { // try a look: load <file>.css (and <file>.js if there) into the page, then screenshot
       const fs = require('fs'), base = full.slice(7);
       if (process.env.ZOOMIN) for (let z = 0; z < +process.env.ZOOMIN; z++) { await page.locator('.leaflet-control-zoom-in').click(); await page.waitForTimeout(700); }

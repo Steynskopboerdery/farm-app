@@ -20,7 +20,8 @@ import { affineImageLayer, toLatLng } from './affineOverlay'
 import { PIN_EMOJI, usePins } from '../../lib/farmRecords'
 import { PinDetails, PinForm } from './PinSheets'
 import { MapSidePanel } from './MapSidePanel'
-import { labelFits, shortName } from './labels'
+import { cardFits, cardName, shortName } from './labels'
+import { MapSummary } from './MapSummary'
 import { thinRing, type Pt } from './thinDots'
 import { addHole } from './holes'
 import { buildLayer, LEGEND, loadShownLayers, saveShownLayers, useMapLayers } from './mapLayers'
@@ -40,7 +41,6 @@ const DEFAULT_CENTER: L.LatLngTuple = [-34.25, 20.25]
 const DEFAULT_ZOOM = 11
 
 const ESRI_IMAGERY = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
-const ESRI_LABELS = 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'
 const ESRI_ATTRIBUTION = 'Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community'
 
 const table = (k: Kind) => (k === 'field' ? 'fields' : 'camps')
@@ -112,6 +112,12 @@ export function MapPage() {
   ], [fields.data, camps.data, plantings.data])
 
 
+  /** The small line under a field's name on the map: crop (or camp / grazing) and size. */
+  const areaSub = (a: Area) => {
+    const what = a.kind === 'camp' ? `🐄 ${t('camp')}` : a.grazing ? `🐑 ${t('map_grazing')}` : a.crop ? `${CROP_EMOJI[a.crop.toLowerCase()] ?? '🌱'} ${cap(w(a.crop))}` : t('map_noCrop')
+    return a.hectares ? `${what} · ${formatHa(a.hectares, lang)}` : what
+  }
+
   const selectedArea = selected ? areas.find((a) => a.kind === selected.kind && a.id === selected.id) ?? null : null
 
   // Create the map once.
@@ -119,8 +125,7 @@ export function MapPage() {
     if (!mapEl.current || mapRef.current) return
     const map = L.map(mapEl.current, { zoomControl: true, maxZoom: 20 }).setView(DEFAULT_CENTER, DEFAULT_ZOOM)
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>')
-    L.tileLayer(ESRI_IMAGERY, { maxNativeZoom: 18, maxZoom: 20, attribution: ESRI_ATTRIBUTION }).addTo(map)
-    L.tileLayer(ESRI_LABELS, { maxNativeZoom: 18, maxZoom: 20, opacity: 0.8 }).addTo(map)
+    L.tileLayer(ESRI_IMAGERY, { maxNativeZoom: 18, maxZoom: 20, attribution: ESRI_ATTRIBUTION, className: 'sat-tiles' }).addTo(map)
     // Extra layers sit under the field outlines so fields stay easy to tap.
     map.createPane('geo').style.zIndex = '350'
     // The greenness picture lies over the fields but lets taps through to them.
@@ -282,12 +287,14 @@ export function MapPage() {
       const isSel = selected?.kind === a.kind && selected.id === a.id
       const layer = L.geoJSON(a.boundary, {
         style: {
-          color: colour, weight: isSel ? 5 : 3, fillColor: colour, fillOpacity: isSel ? 0.35 : 0.2,
+          color: colour, weight: isSel ? 4.5 : 2.5, fillColor: colour, fillOpacity: isSel ? 0.38 : 0.24, opacity: 1,
           dashArray: a.kind === 'camp' ? '8 6' : undefined,
         },
       }).getLayers()[0] as L.Polygon
-      layer.bindTooltip(a.name, { permanent: true, direction: 'center', className: 'area-label' })
+      layer.bindTooltip(esc(shortName(a.name)), { permanent: true, direction: 'center', className: 'area-label' })
       ;(layer as L.Polygon & { areaName?: string; isSel?: boolean }).areaName = a.name
+      ;(layer as L.Polygon & { areaSub?: string }).areaSub = areaSub(a)
+      ;(layer as L.Polygon & { areaColour?: string }).areaColour = colour
       ;(layer as L.Polygon & { isSel?: boolean }).isSel = isSel
       layer.on('click', (e) => {
         L.DomEvent.stopPropagation(e)
@@ -359,9 +366,14 @@ export function MapPage() {
       if (!l.areaName || !l.getTooltip()) continue
       const b = l.getBounds()
       const a = map.latLngToContainerPoint(b.getNorthWest()), z = map.latLngToContainerPoint(b.getSouthEast())
-      const fit = l.isSel ? 'full' : labelFits(l.areaName, Math.abs(z.x - a.x) * 0.7, Math.abs(z.y - a.y) * 0.7)
+      const x = l as typeof l & { areaSub?: string; areaColour?: string }
+      const sub = x.areaSub ?? ''
+      const fit = l.isSel ? 'full' : cardFits(l.areaName, sub, Math.abs(z.x - a.x) * 0.9, Math.abs(z.y - a.y) * 0.85)
       if (fit === 'none') { l.closeTooltip(); continue }
-      l.setTooltipContent(fit === 'full' ? l.areaName : shortName(l.areaName))
+      const dot = `<i style="background:${x.areaColour ?? '#fff'}"></i>`
+      l.setTooltipContent(fit === 'full'
+        ? `<span class="al-n">${dot}${esc(cardName(l.areaName))}</span><span class="al-s">${esc(sub)}</span>`
+        : `<span class="al-n">${dot}${esc(shortName(l.areaName))}</span>`)
       if (!l.isTooltipOpen()) l.openTooltip()
     }
   }
@@ -653,12 +665,15 @@ export function MapPage() {
       )}
 
       {mode === 'view' && !selectedArea && !selectedPin && !layersOpen && (
+        <div className="map-bottom">
+        {!greenOn && <MapSummary areas={areas} greens={greens.data} />}
         <div className="map-sheet compact">
           <div className="btn-row">
             {isOwner && <button className="btn primary" onClick={() => startDrawing(null)}>✎ {t('mapDraw')}</button>}
             <button className={`btn ${isOwner ? '' : 'primary'}`} onClick={() => { setNewPin(null); setMode('pin') }}>📍 {t('pinAdd')}</button>
           </div>
           <p className="tiny muted">{t('mapAttribution')}</p>
+        </div>
         </div>
       )}
 
@@ -789,6 +804,10 @@ export function MapPage() {
     </div>
   )
 }
+
+const CROP_EMOJI: Record<string, string> = { wheat: '🌾', barley: '🌾', oats: '🌾', canola: '🌼', lupins: '🫘', lucerne: '🌿' }
+const cap = (x: string) => (x ? x[0].toUpperCase() + x.slice(1) : x)
+const esc = (x: string) => x.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string))
 
 /** "13a" on an old map is "Land 13a – Name" in the app; names also match whole. */
 function sameArea(name: string, label: string) {

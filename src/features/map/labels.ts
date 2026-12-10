@@ -14,3 +14,20 @@ export function labelFits(name: string, w: number, h: number): 'full' | 'short' 
   if (h >= 16 && w >= shortName(name).length * 9 + 14) return 'short'
   return 'none'
 }
+
+/** "Land 12b – Walle B" → "12b Walle B" for the label card; names without a dash stay as they are. */
+export function cardName(name: string): string {
+  const parts = name.split(/\s+[–—-]\s+/)
+  if (parts.length < 2) return name.trim()
+  return `${shortName(name)} ${parts.slice(1).join(' – ')}`.trim()
+}
+
+/**
+ * The glass label cards: the full card (name + crop and size) when the field is big enough on screen,
+ * a small dot and number when it is not, nothing when zoomed far out.
+ */
+export function cardFits(name: string, sub: string, w: number, h: number): 'full' | 'short' | 'none' {
+  if (h >= 36 && w >= Math.max(cardName(name).length * 6.6, sub.length * 5.2) + 26) return 'full'
+  if (h >= 18 && w >= shortName(name).length * 8.5 + 30) return 'short'
+  return 'none'
+}
