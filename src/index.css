@@ -1091,3 +1091,23 @@ input[type=file]::file-selector-button { font: inherit; font-weight: 700; color:
   box-shadow: 0 4px 14px rgba(0,0,0,.25); pointer-events: none; max-width: calc(100% - 200px); text-align: center; border-radius: 14px; }
 .live-chip b { font-weight: 600; }
 .live-chip span { opacity: .75; font-size: 0.72rem; }
+
+/* Animals calendar (same month view as Tasks): coloured by kind, windows shown as a band under the days they cover */
+.lc-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); }
+.lc-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.lc-legend .cal-dot { width: 10px; height: 10px; }
+.lc-bands { position: absolute; left: 4px; right: 4px; bottom: 4px; display: flex; flex-direction: column; gap: 2px; }
+.lc-bands i { display: block; height: 4px; border-radius: 2px; opacity: .85; }
+.lc-cal .cal-cell.past .cal-btn { opacity: .5; }
+.cal-cell:has(.cal-pop) { z-index: 40; }
+.cal-item.lc-joining, .cal-pop-list li.lc-joining { border-left: 3px solid #8b5cf6; }
+.cal-item.lc-lambing, .cal-pop-list li.lc-lambing { border-left: 3px solid #f59e0b; }
+.cal-item.lc-calving, .cal-pop-list li.lc-calving { border-left: 3px solid #92400e; }
+.cal-item.lc-shearing, .cal-pop-list li.lc-shearing { border-left: 3px solid #0ea5e9; }
+.cal-item.lc-task, .cal-pop-list li.lc-task { border-left: 3px solid #64748b; }
+.lc-link { color: inherit; text-decoration: none; display: block; }
+.lc-link:hover .block { text-decoration: underline; }
+.lc-cal .cal-day .cal-pop-list { display: flex; }
+.lc-cal .cal-day .cal-pop-list li { padding: 6px 0 6px 10px; font-weight: 600; }
+.lc-cal .cal-day .cal-pop-list { list-style: none; margin: 0; padding: 0; flex-direction: column; gap: 8px; }
+.cal-pop, .cal-pop-list { text-align: left; }
