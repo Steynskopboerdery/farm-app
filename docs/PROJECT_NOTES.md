@@ -101,6 +101,7 @@ Keep it short and up to date: add a line when something is built, fixed or decid
   total (fixed); pay run defaulted to the current month early in a month (now last month until the 10th).
 
 ## Open / next
+- 19 Dec 2026: **Next to build: automatic sheep breeding calendar + recommended practice** (ram in fills ram out, lambing window, dosing and protein feed reminders). Full spec in `docs/tasks/sheep-breeding-calendar.md`.
 - Test the payment file at each bank with one small payment; adjust Bank → File layout if rejected
   (a screenshot of the bank's import screen is enough to set it).
 - PAYE: if anyone earns above the threshold, use a payroll service for the tax figure (e.g. SimplePay).
