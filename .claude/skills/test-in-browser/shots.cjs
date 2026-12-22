@@ -121,6 +121,11 @@ function pgFilter(rows, url, table) {
       if (one) return rows.length ? json(rows[0]) : json({ code: 'PGRST116', message: 'none' }, 406);
       return json(rows, 200, { 'content-range': `0-${Math.max(rows.length-1,0)}/${rows.length}` });
     }
+    if (p.endsWith('/functions/v1/outlook')) { // real public rain history for the Swellendam area, made-up prices; OLDATE=2026-06-15 pretends the season is only that far
+      const o = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'outlook-mock.json'), 'utf8')), d = process.env.OLDATE;
+      if (d) { const c = o.climate.data, m = Number(d.slice(5, 7)) - 1, share = Number(d.slice(8)) / 30; c.lastDate = d; c.currentYearRain = c.currentYearRain.map((v, i) => (i < m ? v : i === m ? Math.round(v * share) : 0)); c.years['2026'].rain = c.years['2026'].rain.map((v, i) => (i < m ? v : null)); }
+      return json(o);
+    }
     if (p.endsWith('/functions/v1/weather')) { // a made-up, steady forecast for 9 days (MET Norway shape)
       const t0 = new Date(); t0.setUTCMinutes(0, 0, 0); const ts = [];
       for (let h = 0; h < 216; h++) {

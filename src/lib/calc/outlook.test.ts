@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   achievedShare, fanFactors, rainAtChances, tercileOdds, autumnBreak, ensoAnalogs, ensoPhase, ensoTilt, gaugeFactor, inRand, marginGrid, monthNormals, potentialYield,
-  priceOutlook, widenRain, quantile, rainByYear, rainStats, seasonSoFar, slope, yieldScenarios, type YearClimate,
+  priceOutlook, widenRain, cropShare, restOfSeason, trackRecord, quantile, rainByYear, rainStats, seasonSoFar, slope, yieldScenarios, type YearClimate,
 } from './outlook'
 
 const year = (growingMonthMm: number, breakDate: string | null = '04-10', frostJuly = 0): YearClimate => ({
@@ -75,12 +75,53 @@ describe('yields', () => {
   it('dry / normal / wet yields', () => {
     expect(yieldScenarios('canola', { dry: 230, normal: 330, wet: 450 }, 0.6)).toEqual({ dry: 1.08, normal: 1.98, wet: 3.06 })
   })
-  it('this season: rain so far plus the usual rain still to come', () => {
-    const normals = monthNormals({ 1: year(40), 2: year(60) })
-    const current = Array(12).fill(0).map((_, m) => (m >= 3 && m <= 6 ? 50 : 0))
-    // April–July fell (200 mm); July is the current part month; Aug–Oct still to come at 44 / 50 / 56 mm a month,
-    // with the dry and wet amounts spread 1,25 times (tested on past seasons)
-    expect(seasonSoFar(current, 6, normals)).toEqual({ soFar: 200, dry: 328, normal: 350, wet: 373, finished: false })
+  it('each crop gets its own share, leaning on the farm while there are few seasons', () => {
+    const rec = [
+      { crop: 'wheat', tPerHa: 3.42, seasonRainMm: 300, year: 2025 },   // 90% of 3.8
+      { crop: 'canola', tPerHa: 1.425, seasonRainMm: 300, year: 2025 }, // 50% of 2.85
+    ]
+    // farm middle = 70%; one season counts a third
+    expect(cropShare(rec, 'wheat')).toEqual({ share: 0.77, seasons: 1 })
+    expect(cropShare(rec, 'canola')).toEqual({ share: 0.63, seasons: 1 })
+    expect(cropShare(rec, 'barley')).toEqual({ share: 0.7, seasons: 0 })
+    expect(cropShare([], 'wheat')).toEqual({ share: 0.6, seasons: 0 })
+    // two fields in one season still count as one season
+    expect(cropShare([...rec, { ...rec[0] }], 'wheat').seasons).toBe(1)
+  })
+})
+
+describe('this season', () => {
+  const fifty = Array(12).fill(0).map((_, m) => (m >= 3 && m <= 6 ? 50 : 0))
+  it('rain so far plus whole past blocks for the rest', () => {
+    // End of July: April–July fell (200 mm), August–October brought 120 and 180 mm in the two past years.
+    const c = seasonSoFar(fifty, '2026-07-31', { 1: year(40), 2: year(60) })
+    expect(c).toMatchObject({ soFar: 200, dry: 328, normal: 350, wet: 373, finished: false })
+  })
+  it('one dry and one wet month cancel out instead of adding up to a dry year', () => {
+    const swap = (a: number, b: number): YearClimate => ({ ...year(0), rain: Array(12).fill(0).map((_, m) => (m === 8 ? a : m === 9 ? b : 0)) })
+    const c = seasonSoFar(Array(12).fill(0), '2026-08-31', { 1: swap(100, 0), 2: swap(0, 100), 3: swap(50, 50) })
+    expect([c.dry, c.normal, c.wet]).toEqual([100, 100, 100])
+  })
+  it('counts the rest of a part month', () => {
+    // 15 of 30 June days gone: half of June is still to come, plus July–October at 60 mm.
+    expect(restOfSeason({ 1: year(60) }, '2026-06-15')).toEqual([{ year: 1, mm: 270 }])
+  })
+  it('before April the whole season is still to come; after October nothing is', () => {
+    expect(restOfSeason({ 1: year(60) }, '2026-02-10')[0].mm).toBe(420)
+    expect(seasonSoFar(Array(12).fill(10), '2026-12-18', { 1: year(60) })).toMatchObject({ soFar: 70, dry: 70, normal: 70, wet: 70, finished: true })
+  })
+  it('never uses the current year itself, or years with gaps, as a past year', () => {
+    const gap = year(60); gap.rain[8] = null
+    expect(restOfSeason({ 2026: year(99), 2: gap, 3: year(60) }, '2026-07-31').map((r) => r.year)).toEqual([3])
+  })
+  it('track record: needs enough years, and the miss shrinks to nothing as a steady season fills up', () => {
+    const many = Object.fromEntries(Array.from({ length: 30 }, (_, i) => [1990 + i, year(30 + ((i * 7) % 20))]))
+    const r = trackRecord(many)
+    expect(r).toHaveLength(7)
+    expect(r[0]).toMatchObject({ after: null, seasons: 15 })
+    expect(r[6].miss).toBeLessThan(r[0].miss)
+    expect(r[6].width).toBeLessThan(r[0].width)
+    expect(trackRecord({ 2001: year(30) })).toEqual([])
   })
 })
 

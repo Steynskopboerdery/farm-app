@@ -86,12 +86,12 @@ export const DEFAULT_ECON: Record<string, { price: number; cost: number }> = {
 export interface CropEcon { crop: string; price: Prices; cost: number; own: boolean }
 
 /** Profit of a crop mix in a dry, normal and wet year, with low / likely / high prices. */
-export function mixProfit(ha: Record<string, number>, econ: CropEcon[], rain: Rain, share: number) {
+export function mixProfit(ha: Record<string, number>, econ: CropEcon[], rain: Rain, shareOf: (crop: string) => number) {
   const out = { dry: { low: 0, likely: 0, high: 0 }, normal: { low: 0, likely: 0, high: 0 }, wet: { low: 0, likely: 0, high: 0 } }
   for (const e of econ) {
     const h = ha[e.crop] ?? 0
     if (!h) continue
-    const y = yieldScenarios(e.crop, rain, share)
+    const y = yieldScenarios(e.crop, rain, shareOf(e.crop))
     for (const k of ['dry', 'normal', 'wet'] as const) {
       for (const p of ['low', 'likely', 'high'] as const) out[k][p] += h * ((y[k] ?? 0) * e.price[p] - e.cost)
     }
@@ -99,7 +99,7 @@ export function mixProfit(ha: Record<string, number>, econ: CropEcon[], rain: Ra
   return out
 }
 
-export function CropMixCard({ year, rain, share, econ: econStart, startHa }: { year: number; rain: Rain; share: number; econ: CropEcon[]; startHa: Record<string, number> }) {
+export function CropMixCard({ year, rain, shareOf, econ: econStart, startHa }: { year: number; rain: Rain; shareOf: (crop: string) => number; econ: CropEcon[]; startHa: Record<string, number> }) {
   const { t, w, lang } = useI18n()
   const startLand = Math.max(10, Math.round(Object.values(startHa).reduce((a, b) => a + b, 0)) || 100)
   const [land, setLand] = useState(String(startLand))
@@ -107,11 +107,11 @@ export function CropMixCard({ year, rain, share, econ: econStart, startHa }: { y
   const [econ, setEcon] = useState(econStart)
   const total = Number(land) || 0
   const used = Object.values(ha).reduce((a, b) => a + b, 0)
-  const g = mixProfit(ha, econ, rain, share)
+  const g = mixProfit(ha, econ, rain, shareOf)
   const R = (n: number) => `R${formatNumber(Math.round(n), 0, lang)}`
   const Rk = (n: number) => (Math.abs(n) >= 1_000_000 ? `R${formatNumber(n / 1_000_000, 2, lang)}m` : `R${formatNumber(n / 1000, 0, lang)}k`)
   const perHa = econ.map((e) => {
-    const y = yieldScenarios(e.crop, rain, share)
+    const y = yieldScenarios(e.crop, rain, shareOf(e.crop))
     return { crop: e.crop, dry: (y.dry ?? 0) * e.price.likely - e.cost, normal: (y.normal ?? 0) * e.price.likely - e.cost }
   })
   const safest = [...perHa].sort((a, b) => b.dry - a.dry)[0]

@@ -7,7 +7,7 @@ import { suggestedNextCrops } from '../../lib/calc/advice'
 import { todayIso } from '../../lib/calc/dates'
 import {
   achievedShare, autumnBreak, ensoAnalogs, ensoPhase, ensoTilt, fanFactors, gaugeFactor, GROWING, inRand, marginGrid, monthNormals,
-  priceOutlook, rainAtChances, widenRain, rainByYear, rainStats, scaleRain, seasonSoFar, tercileOdds, WATER_USE, yieldScenarios,
+  priceOutlook, rainAtChances, widenRain, rainByYear, rainStats, scaleRain, seasonSoFar, tercileOdds, trackRecord, WATER_USE, cropShare, yieldScenarios,
 } from '../../lib/calc/outlook'
 import { dailyRain } from '../../lib/calc/rain'
 import { useRain } from '../../lib/farmRecords'
@@ -24,7 +24,7 @@ import { CropMixCard, DEFAULT_ECON, FloweringCard, LivestockOutlookCard, Plantin
 import { ok, useOutlook } from '../../lib/useOutlook'
 import { useLivestockCalendar } from '../livestock/LivestockCalendar'
 import { ChartCard, RecordedPredictedBars, RecordedPredictedLine, ScrollingBars, type BarRow, type LineRow } from './OutlookCharts'
-import { BigNumbers, ChanceLadder, FanKey, OddsBar, PriceFan, RangeKey, RangeRows, SeasonBuildUp, type BigNumber, type BuildUpRow, type FanRow } from './OutlookVisuals'
+import { BigNumbers, ChanceLadder, FanKey, OddsBar, PriceFan, RangeKey, RangeRows, SeasonBuildUp, SeasonScene, TrackRecord, type BigNumber, type BuildUpRow, type FanRow } from './OutlookVisuals'
 
 // World price series shown, with what they tell the farm.
 const MARKETS: { key: string; label: DictKey; crop?: string; per: 't' | 'kg' }[] = [
@@ -101,10 +101,11 @@ export function OutlookPage() {
   years = scaleRain(years, gauge.factor)
   const seasonRows = rainByYear(years)
   const stats = seasonRows.length ? rainStats(seasonRows) : null
+  const track = trackRecord(years)
   const normals = monthNormals(years)
   const breakDates = autumnBreak(years)
   const lastMonth = climate ? Number(climate.lastDate.slice(5, 7)) - 1 : 0
-  const current = climate ? seasonSoFar((climate.currentYearRain ?? []).map((v) => v * gauge.factor), lastMonth, normals) : null
+  const current = climate ? seasonSoFar((climate.currentYearRain ?? []).map((v) => v * gauge.factor), climate.lastDate, years) : null
 
   // El Niño / La Niña: how this area did in each phase, and the forecast for the coming winter (May–July).
   const analogs = enso && seasonRows.length ? ensoAnalogs(seasonRows, enso.oni) : null
@@ -128,6 +129,7 @@ export function OutlookPage() {
     return p && gsr && h.yield_per_ha ? { crop: p.crop, tPerHa: Number(h.yield_per_ha), seasonRainMm: gsr, year: y! } : null
   }).filter((x): x is { crop: string; tPerHa: number; seasonRainMm: number; year: number } => !!x)
   const share = achievedShare(ownResults)
+  const shareOf = (crop: string) => cropShare(ownResults, crop).share
   const fieldPlan: { field: string; crop: string; ha: number | null; planned: boolean }[] = []
   for (const f of (fields.data ?? []).filter((x) => x.use !== 'grazing')) {
     const hist = plantings.filter((p) => p.field_id === f.id).map((p) => ({ year: seasonYear.get(p.season_id) ?? 0, crop: p.crop }))
@@ -163,7 +165,7 @@ export function OutlookPage() {
 
   // Rain reached in 9, 7, 5, 3 and 1 years in 10: this year = what fell plus the rest of the season, next year = history × outlook.
   const rainChances = !stats ? [] : year === thisYear && current
-    ? rainAtChances(seasonRows).map((c) => ({ chance: c.chance, mm: Math.max(current.soFar, Math.round(current.soFar + ((current.normal - current.soFar) * c.mm) / stats.normal)) }))
+    ? (current.rest.length ? rainAtChances(current.rest) : rainAtChances([{ mm: 0 }])).map((c) => ({ chance: c.chance, mm: current.soFar + c.mm }))
     : rainAtChances(seasonRows, tiltF)
   const odds = year > thisYear && enso && seasonRows.length ? tercileOdds(seasonRows, enso.oni, winterProb) : null
 
@@ -183,9 +185,12 @@ export function OutlookPage() {
         rows[i].recorded = Math.round(cum)
       }
       if (done < GROWING.length) {
+        // Share the likely rest of the season over the months to come in their usual proportions, so the line ends on the likely total.
+        const toCome = GROWING.slice(done).map((m) => normals[m].rain ?? 0)
+        const usual = toCome.reduce((a, b) => a + b, 0) || 1
         let p = cum
         rows[done].predicted = Math.round(cum)
-        for (let i = done + 1; i < rows.length; i++) { p += normals[GROWING[i - 1]].rain ?? 0; rows[i].predicted = Math.round(p) }
+        for (let i = done + 1; i < rows.length; i++) { p += ((current.normal - cum) * toCome[i - done - 1]) / usual; rows[i].predicted = Math.round(p) }
       }
       return { rows, soFar: current.soFar, likely: current.normal }
     }
@@ -200,7 +205,7 @@ export function OutlookPage() {
     big.push({ title: t('ol_bigRain', { year }), value: mm(yearRain.normal), range: `${formatNumber(yearRain.dry, 0, lang)}–${mm(yearRain.wet)}`, lo: yearRain.dry, mid: yearRain.normal, hi: yearRain.wet,
       mark: current?.soFar, markLabel: current ? t('ol_markThisYear', { v: mm(current.soFar) }) : undefined, done: t('ol_seasonDone') })
     if (mainCrop) {
-      const y = yieldScenarios(mainCrop, yearRain, share.share)
+      const y = yieldScenarios(mainCrop, yearRain, shareOf(mainCrop))
       const lastHarvest = ownResults.filter((r) => r.crop === mainCrop).at(-1)
       big.push({ title: t('ol_bigYield', { crop: w(mainCrop) }), value: tha(y.normal!), range: `${formatNumber(y.dry!, 1, lang)}–${tha(y.wet!)}`, lo: y.dry!, mid: y.normal!, hi: y.wet!,
         mark: lastHarvest?.tPerHa, markLabel: lastHarvest ? t('ol_markHarvest', { v: tha(lastHarvest.tPerHa) }) : undefined, done: t('ol_seasonDone') })
@@ -215,8 +220,8 @@ export function OutlookPage() {
     snapshot.current = {
       year,
       data: {
-        rain: yearRain, share: share.share,
-        yields: Object.fromEntries(cropList.map((c) => [c, yieldScenarios(c, yearRain, share.share)])),
+        rain: yearRain, share: share.share, shares: Object.fromEntries(cropList.map((c) => [c, shareOf(c)])),
+        yields: Object.fromEntries(cropList.map((c) => [c, yieldScenarios(c, yearRain, shareOf(c))])),
         prices: Object.fromEntries(cropList.map((c) => [c, priceFor(c)]).filter(([, p]) => p)),
       },
     }
@@ -255,7 +260,7 @@ export function OutlookPage() {
     const predRain = savedData?.rain ?? (hind ? widenRain({ dry: hind.dry, normal: hind.normal, wet: hind.wet }) : null)
     const crops = [...new Set(harvestsByYear.filter((r) => r.year === y).map((r) => r.crop))].map((c) => {
       const got = harvestsByYear.filter((r) => r.year === y && r.crop === c)
-      const pred = savedData?.yields?.[c] ?? (predRain ? yieldScenarios(c, predRain, share.share) : null)
+      const pred = savedData?.yields?.[c] ?? (predRain ? yieldScenarios(c, predRain, shareOf(c)) : null)
       return pred && pred.dry != null ? { crop: c, pred: pred as { dry: number; normal: number; wet: number }, actual: got.reduce((a, r) => a + r.tPerHa, 0) / got.length } : null
     }).filter((x): x is NonNullable<typeof x> => !!x)
     const budgetLines = (budgets.data?.lines ?? []).filter((l) => l.year === y)
@@ -294,6 +299,9 @@ export function OutlookPage() {
       <ErrorText error={outlook.error} />
       {sourceErrors.length > 0 && <p className="warning small">{t('ol_someMissing')} {sourceErrors.join(' · ')}</p>}
 
+      {yearRain && stats && (
+        <SeasonScene year={year} rain={yearRain} normal={stats.normal} soFar={year === thisYear ? current?.soFar : undefined} done={year === thisYear && !!current?.finished} format={mm} />
+      )}
       {big.length > 0 && <BigNumbers cards={big} />}
       {year === thisYear && <PlantingRainCard today={today} gaugeByDay={gaugeByDay} forecast={forecastDays} usual={breakDates ? md(breakDates.usual) : undefined} />}
       {year === thisYear && <FloweringCard plantings={seasonPlantings} forecast={forecastDays} today={today} />}
@@ -310,7 +318,7 @@ export function OutlookPage() {
           )}
           {lastOni && <li>🌊 {t(`ol_enso_${ensoPhase(lastOni.anom)}` as DictKey)} {winterProb ? t('ol_ensoWinter', { el: winterProb.elNino, neu: winterProb.neutral, la: winterProb.laNina }) : ''}</li>}
           {yearRain && cropList.slice(0, 3).map((c) => {
-            const y = yieldScenarios(c, yearRain, share.share)
+            const y = yieldScenarios(c, yearRain, shareOf(c))
             const settled = y.dry === y.wet
             return <li key={c}>🌾 {settled
               ? t('ol_sumYieldDone', { crop: w(c), normal: formatNumber(y.normal, 2, lang) })
@@ -341,6 +349,17 @@ export function OutlookPage() {
           table={<table className="table"><thead><tr><th /><th className="num">{t('ol_normalSeason')}</th><th className="num">{t('ol_dryToWet')}</th><th className="num">{year === thisYear ? t('ol_soFarKey') : t('ol_predicted')}</th></tr></thead>
             <tbody>{buildUp.rows.slice(1).map((r) => (
               <tr key={r.name}><td>{r.name}</td><td className="num">{r.normal}</td><td className="num">{r.band[0]}–{r.band[1]}</td><td className="num">{r.recorded ?? (r.predicted != null ? `${r.predicted}*` : '–')}</td></tr>
+            ))}</tbody></table>}
+        />
+      )}
+
+      {/* How far off these predictions have been */}
+      {track.length > 0 && (
+        <ChartCard title={t('ol_trackTitle')} legend={false} note={t('ol_trackNote', { n: track[0].seasons })}
+          chart={<TrackRecord steps={track} monthName={monthName} format={mm} />}
+          table={<table className="table"><thead><tr><th /><th className="num">{t('ol_trackMiss')}</th><th className="num">{t('ol_trackInside')}</th><th className="num">{t('ol_trackWidth')}</th></tr></thead>
+            <tbody>{track.map((s) => (
+              <tr key={String(s.after)}><td>{s.after == null ? t('ol_trackBefore') : t('ol_trackAfter', { month: monthName(s.after) })}</td><td className="num">{mm(s.miss)}</td><td className="num">{s.inside}/{s.seasons}</td><td className="num">{mm(s.width)}</td></tr>
             ))}</tbody></table>}
         />
       )}
@@ -432,22 +451,22 @@ export function OutlookPage() {
           note={share.from ? t('ol_yieldOwn', { n: share.from, pct: Math.round(share.share * 100) }) : t('ol_yieldDefault', { pct: Math.round(share.share * 100) })}
           chart={[
             { label: t('ol_viewRange'), legend: <RangeKey tick={ownResults.length ? t('ol_viewPast') : undefined} />, chart: <RangeRows format={tha} rows={cropList.map((c) => {
-              const y = yieldScenarios(c, yearRain, share.share)
+              const y = yieldScenarios(c, yearRain, shareOf(c))
               return { label: w(c), lo: y.dry!, mid: y.normal!, hi: y.wet!, mark: ownResults.filter((r) => r.crop === c).at(-1)?.tPerHa }
             })} /> },
-            ...cropList.filter((c) => { const y = yieldScenarios(c, yearRain, share.share); return y.dry !== y.wet }).map((c) => ({
+            ...cropList.filter((c) => { const y = yieldScenarios(c, yearRain, shareOf(c)); return y.dry !== y.wet }).map((c) => ({
               label: w(c), legend: false,
-              chart: <><ChanceLadder format={tha} rungs={rainChances.map((r) => ({ chance: r.chance, value: yieldScenarios(c, { dry: r.mm, normal: r.mm, wet: r.mm }, share.share).normal ?? 0 }))} /><p className="tiny muted">{t('ol_ladderNote')}</p></>,
+              chart: <><ChanceLadder format={tha} rungs={rainChances.map((r) => ({ chance: r.chance, value: yieldScenarios(c, { dry: r.mm, normal: r.mm, wet: r.mm }, shareOf(c)).normal ?? 0 }))} /><p className="tiny muted">{t('ol_ladderNote')}</p></>,
             })),
             ...(ownResults.length ? [{ label: t('ol_viewPast'), chart: <RecordedPredictedBars format={(n) => formatNumber(n, 1, lang)} data={cropList.flatMap((c) => {
-              const y = yieldScenarios(c, yearRain, share.share)
+              const y = yieldScenarios(c, yearRain, shareOf(c))
               const own = ownResults.filter((r) => r.crop === c).slice(-3).map((r): BarRow => ({ name: `${w(c)} ${r.year}`, recorded: r.tPerHa }))
               return [...own, { name: `${w(c)} ${year}`, predicted: y.normal, low: y.dry, high: y.wet }]
             })} /> }] : []),
           ]}
           table={<table className="table"><thead><tr><th>{t('crop')}</th><th className="num">{t('ol_dry')}</th><th className="num">{t('ol_normal')}</th><th className="num">{t('ol_wet')}</th></tr></thead>
             <tbody>{cropList.map((c) => {
-              const y = yieldScenarios(c, yearRain, share.share)
+              const y = yieldScenarios(c, yearRain, shareOf(c))
               return <tr key={c}><td>{w(c)}</td><td className="num">{formatNumber(y.dry, 2, lang)} t/ha</td><td className="num"><strong>{formatNumber(y.normal, 2, lang)} t/ha</strong></td><td className="num">{formatNumber(y.wet, 2, lang)} t/ha</td></tr>
             })}</tbody></table>}
         />
@@ -511,7 +530,7 @@ export function OutlookPage() {
         const e = est.find((x) => x.kind === 'crop' && x.name === c)
         if (!price || !e?.input_cost_per_ha) return null
         const ha = fieldPlan.filter((p) => p.crop === c).reduce((s, p) => s + Number(p.ha ?? 0), 0) || 1
-        const y = yieldScenarios(c, yearRain, share.share)
+        const y = yieldScenarios(c, yearRain, shareOf(c))
         const g = marginGrid(ha, y, price, Number(e.input_cost_per_ha))
         return (
           <ChartCard key={c} title={t('ol_profitTitle', { crop: w(c), year })}
@@ -528,7 +547,7 @@ export function OutlookPage() {
       })}
 
       {/* What if: a different crop mix */}
-      {isOwner && yearRain && <CropMixCard key={`${year}-${JSON.stringify(startHa)}`} year={year} rain={yearRain} share={share.share} econ={econ} startHa={startHa} />}
+      {isOwner && yearRain && <CropMixCard key={`${year}-${JSON.stringify(startHa)}`} year={year} rain={yearRain} shareOf={shareOf} econ={econ} startHa={startHa} />}
 
       {/* How earlier predictions did */}
       {scoreYears.length > 0 && <ScorecardCard years={scoreYears} />}

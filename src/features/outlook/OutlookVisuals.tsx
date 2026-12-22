@@ -3,6 +3,7 @@
 // rain building up through the season, and price fans that widen the further ahead they look.
 import type { ReactNode } from 'react'
 import { Area, CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import type { TrackStep } from '../../lib/calc/outlook'
 import { useI18n } from '../../lib/i18n'
 import { PREDICTED, RECORDED, useSixMonthAxis } from './OutlookCharts'
 
@@ -188,6 +189,96 @@ export function FanKey() {
       <span><i style={{ background: PREDICTED }} /> {t('ol_likely')}</span>
       <span><i className="band" /> {t('ol_fanInner')}</span>
       <span><i className="band pale" /> {t('ol_fanOuter')}</span>
+    </div>
+  )
+}
+
+/** Points of a gentle hill line, closed at the bottom of the picture. */
+const hill = (y: number, h: number, phase: number) => {
+  const pts = Array.from({ length: 33 }, (_, i) => {
+    const x = (i / 32) * 800
+    return `${x},${(y - h * (0.5 + 0.5 * Math.sin(x / 130 + phase)) - h * 0.35 * Math.sin(x / 47 + phase * 2)).toFixed(1)}`
+  })
+  return `M0,300 L${pts.join(' L')} L800,300 Z`
+}
+
+/**
+ * The season as a picture: a rain gauge that fills to the likely rain (dark = already fallen), with the dry–wet range
+ * beside it, over a field whose crop and sky follow how the season compares with a normal one.
+ */
+export function SeasonScene({ year, rain, normal, soFar, done, format }: { year: number; rain: { dry: number; normal: number; wet: number }; normal: number; soFar?: number; done: boolean; format: (n: number) => string }) {
+  const { t } = useI18n()
+  const ratio = normal ? rain.normal / normal : 1
+  const mood = ratio < 0.85 ? 'dry' : ratio > 1.15 ? 'wet' : 'norm'
+  const sky = { dry: ['#e9b56b', '#f8e6c1'], norm: ['#5b9fd4', '#d9edf6'], wet: ['#4d6b86', '#b9cbd8'] }[mood]
+  const crop = { dry: '#c9a24a', norm: '#7fae45', wet: '#4f9440' }[mood]
+  const tall = Math.min(46, Math.max(18, 32 * ratio))
+  const top = Math.max(rain.wet, normal, soFar ?? 0) * 1.12 || 1
+  const y = (v: number) => 246 - (v / top) * 200
+  const fell = Math.min(soFar ?? 0, rain.normal)
+  return (
+    <figure className="season-scene">
+      <svg viewBox="0 0 800 300" preserveAspectRatio="xMaxYMax slice" aria-hidden>
+        <defs>
+          <linearGradient id="ss-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={sky[0]} /><stop offset="1" stopColor={sky[1]} /></linearGradient>
+          <linearGradient id="ss-field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={crop} /><stop offset="1" stopColor="#3d5a26" /></linearGradient>
+        </defs>
+        <rect width="800" height="300" fill="url(#ss-sky)" />
+        {mood !== 'wet' && <circle cx="430" cy="70" r="30" fill="#fff3cf" opacity="0.95" />}
+        {mood !== 'dry' && [[330, 74, 1], [520, 52, 0.8], [420, 104, 0.65]].map(([x, cy, k]) => (
+          <g key={x} fill="#fff" opacity={mood === 'wet' ? 0.75 : 0.9} transform={`translate(${x} ${cy}) scale(${k})`}>
+            <ellipse rx="58" ry="18" /><circle cx="-22" cy="-12" r="20" /><circle cx="10" cy="-20" r="26" /><circle cx="36" cy="-8" r="16" />
+          </g>
+        ))}
+        {mood === 'wet' && Array.from({ length: 34 }, (_, i) => <line key={i} x1={270 + ((i * 53) % 320)} y1={100 + ((i * 37) % 80)} x2={264 + ((i * 53) % 320)} y2={114 + ((i * 37) % 80)} stroke="#e8f2f8" strokeWidth="2" opacity="0.7" />)}
+        <path d={hill(196, 70, 0.4)} fill="#6f8aa0" opacity="0.75" />
+        <path d={hill(214, 40, 2.2)} fill="#5f8063" />
+        <path d={hill(236, 14, 4)} fill="url(#ss-field)" />
+        {Array.from({ length: 74 }, (_, i) => {
+          const x = 6 + i * 11
+          const base = 300 - (i % 3) * 9
+          const lean = ((i * 7) % 9) - 4
+          return (
+            <g key={i} stroke={crop} strokeWidth="2.4" fill="none">
+              <path d={`M${x},${base} q${lean / 2},${-tall / 2} ${lean},${-tall}`} />
+              <ellipse cx={x + lean} cy={base - tall - 5} rx="2.8" ry="7.5" fill={mood === 'wet' ? '#8fbf52' : '#e0bd5a'} stroke="none" transform={`rotate(${lean * 3} ${x + lean} ${base - tall})`} />
+            </g>
+          )
+        })}
+        {/* The gauge */}
+        <g transform="translate(676 0)">
+          <rect x="-34" y="34" width="68" height="224" rx="14" fill="#fff" opacity="0.5" />
+          <rect x="-26" y={y(rain.normal)} width="52" height={Math.max(0, 250 - y(rain.normal))} rx="6" fill={RECORDED} opacity="0.45" />
+          {fell > 0 && <rect x="-26" y={y(fell)} width="52" height={Math.max(0, 250 - y(fell))} rx="6" fill={RECORDED} />}
+          <rect x="-34" y="34" width="68" height="224" rx="14" fill="none" stroke="#fff" strokeWidth="4" />
+          <line x1="-42" x2="42" y1={y(normal)} y2={y(normal)} stroke="#25352a" strokeWidth="3" strokeDasharray="6 4" />
+          {rain.dry !== rain.wet && <path d={`M52,${y(rain.wet)} h12 M58,${y(rain.wet)} V${y(rain.dry)} M52,${y(rain.dry)} h12`} stroke={PREDICTED} strokeWidth="5" fill="none" />}
+        </g>
+      </svg>
+      <figcaption>
+        <span>{done ? t('ol_sceneDone', { year }) : t('ol_sceneLikely', { year })}</span>
+        <strong>{format(rain.normal)}</strong>
+        <span>{t(mood === 'dry' ? 'ol_sceneDry' : mood === 'wet' ? 'ol_sceneWet' : 'ol_sceneNormal', { pct: Math.round(ratio * 100) })}</span>
+      </figcaption>
+    </figure>
+  )
+}
+
+/** How far off the likely rain has been in past seasons, getting closer as the season fills up. */
+export function TrackRecord({ steps, monthName, format }: { steps: TrackStep[]; monthName: (m: number) => string; format: (n: number) => string }) {
+  const { t } = useI18n()
+  const max = Math.max(...steps.map((s) => s.miss), 1)
+  return (
+    <div className="track">
+      <div className="track-row head"><span /><span>{t('ol_trackMiss')}</span><span>{t('ol_trackInside')}</span></div>
+      {steps.map((s) => (
+        <div key={String(s.after)} className="track-row">
+          <span>{s.after == null ? t('ol_trackBefore') : t('ol_trackAfter', { month: monthName(s.after) })}</span>
+          <div className="track-bar"><i style={{ width: `${(s.miss / max) * 100}%` }} /><strong>± {format(s.miss)}</strong></div>
+          <span className="num">{Math.round((s.inside / s.seasons) * 100)}%</span>
+        </div>
+      ))}
+      <p className="tiny muted">{t('ol_trackFoot')}</p>
     </div>
   )
 }
