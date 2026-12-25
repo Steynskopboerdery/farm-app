@@ -32,6 +32,7 @@ Keep it short and up to date: add a line when something is built, fixed or decid
 - Wessel (his dad): **owner** on Spitskop (changed from worker on 25 Nov 2026; new password given to Nicholas).
 - Pieter and Hermi: test owners sharing a farm called "Môreson" (set up through the first-time wizard).
 - Demo logins: an owner and a worker on a separate "Demo farm" with sample data.
+- Niel Hanekom (tester, Nicholas's uncle): login with a password set by Claude on 25 Dec 2026 (his inbox was full, so no email link); no farm yet, he makes his own on first login and is its owner. Password given to Nicholas.
 
 ## What is built (all live)
 - **Farm setup:** first-time wizard (name, map location, crops/animals), one-time welcome tour, farm switcher,
